@@ -95,6 +95,85 @@
         <li>Untrusted execution through gVisor and human approval before merge.</li>
       </ul>
     </section>
+
+    <section aria-labelledby="service-catalog">
+      <h2 id="service-catalog">Service Catalog</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Tier</th><th>Reference services</th><th>Pattern</th></tr></thead>
+          <tbody>
+            <tr><td>Identity</td><td>Keycloak, CloudNativePG</td><td>OIDC or OAuth2-Proxy; cryptographic identity</td></tr>
+            <tr><td>Storage</td><td>MinIO, CloudNativePG, Redis, RabbitMQ, Elasticsearch, MongoDB</td><td>Operator-managed, workload-isolated storage</td></tr>
+            <tr><td>Observability</td><td>Prometheus, Grafana, Loki, Tempo, OpenTelemetry, DCGM</td><td>Local stack with remote forwarding</td></tr>
+            <tr><td>ML lifecycle</td><td>MLflow, MinIO, CloudNativePG</td><td>Reproducible artifacts and tracked experiments</td></tr>
+            <tr><td>Event streaming</td><td>Kafka KRaft</td><td>Internal-only listeners, no ZooKeeper</td></tr>
+            <tr><td>Orchestration</td><td>Hatchet, KEDA</td><td>Durable workflows and event-driven scaling</td></tr>
+            <tr><td>Document processing</td><td>Docling, Apache Tika</td><td>Multi-format parsing feeding GraphRAG</td></tr>
+            <tr><td>Development</td><td>VS Code Remote over SSH</td><td>Identity-restricted access through Ziti</td></tr>
+            <tr><td>GenAI</td><td>OpenWebUI, LiteLLM, R2R, Ollama</td><td>OIDC-aware, identity-routed, provider-fallback services</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="getting-started">
+      <h2 id="getting-started">Getting Started</h2>
+      <ol>
+        <li>Bootstrap FluxCD against an explicitly approved GitOps repository and cluster path.</li>
+        <li>Enroll a cryptographic workstation identity issued by the Ziti controller.</li>
+        <li>Install the Ziti tunneler and require only the service policies assigned to that identity.</li>
+        <li>Use the local <code>.ziti</code> service names; do not replace the overlay with port-forwarding or a public endpoint.</li>
+      </ol>
+      <pre><code># Example: bootstrap a new control plane
+flux bootstrap github \
+  --owner=&lt;your-org&gt; \
+  --repository=&lt;your-gitops-repo&gt; \
+  --path=clusters/local-microk8s
+</code></pre>
+    </section>
+
+    <section aria-labelledby="operations">
+      <h2 id="operations">Operations &amp; Troubleshooting</h2>
+      <ul>
+        <li><strong>Flux status:</strong> <code>flux get kustomizations</code></li>
+        <li><strong>Helm releases:</strong> <code>kubectl get helmreleases --all-namespaces</code></li>
+        <li><strong>GPU state:</strong> <code>kubectl describe node | grep -A5 nvidia</code></li>
+        <li><strong>Reconcile immediately:</strong> <code>flux reconcile kustomization infrastructure --with-source</code></li>
+        <li><strong>DNS REFUSED:</strong> verify Ziti identity enrollment and service policies.</li>
+        <li><strong>401 Unauthorized:</strong> re-enroll the identity and verify the OIDC trust path.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="security-audit">
+      <h2 id="security-audit">Security &amp; Audit</h2>
+      <p>A May 2026 cluster-wide Trivy audit verified post-remediation re-scans and established the public security baseline: <strong>720+ findings remediated</strong>, with CRITICAL findings reduced from 429 to 396 and HIGH findings reduced from 3,660 to 2,973.</p>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Area</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>NetworkPolicies</td><td><span class="status-tag status-verified">Complete</span></td></tr>
+            <tr><td>RBAC hardening</td><td><span class="status-tag status-verified">Verified</span></td></tr>
+            <tr><td>Container scanning and remediation</td><td><span class="status-tag status-verified">720+ remediated</span></td></tr>
+            <tr><td>Workload security contexts</td><td><span class="status-tag status-verified">NSA-compliant</span></td></tr>
+            <tr><td>OpenZiti ABAC transition</td><td><span class="status-tag status-designed">In progress</span></td></tr>
+            <tr><td>Loki long-term S3 storage</td><td><span class="status-tag status-designed">In progress</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Regulatory alignment is a roadmap objective. The repository makes no third-party SOC 2, ISO, or EU AI Act certification claim.</p>
+    </section>
+
+    <section aria-labelledby="references">
+      <h2 id="references">References</h2>
+      <ul>
+        <li><a href="https://openziti.io">OpenZiti documentation</a></li>
+        <li><a href="https://fluxcd.io">FluxCD documentation</a></li>
+        <li><a href="https://www.keycloak.org/documentation">Keycloak documentation</a></li>
+        <li><a href="https://mlflow.org/docs">MLflow documentation</a></li>
+        <li><a href="https://docs.litellm.ai">LiteLLM documentation</a></li>
+        <li><a href="https://docs.hatchet.dev">Hatchet documentation</a></li>
+      </ul>
+    </section>
   </main>
   <!--SHELL:PAGER-->
       <nav class="pager" aria-label="Reading order">

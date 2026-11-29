@@ -33,6 +33,7 @@ GitHub Public REST API (inventory + release/PR/alert telemetry)┘         │
 
 - [DARK_GRAVITY_MANIFEST.md](./DARK_GRAVITY_MANIFEST.md)
 - [REPOSITORIES.md](./REPOSITORIES.md)
+- [Zero Trust Network & FluxCD Reference Architecture](./docs/zero-trust-network.md)
 - [Global Architecture Portal](https://lgcorzo.github.io/architecture.html)
 - [Unified Start-Here Portal](https://lgcorzo.github.io/start-here)
 - [AI Auditor Pack](https://lgcorzo.github.io/docs/auditor/)

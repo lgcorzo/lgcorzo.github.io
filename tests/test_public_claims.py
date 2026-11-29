@@ -100,6 +100,14 @@ def test_zero_trust_reference_page_is_published_and_linked() -> None:
     assert "2026-11-29" in text
     assert "../docs/zero-trust-network.md" in text
     assert "Live infrastructure definitions" in text
+    for required_section in (
+        "Service Catalog",
+        "Getting Started",
+        "Operations &amp; Troubleshooting",
+        "Security &amp; Audit",
+        "References",
+    ):
+        assert required_section in text, f"Reference page is missing {required_section}"
 
     for entry in ("index.html", "start-here/index.html", "architecture.html"):
         portal = (REPO_ROOT / entry).read_text(encoding="utf-8")
