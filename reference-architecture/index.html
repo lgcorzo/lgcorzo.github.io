@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero Trust Network — OpenZiti &amp; FluxCD Reference Architecture</title>
+  <meta name="description" content="Public sanitized reference architecture for the Dark Gravity Zero Trust network and FluxCD GitOps control plane.">
+  <link rel="canonical" href="https://lgcorzo.github.io/reference-architecture/">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <!--SHELL:HEADER-->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a href="../index.html" class="site-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>Dark Gravity Lab</span></a>
+        <ul class="nav-menu">
+          <li><a href="../index.html" class="nav-link">Home</a></li>
+          <li><a href="../start-here/index.html" class="nav-link" title="5-minute onboarding across repos, RQs, metrics & MCP">Start Here</a></li>
+          <li><a href="../ai-agents/index.html" class="nav-link" title="Quick-entry portal for external AI coding agents">AI Agents</a></li>
+          <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
+          <li><a href="../reference-architecture/index.html" class="nav-link" aria-current="page">Reference Architecture</a></li>
+          <li><a href="../lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
+          <li><a href="../fork-policy.html" class="nav-link" title="Dependency governance: 42 maintained open-source forks">Fork policy</a></li>
+          <li><a href="../metrics.html" class="nav-link" title="Development, Quality, Security &amp; Agents KPIs">Metrics</a></li>
+          <li><a href="../notebooks.html" class="nav-link">Lab notebook</a></li>
+          <li><a href="https://github.com/lgcorzo" class="nav-link" title="GitHub profile and ecosystem overview (@lgcorzo)">GitHub Overview</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!--/SHELL:HEADER-->
+  <main id="main" class="container">
+    <header class="hero">
+      <p class="eyebrow">Public reference · v1.0.0 · Published 2026-11-29</p>
+      <h1>Zero Trust Network — OpenZiti &amp; FluxCD Reference Architecture</h1>
+      <p class="lede">Sanitized public reference implementation of the Dark Gravity GitOps Control Plane, combining identity-based networking with declarative infrastructure.</p>
+      <p class="note"><strong>Sanitization notice:</strong> Live infrastructure definitions, secrets, environment-specific values, private endpoints, and private repository names remain in the private control plane.</p>
+      <p><a class="btn btn-secondary" href="../docs/zero-trust-network.md">Read canonical Markdown source &rarr;</a></p>
+    </header>
+
+    <section aria-labelledby="operating-record">
+      <h2 id="operating-record">Operating Record</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Metric</th><th>Public value</th><th>Evidence</th></tr></thead>
+          <tbody>
+            <tr><td>Inbound attack surface</td><td><strong>0 public listening ports</strong></td><td>ClusterIP and identity-based access</td></tr>
+            <tr><td>Vulnerability remediation</td><td><strong>720+ findings remediated</strong></td><td>Trivy post-remediation re-scans, May 2026</td></tr>
+            <tr><td>Security baseline</td><td><strong>NSA-hardened</strong></td><td>Default-deny policies, non-root, read-only rootfs, least-privilege RBAC</td></tr>
+            <tr><td>Operation</td><td><strong>30+ services and 12+ months</strong></td><td>Continuous Flux reconciliation</td></tr>
+            <tr><td>Agent governance</td><td><strong>Human-approved merges only</strong></td><td>HITL gate on autonomous pull requests</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">Architecture</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Zero Trust Connectivity</h3>
+          <p>OpenZiti identities authenticate to the controller, receive authorized routes, and establish end-to-end encrypted tunnels through the edge router. Services remain ClusterIP workloads with no public ingress listener.</p>
+        </article>
+        <article class="card">
+          <h3>FluxCD Reconciliation</h3>
+          <p>Git remains the source of truth. FluxCD reconciles infrastructure continuously, while Server-Side Apply and policy enforcement prevent unauthorized manual drift.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="code-factory">
+      <h2 id="code-factory">Code Factory Control Plane</h2>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Component</th><th>Status</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td>Hatchet</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Durable workflow orchestration</td></tr>
+            <tr><td>LiteLLM</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Multi-provider LLM routing and cost governance</td></tr>
+            <tr><td>R2R</td><td><span class="status-tag status-deployed">Deployed</span></td><td>GraphRAG context and semantic retrieval</td></tr>
+            <tr><td>MCP tool server</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Consolidated read/write boundaries for agent tools</td></tr>
+            <tr><td>gVisor sandbox</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Kernel-isolated execution for untrusted code</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="boundaries">
+      <h2 id="boundaries">Security Boundaries</h2>
+      <ul>
+        <li>Zero public listening ports; cryptographic identity precedes network access.</li>
+        <li>Default-deny NetworkPolicies and least-privilege RBAC.</li>
+        <li>Sealed Secrets and no plaintext credentials in Git.</li>
+        <li>Pull-based reconciliation; no incoming SSH or external API push privileges.</li>
+        <li>Untrusted execution through gVisor and human approval before merge.</li>
+      </ul>
+    </section>
+  </main>
+  <!--SHELL:PAGER-->
+      <nav class="pager" aria-label="Reading order">
+        <a class="prev" href="../architecture.html" rel="prev"><small>&larr; Previous</small><strong>Architecture</strong><br><span class="note">How the system is built and where it runs</span></a>
+        <a class="next" href="../lifecycle.html" rel="next"><small>Next &rarr;</small><strong>Lifecycle</strong><br><span class="note">How one mission goes from issue to pull request</span></a>
+      </nav>
+      <!--/SHELL:PAGER-->
+  <!--SHELL:FOOTER-->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-title">About this site</p>
+          <p>A public engineering notebook. Every claim carries a status tag;
+          see <a href="../index.html#status-tags">what the tags mean</a> and the
+          <a href="../index.html#glossary">glossary</a>.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Pages</p>
+          <ul class="footer-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../start-here/index.html">Start Here</a></li>
+            <li><a href="../ai-agents/index.html">AI Agents</a></li>
+            <li><a href="../architecture.html">Architecture</a></li>
+            <li><a href="../reference-architecture/index.html">Reference Architecture</a></li>
+            <li><a href="../lifecycle.html">Lifecycle</a></li>
+            <li><a href="../fork-policy.html">Fork policy</a></li>
+            <li><a href="../metrics.html">Metrics</a></li>
+            <li><a href="../notebooks.html">Lab notebook</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Sources</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory">Main repository</a></li>
+            <li><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/tree/main/evidence">Evidence folder</a></li>
+            <li><a href="https://github.com/lgcorzo">All public repositories</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Site content &amp; original code: MIT License. Forked repositories: respective upstream open-source licenses.</span>
+        <span>Version: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a></span>
+      </div>
+    </div>
+  </footer>
+  <!--/SHELL:FOOTER-->
+</body>
+</html>

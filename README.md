@@ -4,6 +4,10 @@ This repository (`lgcorzo.github.io`) serves as the public engineering lab porta
 
 Across **66 public repositories**, the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
 
+## Architecture Deep Dives
+
+- [Zero Trust Network — OpenZiti & FluxCD Reference Architecture](./reference-architecture/) — Public sanitized control-plane, security baseline, and operating record (`v1.0.0`, published `2026-11-29`).
+
 ---
 
 ## 🧭 1. Actual Operational Status of the Dark Gravity Autonomous Factory

@@ -90,3 +90,17 @@ def test_zero_trust_reference_is_versioned_and_sanitized() -> None:
         "private repository names",
     ):
         assert private_detail in text
+
+
+def test_zero_trust_reference_page_is_published_and_linked() -> None:
+    page = REPO_ROOT / "reference-architecture" / "index.html"
+    assert page.is_file(), "Missing public reference architecture page"
+    text = page.read_text(encoding="utf-8")
+    assert "v1.0.0" in text
+    assert "2026-11-29" in text
+    assert "../docs/zero-trust-network.md" in text
+    assert "Live infrastructure definitions" in text
+
+    for entry in ("index.html", "start-here/index.html", "architecture.html"):
+        portal = (REPO_ROOT / entry).read_text(encoding="utf-8")
+        assert "reference-architecture/" in portal, f"{entry} does not link to the reference architecture"
