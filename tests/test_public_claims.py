@@ -77,6 +77,25 @@ def test_check_public_claims_script_passes() -> None:
     assert proc.returncode == 0, f"check_public_claims.py failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
 
 
+def test_homepage_has_how_to_verify_claims_table() -> None:
+    index = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+    section = re.search(
+        r'<section id="how-to-verify-claims">(.*?)</section>',
+        index,
+        re.DOTALL,
+    )
+    assert section, "Missing How to verify these claims section"
+    section_text = section.group(1)
+    assert section_text.count('data-verification-row="true"') == 10
+    for row in re.findall(
+        r'<tr data-verification-row="true">(.*?)</tr>',
+        section_text,
+        re.DOTALL,
+    ):
+        assert row.count('class="verification-method"') >= 2
+        assert "github.com/lgcorzo/" in row or "lgcorzo.github.io/" in row
+
+
 def test_zero_trust_reference_is_versioned_and_sanitized() -> None:
     reference = REPO_ROOT / "docs" / "zero-trust-network.md"
     text = reference.read_text(encoding="utf-8")

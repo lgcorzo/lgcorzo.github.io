@@ -84,6 +84,7 @@
         <ol>
           <li><a href="#site-map">Where do I find what?</a></li>
           <li><a href="#status-tags">What do the status tags mean?</a></li>
+          <li><a href="#how-to-verify-claims">How to verify these claims</a></li>
           <li><a href="#works-today">What works today? (Actual Factory Status)</a></li>
           <li><a href="#projects">Which projects are there?</a></li>
           <li><a href="#glossary">What do the terms mean?</a></li>
@@ -120,6 +121,102 @@
         <p class="note">
           Compliance wording: all controls are architectural readiness measures. No third-party certification (EU AI Act, SOC 2 or other) is claimed.
         </p>
+      </section>
+
+      <section id="how-to-verify-claims">
+        <h2>How to verify these claims</h2>
+        <p>
+          Recruiters, reviewers, and auditors can reproduce these key claims directly from public sources. Commands assume GitHub CLI is available and the public repositories are cloned locally.
+        </p>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th scope="col">Claim</th><th scope="col">Exact verification</th></tr>
+            </thead>
+            <tbody>
+              <tr data-verification-row="true">
+                <td><strong>64 public repositories</strong></td>
+                <td>
+                  <span class="verification-method"><code>gh repo list lgcorzo --limit 100 --json name,isFork,visibility</code></span>;
+                  <span class="verification-method"><code>python3 scripts/check_public_claims.py</code> in <code>lgcorzo.github.io</code></span>;
+                  <a class="verification-method" href="https://github.com/lgcorzo/?tab=repositories"><code>lgcorzo/repositories</code> public profile</a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>42 maintained forks</strong></td>
+                <td>
+                  <span class="verification-method"><code>gh repo list lgcorzo --limit 100 --json name,isFork,visibility | jq '[.[] | select(.isFork)] | length'</code></span>;
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/data/canonical-claims.json"><code>lgcorzo/lgcorzo.github.io/data/canonical-claims.json</code></a></span>;
+                  <a class="verification-method" href="https://lgcorzo.github.io/fork-policy.html"><code>lgcorzo.github.io/fork-policy.html</code></a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>5-crate Rust onion workspace</strong></td>
+                <td>
+                  <span class="verification-method"><code>git clone https://github.com/lgcorzo/rust_CACD_autonomous_factory.git &amp;&amp; cd rust_CACD_autonomous_factory &amp;&amp; cargo metadata --no-deps --format-version 1</code></span>;
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/Cargo.toml"><code>rust_CACD_autonomous_factory/Cargo.toml</code></a></span>;
+                  <a class="verification-method" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/tree/main/crates"><code>crates/</code> public source tree</a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>5-phase Hatchet mission pipeline</strong></td>
+                <td>
+                  <span class="verification-method"><code>grep -R \"rustant-plan\\|zeroclaw-execute\\|zeroclaw-validate\\|rustant-review\\|factory-deliver\" -n crates specs</code></span>;
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md"><code>rust_CACD_autonomous_factory/docs/audit/PROVENANCE_DG_RVP_016.md</code></a></span>;
+                  <a class="verification-method" href="https://lgcorzo.github.io/lifecycle.html"><code>lgcorzo.github.io/lifecycle.html</code></a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>gVisor isolation and sandbox bounds</strong></td>
+                <td>
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security/live-gvisor-isolation.json"><code>evidence/security/live-gvisor-isolation.json</code></a></span>;
+                  <span class="verification-method"><code>curl -fsSL https://raw.githubusercontent.com/lgcorzo/rust_CACD_autonomous_factory/main/evidence/security/live-gvisor-isolation.json</code></span>;
+                  <a class="verification-method" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/deploy/policies/validating-admission-policies.yaml"><code>deploy/policies/validating-admission-policies.yaml</code></a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>Credential memory zeroization benchmark</strong></td>
+                <td>
+                  <span class="verification-method"><code>cargo bench -p factory-core --bench zeroize_benchmark</code></span>;
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-core/benches/zeroize_benchmark.rs"><code>crates/factory-core/benches/zeroize_benchmark.rs</code></a></span>;
+                  <a class="verification-method" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-core/src/security.rs"><code>crates/factory-core/src/security.rs</code></a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>FinOps 90% hard-stop and velocity guard</strong></td>
+                <td>
+                  <span class="verification-method"><code>rg \"90%|1.0|budget-exceeded\" crates/factory-application/src/agents/finops.rs</code></span>;
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-application/src/agents/finops.rs"><code>crates/factory-application/src/agents/finops.rs</code></a></span>;
+                  <a class="verification-method" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory"><code>rust_CACD_autonomous_factory</code> public repository</a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>Human-in-the-loop merge governance</strong></td>
+                <td>
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/wiki/security/hitl_governance.md"><code>wiki/security/hitl_governance.md</code></a></span>;
+                  <span class="verification-method"><code>rg \"HITL|human review|cannot merge|merge.*main\" wiki SECURITY.md AGENTS.md</code></span>;
+                  <a class="verification-method" href="https://lgcorzo.github.io/lifecycle.html"><code>lgcorzo.github.io/lifecycle.html</code></a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>Ed25519 NHI and W3C VC signatures</strong></td>
+                <td>
+                  <span class="verification-method"><code>rg \"Ed25519|Ed25519Signature2020|Verifiable Credential\" crates/factory-core/src/security_nhi.rs evidence/security-tests.md</code></span>;
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-core/src/security_nhi.rs"><code>crates/factory-core/src/security_nhi.rs</code></a></span>;
+                  <a class="verification-method" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security-tests.md"><code>evidence/security-tests.md</code></a>
+                </td>
+              </tr>
+              <tr data-verification-row="true">
+                <td><strong>Release provenance and public auditor pack</strong></td>
+                <td>
+                  <span class="verification-method"><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4"><code>rust_CACD_autonomous_factory</code> release v0.3.4</a></span>;
+                  <span class="verification-method"><code>git ls-remote --tags https://github.com/lgcorzo/rust_CACD_autonomous_factory.git v0.3.4</code></span>;
+                  <a class="verification-method" href="https://lgcorzo.github.io/docs/auditor/"><code>lgcorzo.github.io/docs/auditor/</code></a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="works-today">
