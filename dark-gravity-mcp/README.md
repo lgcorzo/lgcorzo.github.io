@@ -16,7 +16,8 @@
 5. `get_experiments(exp_id=null, rq_id=null, outcome=null)`
 6. `get_metrics(domain=null, include_pending=true)`
 
-## Exposed Resources (7 `dark-gravity://` URIs)
+## Exposed Resources (8 `dark-gravity://` URIs)
+- `dark-gravity://reference/zero-trust-network` — public sanitized reference architecture (`v1.0.0`, 2026-11-29); live infrastructure details remain private
 - `dark-gravity://manifest`
 - `dark-gravity://knowledge-graph`
 - `dark-gravity://auditor/executive-summary`

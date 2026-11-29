@@ -313,13 +313,28 @@ async fn test_stdio_binary_initialize_list_and_call() {
     reader.read_line(&mut line).await.unwrap();
     let res_resp: Value = serde_json::from_str(&line).expect("resources/list response");
     assert_eq!(res_resp["id"], 3);
-    assert_eq!(res_resp["result"]["resources"].as_array().unwrap().len(), 7);
+    assert_eq!(res_resp["result"]["resources"].as_array().unwrap().len(), 8);
+    let resources = res_resp["result"]["resources"].as_array().unwrap();
+    let reference = resources
+        .iter()
+        .find(|resource| {
+            resource["uri"]
+                .as_str()
+                == Some("dark-gravity://reference/zero-trust-network")
+        })
+        .expect("zero trust reference MCP resource");
+    assert!(
+        reference["description"]
+            .as_str()
+            .unwrap()
+            .contains("Public sanitized reference")
+    );
 
     let read_res_req = serde_json::json!({
         "jsonrpc": "2.0",
         "id": 4,
         "method": "resources/read",
-        "params": {"uri": "dark-gravity://manifest"}
+        "params": {"uri": "dark-gravity://reference/zero-trust-network"}
     });
     stdin
         .write_all(format!("{read_res_req}\n").as_bytes())
@@ -335,8 +350,13 @@ async fn test_stdio_binary_initialize_list_and_call() {
         read_resp["result"]["contents"][0]["text"]
             .as_str()
             .unwrap()
-            .contains("manifest_version")
+            .contains("Zero Trust Network")
     );
+    let reference_text = read_resp["result"]["contents"][0]["text"]
+        .as_str()
+        .unwrap();
+    assert!(reference_text.contains("v1.0.0"));
+    assert!(reference_text.contains("2026-11-29"));
 
     drop(stdin);
     let status = child.wait().await.unwrap();
