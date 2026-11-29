@@ -75,3 +75,18 @@ def test_check_public_claims_script_passes() -> None:
         check=False,
     )
     assert proc.returncode == 0, f"check_public_claims.py failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+
+
+def test_zero_trust_reference_is_versioned_and_sanitized() -> None:
+    reference = REPO_ROOT / "docs" / "zero-trust-network.md"
+    text = reference.read_text(encoding="utf-8")
+    assert "**Public version:** v1.0.0" in text
+    assert "**Published:** 2026-11-29" in text
+    for private_detail in (
+        "Live infrastructure definitions",
+        "secrets",
+        "environment-specific values",
+        "private endpoints",
+        "private repository names",
+    ):
+        assert private_detail in text
