@@ -20,46 +20,60 @@ use crate::store::{KnowledgeStore, StoreConfig, StoreError};
 
 const SCHEMA_VERSION: &str = "1.0";
 
-const RESOURCE_SPECS: &[(&str, &str, &str, &str)] = &[
+const RESOURCE_SPECS: &[(&str, &str, &str, &str, &str)] = &[
+    (
+        "dark-gravity://reference/zero-trust-network",
+        "Zero Trust Network — OpenZiti & FluxCD Reference Architecture",
+        "Public sanitized reference architecture for the Dark Gravity Zero Trust network and FluxCD control plane; live infrastructure details remain private.",
+        "docs/zero-trust-network.md",
+        "text/markdown",
+    ),
     (
         "dark-gravity://manifest",
         "DARK_GRAVITY_MANIFEST.md",
+        "Canonical Dark Gravity public ecosystem manifest.",
         "DARK_GRAVITY_MANIFEST.md",
         "text/markdown",
     ),
     (
         "dark-gravity://knowledge-graph",
         "knowledge_graph.json",
+        "Machine-readable Dark Gravity public knowledge graph.",
         "knowledge_graph.json",
         "application/json",
     ),
     (
         "dark-gravity://auditor/executive-summary",
         "docs/auditor/executive-summary.md",
+        "Public Dark Gravity executive and operating summary.",
         "docs/auditor/executive-summary.md",
         "text/markdown",
     ),
     (
         "dark-gravity://auditor/architecture",
         "docs/auditor/architecture.md",
+        "Public Dark Gravity architecture evidence and subsystem boundaries.",
         "docs/auditor/architecture.md",
         "text/markdown",
     ),
     (
         "dark-gravity://auditor/research",
         "docs/auditor/research.md",
+        "Public Dark Gravity research questions and evidence links.",
         "docs/auditor/research.md",
         "text/markdown",
     ),
     (
         "dark-gravity://auditor/metrics",
         "docs/auditor/metrics.md",
+        "Public Dark Gravity metrics and measurement status.",
         "docs/auditor/metrics.md",
         "text/markdown",
     ),
     (
         "dark-gravity://auditor/ecosystem",
         "docs/auditor/ecosystem.md",
+        "Public Dark Gravity repository ecosystem and governance.",
         "docs/auditor/ecosystem.md",
         "text/markdown",
     ),
@@ -683,9 +697,9 @@ impl ServerHandler for DarkGravityMcpServer {
     ) -> Result<ListResourcesResult, ErrorData> {
         let resources = RESOURCE_SPECS
             .iter()
-            .map(|(uri, name, desc, mime)| {
+            .map(|(uri, name, description, _, mime)| {
                 Resource::new(*uri, *name)
-                    .with_description(*desc)
+                    .with_description(*description)
                     .with_mime_type(*mime)
             })
             .collect();
@@ -697,7 +711,7 @@ impl ServerHandler for DarkGravityMcpServer {
         request: ReadResourceRequestParams,
         _context: RequestContext<RoleServer>,
     ) -> Result<ReadResourceResponse, ErrorData> {
-        let Some(&(uri, _, rel_path, mime)) = RESOURCE_SPECS.iter().find(|(u, ..)| *u == request.uri)
+        let Some(&(uri, _, _, rel_path, mime)) = RESOURCE_SPECS.iter().find(|(u, ..)| *u == request.uri)
         else {
             return Err(ErrorData::resource_not_found(
                 format!("unknown resource URI: {}", request.uri),

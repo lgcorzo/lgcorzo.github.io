@@ -141,6 +141,7 @@ def collect_documents(
             ("architecture_doc:lgcorzo.github.io:DARK_GRAVITY_ARCHITECTURE.md", "architecture_doc", "public", "DARK_GRAVITY_ARCHITECTURE.md"),
             ("architecture_doc:lgcorzo.github.io:docs/auditor/architecture.md", "architecture_doc", "public", "docs/auditor/architecture.md"),
             ("architecture_doc:lgcorzo.github.io:architecture.html", "architecture_doc", "public", "architecture.html"),
+            ("architecture_doc:lgcorzo.github.io:docs/zero-trust-network.md", "architecture_doc", "public", "docs/zero-trust-network.md"),
             ("research_doc:lgcorzo.github.io:RESEARCH.md", "research_doc", "public", "RESEARCH.md"),
             ("research_doc:lgcorzo.github.io:docs/auditor/research.md", "research_doc", "public", "docs/auditor/research.md"),
             ("experiment:lgcorzo.github.io:EXPERIMENTS.md", "experiment", "public", "EXPERIMENTS.md"),

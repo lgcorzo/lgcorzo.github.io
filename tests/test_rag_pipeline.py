@@ -64,6 +64,15 @@ def test_collect_covers_all_8_categories_and_doc011() -> None:
     docs = collect_documents(data_dir=REPO_ROOT, repos_root=REPO_ROOT.parent)
     categories = {d.source_category for d in docs}
     assert categories == set(SOURCE_CATEGORIES), f"Missing categories: {set(SOURCE_CATEGORIES) - categories}"
+    reference = [
+        d
+        for d in docs
+        if d.doc_key == "architecture_doc:lgcorzo.github.io:docs/zero-trust-network.md"
+    ]
+    assert len(reference) == 1
+    assert reference[0].visibility == "public"
+    assert "**Public version:** v1.0.0" in reference[0].content
+    assert "reference-architecture/index.html" not in reference[0].doc_key
     for d in docs:
         assert d.visibility == "public"
         assert len(d.content_sha256) == 64

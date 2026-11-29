@@ -33,6 +33,7 @@
           <li><a href="start-here/index.html" class="nav-link" title="5-minute onboarding across repos, RQs, metrics & MCP">Start Here</a></li>
           <li><a href="ai-agents/index.html" class="nav-link" title="Quick-entry portal for external AI coding agents">AI Agents</a></li>
           <li><a href="architecture.html" class="nav-link" aria-current="page">Architecture</a></li>
+          <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
           <li><a href="fork-policy.html" class="nav-link" title="Dependency governance: 42 maintained open-source forks">Fork policy</a></li>
           <li><a href="metrics.html" class="nav-link" title="Development, Quality, Security &amp; Agents KPIs">Metrics</a></li>
@@ -79,6 +80,10 @@
 
       <section id="overview">
         <h2>How is the code organised?</h2>
+        <p>
+          For the running control plane and its Zero Trust operating record,
+          see the <a href="reference-architecture/">sanitized OpenZiti &amp; FluxCD Reference Architecture</a>.
+        </p>
         <p>
           The workspace has five crates in Rust edition 2024. They are
           layered like an onion: inner crates know nothing about outer ones.
@@ -267,7 +272,7 @@
       <!--SHELL:PAGER-->
       <nav class="pager" aria-label="Reading order">
         <a class="prev" href="ai-agents/index.html" rel="prev"><small>&larr; Previous</small><strong>AI Agents</strong><br><span class="note">Machine-readable Auditor Pack, KG, Manifest &amp; Rust MCP</span></a>
-        <a class="next" href="lifecycle.html" rel="next"><small>Next &rarr;</small><strong>Lifecycle</strong><br><span class="note">How one mission goes from issue to pull request</span></a>
+        <a class="next" href="reference-architecture/index.html" rel="next"><small>Next &rarr;</small><strong>Reference Architecture</strong><br><span class="note">Sanitized Zero Trust and FluxCD control-plane reference</span></a>
       </nav>
       <!--/SHELL:PAGER-->
       <a class="to-top" href="#main">Back to top</a>
@@ -291,6 +296,7 @@
             <li><a href="start-here/index.html">Start Here</a></li>
             <li><a href="ai-agents/index.html">AI Agents</a></li>
             <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="reference-architecture/index.html">Reference Architecture</a></li>
             <li><a href="lifecycle.html">Lifecycle</a></li>
             <li><a href="fork-policy.html">Fork policy</a></li>
             <li><a href="metrics.html">Metrics</a></li>
