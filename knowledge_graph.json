@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-27T11:17:49Z",
+  "generated_at": "2026-11-30T13:30:17Z",
   "ontology_namespace": "https://lgcorzo.github.io/ontology/dark-gravity#",
   "@context": {
     "dg": "https://lgcorzo.github.io/ontology/dark-gravity#",
@@ -45,7 +45,7 @@
       "id": "ADR-008",
       "entity_type": "ArchitectureDecision",
       "label": "ADR-008: Adoption of Google AX Declarative Patterns, CRD Scope, and SSOT Reconciliation Contract (v3.1)",
-      "summary": "ADR-008 v3 (accepted) plus v3.1 amendment (proposed) resolving workspace\u2194mission cardinality, spec mutability, and the scope of the 30Mi/250m resource bound.",
+      "summary": "Status: accepted. Source: rust_CACD_autonomous_factory/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md",
       "updated_at": "2026-11-12T00:00:00Z",
@@ -375,7 +375,7 @@
       "summary": "Contract-driven agent pipelines backed by durable Hatchet checkpoints, R2R GraphRAG context, and Review Guidance loops reduce remediation cycle time and MTTR without sacrificing CI verification or Vertex 4 human approval.",
       "verification_status": "experimental",
       "canonical_url": "https://lgcorzo.github.io/RESEARCH.md#rq1",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "question": "Can autonomous agents safely reduce Mean Time to Recovery (`MTTR`) under strict HITL gates?",
         "evaluation_status": "partially_supported",
@@ -402,7 +402,7 @@
       "summary": "Binding agent missions to Ed25519 W3C Verifiable Credentials (`Ed25519Signature2020`), 300 s Vault JIT tokens (`54.2 ns` `ZeroizeOnDrop`), LiteLLM `X-Vtag-*` FinOps headers, and causal Semantica lineage yields tamper-evident attribution across multi-repo PRs.",
       "verification_status": "experimental",
       "canonical_url": "https://lgcorzo.github.io/RESEARCH.md#rq2",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "question": "Can cryptographic Non-Human Identities (NHI) and Verifiable Credentials improve governance and traceability?",
         "evaluation_status": "evidence_collecting",
@@ -425,7 +425,7 @@
       "summary": "Combining FluxCD v2 declarative reconciliation, OpenZiti mTLS 1.3, default-deny NetworkPolicies, `ValidatingAdmissionPolicy` resource clamps (`<= 30 Mi` / `250m` micro-sandbox, `<= 512 Mi` / `500m` compilation), and `gVisor (runsc)` prevents privilege escalation and fleet reg...",
       "verification_status": "experimental",
       "canonical_url": "https://lgcorzo.github.io/RESEARCH.md#rq3",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "question": "Can declarative GitOps, admission policies, and kernel sandboxing act as an enforceable security boundary?",
         "evaluation_status": "partially_supported",
@@ -454,7 +454,7 @@
       "summary": "Pairing AST neighborhood extraction (`OSR < 5%`), deterministic test verification (replacing pure LLM judges), R2R Leiden GraphRAG with `r2r-reader` RO replicas, and parallel Swarm `[P]` execution yields higher first-pass accuracy and lower token overhead per merged PR.",
       "verification_status": "experimental",
       "canonical_url": "https://lgcorzo.github.io/RESEARCH.md#rq4",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "question": "Can structured, AST- and GraphRAG-grounded agentic workflows outperform ad-hoc workflows on reliability and token efficiency?",
         "evaluation_status": "partially_supported",
@@ -482,7 +482,7 @@
       "summary": "Role: reviewer. Phases: sast-llm-judge-gate. Auth: LiteLLM Frontier Route.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "reviewer",
         "execution_phases": [
@@ -501,7 +501,7 @@
       "summary": "Role: security_auditor. Phases: rustant-review, post-mortem. Auth: Ed25519 W3C-VC + X-Vtag-Team.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "security_auditor",
         "execution_phases": [
@@ -521,7 +521,7 @@
       "summary": "Role: documenter. Phases: factory-deliver, stage-4-okf-wiki. Auth: Ed25519 W3C-VC.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "documenter",
         "execution_phases": [
@@ -541,7 +541,7 @@
       "summary": "Role: finops. Phases: cross-cutting-budget-guard. Auth: LiteLLM X-Vtag-* + FinOpsStopStore.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "finops",
         "execution_phases": [
@@ -560,7 +560,7 @@
       "summary": "Role: poller. Phases: outbound-30s-poll, stage-5-index-code. Auth: Ed25519 Signed Mission Payload.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "poller",
         "execution_phases": [
@@ -580,7 +580,7 @@
       "summary": "Role: remediator. Phases: fluxcd-alert-remediation. Auth: Kubernetes RBAC + SealedSecrets.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "remediator",
         "execution_phases": [
@@ -599,7 +599,7 @@
       "summary": "Role: qa_observer. Phases: zeroclaw-validate, sentry-closed-loop-15m. Auth: Ed25519 W3C-VC + Sentry Token.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "qa_observer",
         "execution_phases": [
@@ -619,7 +619,7 @@
       "summary": "Role: planner. Phases: rustant-plan, rustant-review. Auth: Ed25519 W3C-VC + Vault JIT (54.2 ns ZeroizeOnDrop).",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "planner",
         "execution_phases": [
@@ -639,7 +639,7 @@
       "summary": "Role: developer. Phases: zeroclaw-execute, zeroclaw-validate. Auth: Ed25519 W3C-VC + Vault JIT (54.2 ns ZeroizeOnDrop).",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "role": "developer",
         "execution_phases": [
@@ -659,7 +659,7 @@
       "summary": "Sovereign hybrid vector (pgvector) + Leiden GraphRAG corporate memory engine patched for deterministic Hatchet collection graph sync.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/R2R-Engine",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -681,7 +681,7 @@
       "summary": "Hardened sovereign LLM gateway and priority router enforcing X-Vtag-* FinOps telemetry, RedisPriorityScheduler, and A2A policy enforcement.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/dark-litellm",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -703,7 +703,7 @@
       "summary": "Tree-sitter Rust AST analyzer and Orphan Symbol Rate (OSR < 5%) verifier generating grounded OKF architectural maps.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/deepwiki-rs",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -725,7 +725,7 @@
       "summary": "Native Rust (Axum + Rig) multi-agent streaming SSE microservice serving OpenAI-compatible multi-agent squads integrated with R2R.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/fastapi-autogen-team",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "owned_domain",
         "visibility": "public",
@@ -747,7 +747,7 @@
       "summary": "Private FluxCD v2 GitOps control plane managing the 10-namespace Kubernetes topology, SealedSecrets, OpenZiti mesh, and NetworkPolicies (anonymized per DOC-011).",
       "verification_status": "verified",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "private_gitops",
         "visibility": "private",
@@ -769,7 +769,7 @@
       "summary": "Private Kubernetes incident remediation daemon listening to FluxCD alerts, classifying errors, logging MLflow runs, and generating patch PRs (anonymized per DOC-011).",
       "verification_status": "verified",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/ecosystem.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "private_gitops",
         "visibility": "private",
@@ -791,7 +791,7 @@
       "summary": "Archived Key Encryption Server reference fork locked permanently to FROZEN_READONLY and cataloged read-only without mutations.",
       "verification_status": "implemented",
       "canonical_url": "https://github.com/lgcorzo/kes",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -813,7 +813,7 @@
       "summary": "GitHub profile entry repository routing human reviewers and external agents to Dark Gravity's unified portal, auditor pack, and ecosystem topology.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/lgcorzo",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "public_portal",
         "visibility": "public",
@@ -835,7 +835,7 @@
       "summary": "Canonical public Dark Gravity engineering hub hosting /start-here, /ai-agents, Lab Notebooks, RESEARCH.md, EXPERIMENTS.md, /docs/auditor/, Knowledge Graph, metrics, and read-only Rust dark-gravity-mcp.",
       "verification_status": "verified",
       "canonical_url": "https://lgcorzo.github.io/",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "public_portal",
         "visibility": "public",
@@ -857,7 +857,7 @@
       "summary": "Domain-driven LLMOps platform aligned with ISO/IEC/IEEE 42010 & 15289 standards, prompt evaluations, Hatchet DSLs, MCP registries, and OpenWiki living documentation.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/llmops-python-package",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "owned_domain",
         "visibility": "public",
@@ -879,7 +879,7 @@
       "summary": "Sovereign S3-compatible object storage fork built hermetically to GHCR storing checkpoints, provenance bundles, and R2R documents.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/minio",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -901,7 +901,7 @@
       "summary": "First-party MLOps standard package (DVC, MLflow, Hydra, SHAP, CycloneDX SBOM, OpenWiki) serving as continuous validation target for autonomous missions (#476, #478).",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/mlops-python-package",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "owned_domain",
         "visibility": "public",
@@ -923,7 +923,7 @@
       "summary": "Core 5-crate Rust 2024 CA/CD orchestrator, AgentWorkspace operator, Hatchet DAG runner, gVisor SandboxDriver, and runtime MCP server.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/rust_CACD_autonomous_factory",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "core_factory",
         "visibility": "public",
@@ -945,7 +945,7 @@
       "summary": "Semantic domain ontology and causal provenance engine consuming Kafka agent-thought streams and detecting cross-lane conflicts.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/semantica",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -967,7 +967,7 @@
       "summary": "Sovereign fork of GitHub Spec-Kit powering Dark Gravity's WHAT contract workflows (/speckit-specify, /speckit-plan, /speckit-tasks).",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/spec-kit",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -989,7 +989,7 @@
       "summary": "Contract handoff bridge uniting Spec-Kit (WHAT: constitution, spec, plan, tasks) with Superpowers execution discipline (HOW: TDD, subagents, verification gates) and guard-command enforcement.",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/speckit-superpowers-bridge",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "orchestration_bridge",
         "visibility": "public",
@@ -1011,7 +1011,7 @@
       "summary": "Sovereign fork of the Superpowers agentic discipline harness powering HOW workflows (TDD, subagents, debugging, verification gates).",
       "verification_status": "verified",
       "canonical_url": "https://github.com/lgcorzo/superpowers",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "tier": "maintained_fork",
         "visibility": "public",
@@ -1033,7 +1033,7 @@
       "summary": "Namespace `agents` (mcp_knowledge): Strictly Read-Only + DOC-011 Public Cache + RunAsNonRoot Distroless.",
       "verification_status": "implemented",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "mcp_knowledge",
         "cluster_namespace": "agents",
@@ -1048,7 +1048,7 @@
       "summary": "Namespace `development` (sandbox_runtime): Restricted PodSecurity + ValidatingAdmissionPolicy + Deny-All Egress (TESTED pending AUD-010).",
       "verification_status": "tested",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "sandbox_runtime",
         "cluster_namespace": "development",
@@ -1063,7 +1063,7 @@
       "summary": "Namespace `orchestrators` (orchestrator): Calico Default-Deny NetworkPolicy + CloudNativePG SSOT.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "orchestrator",
         "cluster_namespace": "orchestrators",
@@ -1078,7 +1078,7 @@
       "summary": "Namespace `confluent` (event_bus): Cluster-internal Event Bus + Default-Deny Egress.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "event_bus",
         "cluster_namespace": "confluent",
@@ -1093,7 +1093,7 @@
       "summary": "Namespace `orchestrators` (orchestrator): Kafka Lag & QPS Metric Autoscaling.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "orchestrator",
         "cluster_namespace": "orchestrators",
@@ -1108,7 +1108,7 @@
       "summary": "Namespace `security` (identity): Native OIDC + OAuth2-Proxy Identity Boundary.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "identity",
         "cluster_namespace": "security",
@@ -1123,7 +1123,7 @@
       "summary": "Namespace `llm-apps` (llm_gateway): Keycloak OIDC + RedisPriorityScheduler + X-Vtag PEP.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "llm_gateway",
         "cluster_namespace": "llm-apps",
@@ -1138,7 +1138,7 @@
       "summary": "Namespace `storage` (object_storage): SealedSecrets + Calico NetworkPolicy.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "object_storage",
         "cluster_namespace": "storage",
@@ -1153,7 +1153,7 @@
       "summary": "Namespace `llm-apps` (database): 1 RW + 3 RO CNPG Cluster + SealedSecrets.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "database",
         "cluster_namespace": "llm-apps",
@@ -1168,7 +1168,7 @@
       "summary": "Namespace `openziti` (zero_trust_network): mTLS 1.3 Dark Mesh + Zero Inbound Public Ports.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "zero_trust_network",
         "cluster_namespace": "openziti",
@@ -1183,7 +1183,7 @@
       "summary": "Namespace `llm-apps` (knowledge_rag): OpenZiti mTLS + CloudNativePG pgvector.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "knowledge_rag",
         "cluster_namespace": "llm-apps",
@@ -1198,7 +1198,7 @@
       "summary": "Namespace `llm-apps` (knowledge_rag): agents-only Ingress NetworkPolicy + Read-Only CNPG Replica.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "knowledge_rag",
         "cluster_namespace": "llm-apps",
@@ -1213,7 +1213,7 @@
       "summary": "Namespace `llm-apps` (knowledge_graph): Kafka agent-thought Stream + MinIO Provenance S3.",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "knowledge_graph",
         "cluster_namespace": "llm-apps",
@@ -1228,7 +1228,7 @@
       "summary": "Namespace `security` (secrets): 300s Ephemeral JIT Tokens + ZeroizeOnDrop (54.2 ns).",
       "verification_status": "deployed",
       "canonical_url": "https://lgcorzo.github.io/docs/auditor/architecture.md",
-      "updated_at": "2026-11-27T11:17:49Z",
+      "updated_at": "2026-11-30T13:30:17Z",
       "properties": {
         "category": "secrets",
         "cluster_namespace": "security",

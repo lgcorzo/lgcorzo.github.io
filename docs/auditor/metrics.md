@@ -2,7 +2,7 @@
 title: "Dark Gravity AI Auditor Pack — Platform Metrics & Epistemic Status"
 doc_role: "metrics"
 schema_version: "1.0"
-as_of_date: "2026-11-27"
+as_of_date: "2026-11-30"
 verification_status: "mixed"
 verified: "false"
 visibility: "public"
@@ -14,7 +14,7 @@ canonical_sources:
 
 # Platform KPIs & Verified Baselines
 
-Snapshot timestamp: `2026-11-27T11:17:47Z` (`rolling_30d_and_cumulative_evidence`). All unmeasured aggregates are strictly marked **`UNMEASURED` (`baseline_pending`)** with `value: null`. **`FR-008` / `CTRL-02` remains labeled `TESTED` while `AUD-010` is open.**
+Snapshot timestamp: `2026-11-30T13:30:17Z` (`rolling_30d_and_cumulative_evidence`). All unmeasured aggregates are strictly marked **`UNMEASURED` (`baseline_pending`)** with `value: null`. **`FR-008` / `CTRL-02` remains labeled `TESTED` while `AUD-010` is open.**
 
 ## Development KPIs (`development`)
 
@@ -31,7 +31,7 @@ Snapshot timestamp: `2026-11-27T11:17:47Z` (`rolling_30d_and_cumulative_evidence
 |---|---|---|---|---|---|
 | `quality.defect_density_per_kloc` | Defect Density | `UNMEASURED` (`null`) | `per_kloc` | `baseline_pending` | UNMEASURED (baseline_pending): Requires normalized KLOC counters paired with CodeQL/linters across all 64 public repositories. |
 | `quality.escaped_defects_count` | Escaped Defects | `UNMEASURED` (`null`) | `count` | `baseline_pending` | UNMEASURED (baseline_pending): Post-release regression/hotfix issue classification across factory targets pending multi-release tracking. |
-| `quality.pr_acceptance_rate_pct` | PR Acceptance Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Fleet-wide merged vs. closed-unmerged autonomous PR ratio pending authenticated GitHub telemetry. |
+| `quality.pr_acceptance_rate_pct` | PR Acceptance Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Live GitHub sample observed 9/10 merged PRs; full fleet autonomous PR acceptance ratio pending. |
 
 ## Security KPIs (`security`)
 
@@ -45,6 +45,6 @@ Snapshot timestamp: `2026-11-27T11:17:47Z` (`rolling_30d_and_cumulative_evidence
 
 | Metric ID | KPI | Value | Unit | Status | Evidence & Notes |
 |---|---|---|---|---|---|
-| `agents.agent_success_rate_pct` | Agent Success Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Offline evidence check verified 11/11 non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending. |
+| `agents.agent_success_rate_pct` | Agent Success Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Offline evidence check verified 0/0 non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending. |
 | `agents.hitl_approval_rate_pct` | HITL Approval Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Vertex 4 human approval rate across agent-authored PRs pending multi-mission series. |
 | `agents.autonomous_completion_rate_pct` | Autonomous Completion Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Ratio of missions reaching Stage 5 factory-deliver without prior human override pending multi-mission series. |

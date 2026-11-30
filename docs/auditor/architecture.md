@@ -2,7 +2,7 @@
 title: "Dark Gravity AI Auditor Pack — System Architecture"
 doc_role: "architecture"
 schema_version: "1.0"
-as_of_date: "2026-11-27"
+as_of_date: "2026-11-30"
 verification_status: "mixed"
 verified: "false"
 visibility: "public"
@@ -25,4 +25,4 @@ canonical_sources:
 | ADR ID | Title | Status | Summary |
 |---|---|---|---|
 | `ADR-001` | ADR-001: gVisor (runsc) Sandbox Execution & Forensic Zeroize Memory Bounds | `accepted` | Status: accepted. Source: rust_CACD_autonomous_factory/crates/factory-core/src/security.rs. |
-| `ADR-008` | ADR-008: Adoption of Google AX Declarative Patterns, CRD Scope, and SSOT Reconciliation Contract (v3.1) | `accepted` | ADR-008 v3 (accepted) plus v3.1 amendment (proposed) resolving workspace↔mission cardinality, spec mutability, and the scope of the 30Mi/250m resource bound. |
+| `ADR-008` | ADR-008: Adoption of Google AX Declarative Patterns, CRD Scope, and SSOT Reconciliation Contract (v3.1) | `accepted` | Status: accepted. Source: rust_CACD_autonomous_factory/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md. |

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-27T11:17:47Z",
+  "generated_at": "2026-11-30T13:30:17Z",
   "window": "rolling_30d_and_cumulative_evidence",
   "collection_sources": [
     "github_rest_api",
@@ -86,7 +86,7 @@
         "measurement_status": "baseline_pending",
         "collection_method": "github_api",
         "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "UNMEASURED (baseline_pending): Fleet-wide merged vs. closed-unmerged autonomous PR ratio pending authenticated GitHub telemetry."
+        "notes": "UNMEASURED (baseline_pending): Live GitHub sample observed 9/10 merged PRs; full fleet autonomous PR acceptance ratio pending."
       }
     ],
     "security": [
@@ -134,7 +134,7 @@
         "measurement_status": "baseline_pending",
         "collection_method": "evidence_records",
         "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/tree/main/evidence/records",
-        "notes": "UNMEASURED (baseline_pending): Offline evidence check verified 11/11 non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending."
+        "notes": "UNMEASURED (baseline_pending): Offline evidence check verified 0/0 non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending."
       },
       {
         "metric_id": "agents.hitl_approval_rate_pct",
