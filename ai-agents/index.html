@@ -20,6 +20,7 @@
           <li><a href="../index.html" class="nav-link">Home</a></li>
           <li><a href="../start-here/index.html" class="nav-link" title="5-minute onboarding across repos, RQs, metrics & MCP">Start Here</a></li>
           <li><a href="../ai-agents/index.html" class="nav-link" aria-current="page" title="Quick-entry portal for external AI coding agents">AI Agents</a></li>
+          <li><a href="../evidence.html" class="nav-link" title="Assurance cards, SHA-256 hashes, and independent verification boundaries">Evidence &amp; Audit</a></li>
           <li><a href="../architecture.html" class="nav-link">Architecture</a></li>
           <li><a href="../reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="../lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
@@ -44,8 +45,9 @@
           Zero-credential, <code>DOC-011</code>-clean entry surface for GitHub Copilot Agent, Claude Code, Codex, Cursor, Devin, and external reviewers. Read this manifest chain first so every audit recognizes the full <strong>64 public repositories</strong> (22 original + <strong>42 maintained</strong> forks), the <strong>5-phase durable mission pipeline</strong> (five Hatchet steps after Kafka ingestion), and mandatory Vertex 4 HITL merge constraints.
         </p>
         <div class="cta-group">
-          <a href="../DARK_GRAVITY_MANIFEST.md" class="btn btn-primary">Read DARK_GRAVITY_MANIFEST.md</a>
-          <a href="../docs/auditor/executive-summary.md" class="btn btn-secondary">Auditor Pack</a>
+          <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/DARK_GRAVITY_MANIFEST.md" class="btn btn-primary" rel="noopener noreferrer" target="_blank">Read DARK_GRAVITY_MANIFEST.md</a>
+          <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/docs/auditor/executive-summary.md" class="btn btn-secondary" rel="noopener noreferrer" target="_blank">Auditor Pack</a>
+          <a href="../evidence.html" class="btn btn-secondary">Evidence &amp; Assurance</a>
           <a href="../knowledge_graph.json" class="btn btn-secondary">Knowledge Graph JSON</a>
           <a href="../data/metrics.json" class="btn btn-secondary">Platform Metrics JSON</a>
         </div>
@@ -53,20 +55,22 @@
 
       <section id="endpoints">
         <h2>Direct Machine-Readable Endpoints</h2>
+        <p class="note">Markdown links open in GitHub's rendered viewer for browsers; use the <code>raw</code> links for direct agent / <code>curl</code> ingestion (GitHub Pages serves <code>.md</code> as <code>text/markdown</code>).</p>
         <div class="table-container">
           <table>
             <thead>
               <tr><th scope="col">Artifact</th><th scope="col">Format</th><th scope="col">Purpose</th></tr>
             </thead>
             <tbody>
-              <tr><td><a href="../DARK_GRAVITY_MANIFEST.md"><code>DARK_GRAVITY_MANIFEST.md</code></a></td><td>YAML + Markdown (&lt; 1,200 tokens)</td><td>Compact entry contract pointing to hub, MCP, KG, and HITL rules</td></tr>
-              <tr><td><a href="../docs/auditor/executive-summary.md"><code>docs/auditor/executive-summary.md</code></a></td><td>YAML Frontmatter + MD</td><td>5-document self-contained Auditor Pack (<code>executive-summary</code>, <code>architecture</code>, <code>research</code>, <code>metrics</code>, <code>ecosystem</code>)</td></tr>
+              <tr><td><a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/DARK_GRAVITY_MANIFEST.md" rel="noopener noreferrer" target="_blank"><code>DARK_GRAVITY_MANIFEST.md</code></a> (<a href="../DARK_GRAVITY_MANIFEST.md">raw</a>)</td><td>YAML + Markdown (&lt; 1,200 tokens)</td><td>Compact entry contract pointing to hub, MCP, KG, and HITL rules</td></tr>
+              <tr><td><a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/docs/auditor/executive-summary.md" rel="noopener noreferrer" target="_blank"><code>docs/auditor/executive-summary.md</code></a> (<a href="../docs/auditor/executive-summary.md">raw</a>)</td><td>YAML Frontmatter + MD</td><td>5-document self-contained Auditor Pack (<code>executive-summary</code>, <code>architecture</code>, <code>research</code>, <code>metrics</code>, <code>ecosystem</code>)</td></tr>
+              <tr><td><a href="../data/evidence-manifest.json"><code>data/evidence-manifest.json</code></a></td><td>JSON + SHA-256</td><td>Verifiable capability claims with commit SHAs, hashes, and reproduction commands</td></tr>
               <tr><td><a href="../knowledge_graph.json"><code>knowledge_graph.json</code></a></td><td>JSON-LD</td><td>Unified 6-entity / 12-predicate Ecosystem Knowledge Graph</td></tr>
               <tr><td><a href="../knowledge_graph.graphml"><code>knowledge_graph.graphml</code></a></td><td>GraphML 1.0 XML</td><td>Directed graph export matching JSON node/edge sets identically</td></tr>
               <tr><td><a href="../knowledge_graph.rdf"><code>knowledge_graph.rdf</code></a></td><td>RDF/XML</td><td>Ontology-typed RDF using uppercase <code>dg:&lt;RELATION&gt;</code> predicates</td></tr>
               <tr><td><a href="../data/ecosystem-registry.json"><code>data/ecosystem-registry.json</code></a></td><td>JSON Schema v1.0</td><td>Canonical repos, agents, services, ADRs, and <code>FROZEN_READONLY</code> <code>kes</code> guard</td></tr>
               <tr><td><a href="../data/metrics.json"><code>data/metrics.json</code></a></td><td>JSON Schema v1.0</td><td>13 KPIs across 4 domains with strict <code>UNMEASURED</code> / <code>baseline_pending</code> integrity</td></tr>
-              <tr><td><a href="../RESEARCH.md"><code>RESEARCH.md</code></a> &amp; <a href="../EXPERIMENTS.md"><code>EXPERIMENTS.md</code></a></td><td>Markdown</td><td>Explicit <code>RQ1</code>&ndash;<code>RQ4</code> hypotheses and <code>EXP-2026-001</code>..<code>014</code> empirical logs</td></tr>
+              <tr><td><a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/RESEARCH.md" rel="noopener noreferrer" target="_blank"><code>RESEARCH.md</code></a> (<a href="../RESEARCH.md">raw</a>) &amp; <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/EXPERIMENTS.md" rel="noopener noreferrer" target="_blank"><code>EXPERIMENTS.md</code></a> (<a href="../EXPERIMENTS.md">raw</a>)</td><td>Markdown</td><td>Explicit <code>RQ1</code>&ndash;<code>RQ4</code> hypotheses and <code>EXP-2026-001</code>..<code>014</code> empirical logs</td></tr>
             </tbody>
           </table>
         </div>
@@ -89,7 +93,7 @@
       <!--SHELL:PAGER-->
       <nav class="pager" aria-label="Reading order">
         <a class="prev" href="../start-here/index.html" rel="prev"><small>&larr; Previous</small><strong>Start Here</strong><br><span class="note">Unified ecosystem entry portal for engineers &amp; auditors</span></a>
-        <a class="next" href="../architecture.html" rel="next"><small>Next &rarr;</small><strong>Architecture</strong><br><span class="note">How the system is built and where it runs</span></a>
+        <a class="next" href="../evidence.html" rel="next"><small>Next &rarr;</small><strong>Evidence &amp; Audit</strong><br><span class="note">Verifiable claims, SHA-256 digests, and reproduction commands</span></a>
       </nav>
       <!--/SHELL:PAGER-->
       <p class="to-top"><a href="#main">&uarr; Back to top</a></p>
@@ -112,6 +116,7 @@
             <li><a href="../index.html">Home</a></li>
             <li><a href="../start-here/index.html">Start Here</a></li>
             <li><a href="../ai-agents/index.html">AI Agents</a></li>
+            <li><a href="../evidence.html">Evidence &amp; Audit</a></li>
             <li><a href="../architecture.html">Architecture</a></li>
             <li><a href="../reference-architecture/index.html">Reference Architecture</a></li>
             <li><a href="../lifecycle.html">Lifecycle</a></li>
