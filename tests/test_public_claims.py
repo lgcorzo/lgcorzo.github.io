@@ -5,6 +5,7 @@ import pathlib
 import re
 import subprocess
 import sys
+from urllib.parse import urlparse
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANONICAL_PATH = REPO_ROOT / "data" / "canonical-claims.json"
@@ -75,6 +76,33 @@ def test_check_public_claims_script_passes() -> None:
         check=False,
     )
     assert proc.returncode == 0, f"check_public_claims.py failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+
+
+def test_homepage_has_how_to_verify_claims_table() -> None:
+    index = (REPO_ROOT / "index.html").read_text(encoding="utf-8")
+    section = re.search(
+        r'<section id="how-to-verify-claims">(.*?)</section>',
+        index,
+        re.DOTALL,
+    )
+    assert section, "Missing How to verify these claims section"
+    section_text = section.group(1)
+    assert section_text.count('data-verification-row="true"') == 10
+    for row in re.findall(
+        r'<tr data-verification-row="true">(.*?)</tr>',
+        section_text,
+        re.DOTALL,
+    ):
+        assert row.count('class="verification-method"') >= 2
+        hrefs = re.findall(r'href="(https://[^"]+)"', row)
+        assert any(
+            (parsed := urlparse(url)).scheme == "https"
+            and (
+                parsed.netloc == "lgcorzo.github.io"
+                or (parsed.netloc == "github.com" and parsed.path.startswith("/lgcorzo"))
+            )
+            for url in hrefs
+        ), f"Row missing verified public lgcorzo URL: {row}"
 
 
 def test_zero_trust_reference_is_versioned_and_sanitized() -> None:
