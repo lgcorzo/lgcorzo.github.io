@@ -179,6 +179,8 @@ def render_evidence_cards(canonical: dict, manifest: dict) -> str:
         commit_short = html.escape(rec["source_commit"][:8])
         ev_url = html.escape(rec["evidence_artifact"])
         ev_label = html.escape(rec["evidence_artifact"].rstrip("/").split("/")[-1])
+        ev_sha = html.escape(rec["sha256"])
+        local_art = html.escape(rec["local_artifact"])
         local_sha = html.escape(rec["local_sha256"])
         cmd = html.escape(rec["reproduce_command"])
         scope = html.escape(rec["verification_scope"])
@@ -193,7 +195,8 @@ def render_evidence_cards(canonical: dict, manifest: dict) -> str:
             "            <ul>\n"
             f'              <li><strong>Source commit:</strong> <a href="https://github.com/{repo}/commit/{commit}" rel="noopener noreferrer" target="_blank"><code>{commit_short}</code></a> (<code>{repo}</code>)</li>\n'
             f'              <li><strong>Immutable evidence:</strong> <a href="{ev_url}" rel="noopener noreferrer" target="_blank"><code>{ev_label}</code></a></li>\n'
-            f'              <li><strong>Local SHA-256:</strong> <code title="{local_sha}">{local_sha[:16]}&hellip;</code></li>\n'
+            f'              <li><strong>Evidence SHA-256:</strong> <code title="{ev_sha}">{ev_sha[:16]}&hellip;</code> (<code>{ev_label}</code>)</li>\n'
+            f'              <li><strong>Local snapshot SHA-256:</strong> <code title="{local_sha}">{local_sha[:16]}&hellip;</code> (<code>{local_art}</code>)</li>\n'
             f"              <li><strong>Reproduce:</strong> <code>{cmd}</code></li>\n"
             f"              <li><strong>Verification:</strong> {scope} &bull; <strong>Last checked:</strong> <code>{checked}</code></li>\n"
             f"              <li><strong>Limitations:</strong> {limits}</li>\n"
