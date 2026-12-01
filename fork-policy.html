@@ -90,7 +90,7 @@
               <code>spec-kit</code> and <code>speckit-superpowers-bridge</code>, command interfaces and output schemas
               are locked so that agent runs do not break when upstream repositories change behaviour.
             </p>
-            <p class="status-line">Status: <span class="status-tag status-verified">Verified</span></p>
+            <p class="status-line">Status: <span class="status-tag status-live-observed">Live observed</span></p>
           </div>
           <div class="card">
             <h3>2. Immediate security patching</h3>
@@ -99,7 +99,7 @@
               an upstream maintainer to merge a fix. The hourly scanner in GitHub Project 6 and Jules opens and tests
               patches immediately.
             </p>
-            <p class="status-line">Status: <span class="status-tag status-deployed">Deployed</span></p>
+            <p class="status-line">Status: <span class="status-tag status-live-observed">Live observed</span></p>
           </div>
           <div class="card">
             <h3>3. Uniform quality gates</h3>
@@ -107,7 +107,7 @@
               Every maintained fork is brought under the same automated linting and security rules:
               strict <code>clippy</code> or <code>ruff</code> settings, automated vulnerability audits, and pinned dependency versions.
             </p>
-            <p class="status-line">Status: <span class="status-tag status-verified">Verified</span></p>
+            <p class="status-line">Status: <span class="status-tag status-live-observed">Live observed</span></p>
           </div>
           <div class="card">
             <h3>4. Build hermeticity</h3>
@@ -115,7 +115,7 @@
               Containers and binaries build cleanly from pinned tags and publish to
               <code>ghcr.io/lgcorzo/*</code>, decoupling internal builds from external registry downtime or license changes.
             </p>
-            <p class="status-line">Status: <span class="status-tag status-deployed">Deployed</span></p>
+            <p class="status-line">Status: <span class="status-tag status-live-observed">Live observed</span></p>
           </div>
         </div>
       </section>
@@ -140,31 +140,31 @@
                 <td><strong>1. Remote and branch hygiene</strong></td>
                 <td>Upstream clean tags are tracked on dedicated tracking branches. Custom modifications live on isolated branches.</td>
                 <td>Branch protection rules reject direct pushes to <code>main</code>.</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
               </tr>
               <tr>
                 <td><strong>2. Strict quality gates</strong></td>
                 <td>Zero-warning policy across linters and strict type-checking mode.</td>
                 <td>CI blocks merges on any <code>clippy</code>, <code>ruff</code>, or <code>mypy</code> warning.</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
               </tr>
               <tr>
                 <td><strong>3. Hermetic builds &amp; zero <code>:latest</code></strong></td>
                 <td>All images pinned to immutable SHA-256 digests or semver releases. Floating tags are rejected.</td>
                 <td>KubeLinter and Trivy scans in CI enforce digest pinning.</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
               </tr>
               <tr>
                 <td><strong>4. Human review on upstream rebases</strong></td>
                 <td>Upstream sync PRs require automated test passes and manual sign-off before merge.</td>
                 <td>Strict Human-in-the-Loop policy. No agent merges to default branches.</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
               </tr>
               <tr>
                 <td><strong>5. Automated CVE triage</strong></td>
                 <td>Vulnerabilities tracked in GitHub Project 6 are reviewed hourly.</td>
                 <td>Hourly cron triggers scanner and Jules remediation workflows.</td>
-                <td><span class="status-tag status-deployed">Deployed</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
               </tr>
             </tbody>
           </table>

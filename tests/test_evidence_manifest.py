@@ -36,12 +36,19 @@ def test_evidence_manifest_immutable_links_and_fields() -> None:
     manifest = json.loads((REPO_ROOT / "data" / "evidence-manifest.json").read_text(encoding="utf-8"))
     records = manifest.get("records", [])
     assert len(records) == 6
+    sha64_re = re.compile(r"^[0-9a-f]{64}$")
     for rec in records:
         assert SHA40_RE.match(rec["source_commit"]), f"Non-40-char SHA on {rec['id']}"
+        assert sha64_re.match(rec["sha256"]), f"Invalid sha256 on {rec['id']}"
+        assert sha64_re.match(rec["local_sha256"]), f"Invalid local_sha256 on {rec['id']}"
+        assert rec["sha256"] != rec["local_sha256"], f"Distinct artifacts must have distinct hashes on {rec['id']}"
         assert "/blob/main/" not in rec["evidence_artifact"]
         assert "/tree/main/" not in rec["evidence_artifact"]
         assert rec["reproduce_command"].strip()
         assert rec["limitations"].strip()
+        if rec["id"] == "DG-EXEC-001":
+            assert "mission-input" in rec["claim"]
+            assert "mission-ingestion" not in rec["claim"]
 
 
 def test_auditor_pack_dates_synchronized() -> None:
@@ -85,3 +92,17 @@ def test_ai_agents_renders_markdown_via_github_and_keeps_raw() -> None:
     assert "https://github.com/lgcorzo/lgcorzo.github.io/blob/main/docs/auditor/executive-summary.md" in text
     assert "../DARK_GRAVITY_MANIFEST.md" in text
     assert "../docs/auditor/executive-summary.md" in text
+
+
+def test_architecture_and_notebooks_use_5_level_tags_and_lab_wording() -> None:
+    arch = (REPO_ROOT / "architecture.html").read_text(encoding="utf-8")
+    assert "281223f1" not in arch
+    assert "status-verified" not in arch
+    assert "status-deployed" not in arch
+    assert "server.internal.lgcorzo" not in arch
+
+    nb = (REPO_ROOT / "notebooks.html").read_text(encoding="utf-8")
+    assert "Production Kubernetes cluster" not in nb
+    assert "status-verified" not in nb
+    assert "status-deployed" not in nb
+    assert "Owner-operated Kubernetes lab cluster" in nb

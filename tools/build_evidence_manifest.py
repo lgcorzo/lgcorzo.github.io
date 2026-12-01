@@ -12,6 +12,7 @@ import hashlib
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -20,6 +21,7 @@ CANONICAL_PATH = REPO_ROOT / "data" / "canonical-claims.json"
 FACTORY_ROOT = (REPO_ROOT.parent / "rust_CACD_autonomous_factory").resolve()
 
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
+SHA64_RE = re.compile(r"^[0-9a-f]{64}$")
 
 ASSURANCE_LEVELS = (
     "designed",
@@ -36,6 +38,19 @@ def sha256_file(path: pathlib.Path) -> str:
         for chunk in iter(lambda: fh.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def sha256_git_blob(repo_dir: pathlib.Path, commit: str, rel_path: str) -> str | None:
+    if not (repo_dir / ".git").exists():
+        return None
+    proc = subprocess.run(
+        ["git", "-C", str(repo_dir), "show", f"{commit}:{rel_path}"],
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    return hashlib.sha256(proc.stdout).hexdigest()
 
 
 def load_as_of_date() -> str:
@@ -55,11 +70,18 @@ def build_manifest() -> dict:
     portal_metrics_sha = sha256_file(REPO_ROOT / "data" / "metrics.json")
     portal_sec_rem_sha = sha256_file(REPO_ROOT / "SECURITY_REMEDIATION.md")
 
-    gvisor_ev = FACTORY_ROOT / "evidence" / "security" / "live-gvisor-isolation.json"
-    gvisor_sha = sha256_file(gvisor_ev) if gvisor_ev.is_file() else portal_sec_rem_sha
+    def must_blob_sha(repo_dir: pathlib.Path, commit: str, rel_path: str) -> str:
+        digest = sha256_git_blob(repo_dir, commit, rel_path)
+        if not digest:
+            raise RuntimeError(f"Unable to compute SHA-256 for {repo_dir.name}@{commit}:{rel_path}")
+        return digest
 
-    provenance_ev = FACTORY_ROOT / "docs" / "audit" / "PROVENANCE_DG_RVP_016.md"
-    provenance_sha = sha256_file(provenance_ev) if provenance_ev.is_file() else portal_canonical_sha
+    gvisor_sha = must_blob_sha(FACTORY_ROOT, "f62fa9221f5dd84add5836ec899f6aeb168f29b3", "evidence/security/live-gvisor-isolation.json")
+    sast_sha = must_blob_sha(FACTORY_ROOT, "f62fa9221f5dd84add5836ec899f6aeb168f29b3", "crates/factory-application/tests/adversarial_suite.rs")
+    provenance_sha = must_blob_sha(FACTORY_ROOT, "f62fa9221f5dd84add5836ec899f6aeb168f29b3", "docs/audit/PROVENANCE_DG_RVP_016.md")
+    operator_sha = must_blob_sha(FACTORY_ROOT, "021d8a42b51c977cace497653f6caaa8159649c7", "crates/factory-cli/src/operator/mod.rs")
+    mcp_sha = must_blob_sha(REPO_ROOT, "8c0bd726e252432f7500b4cf66b9428a5c497358", "dark-gravity-mcp/Cargo.toml")
+    hitl_sha = must_blob_sha(FACTORY_ROOT, "f62fa9221f5dd84add5836ec899f6aeb168f29b3", "wiki/security/hitl_governance.md")
 
     records = [
         {
@@ -88,7 +110,7 @@ def build_manifest() -> dict:
             "source_commit": "f62fa9221f5dd84add5836ec899f6aeb168f29b3",
             "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/crates/factory-application/tests/adversarial_suite.rs",
             "local_artifact": "SECURITY_REMEDIATION.md",
-            "sha256": portal_sec_rem_sha,
+            "sha256": sast_sha,
             "local_sha256": portal_sec_rem_sha,
             "reproduce_command": "cargo test -p factory-application --test adversarial_suite -- --nocapture && cargo test -p factory-mcp-server",
             "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/879",
@@ -100,7 +122,7 @@ def build_manifest() -> dict:
             "id": "DG-EXEC-001",
             "title": "5-Phase Durable Mission Pipeline on Hatchet",
             "level": "live_observed",
-            "claim": "Hatchet coordinates 5 durable steps (rustant-plan, zeroclaw-execute, zeroclaw-validate, rustant-review, factory-deliver) after Kafka mission-ingestion, live-observed on v0.3.4 (0a191808).",
+            "claim": "Hatchet coordinates 5 durable steps (rustant-plan, zeroclaw-execute, zeroclaw-validate, rustant-review, factory-deliver) after Kafka mission-input ingestion, live-observed on v0.3.4 (0a191808).",
             "source_repository": "lgcorzo/rust_CACD_autonomous_factory",
             "source_commit": "f62fa9221f5dd84add5836ec899f6aeb168f29b3",
             "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md",
@@ -122,7 +144,7 @@ def build_manifest() -> dict:
             "source_commit": "021d8a42b51c977cace497653f6caaa8159649c7",
             "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/021d8a42b51c977cace497653f6caaa8159649c7/crates/factory-cli/src/operator/mod.rs",
             "local_artifact": "data/ecosystem-registry.json",
-            "sha256": portal_registry_sha,
+            "sha256": operator_sha,
             "local_sha256": portal_registry_sha,
             "reproduce_command": "cargo test -p factory-cli --test operator_integration_test",
             "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877",
@@ -137,9 +159,9 @@ def build_manifest() -> dict:
             "claim": "Read-only Rust (rmcp) MCP server exposes 6 tools and 7 dark-gravity:// resources backed by triple-format Knowledge Graph (JSON-LD, GraphML, RDF/XML) with < 100 ms p95 cached latency.",
             "source_repository": "lgcorzo/lgcorzo.github.io",
             "source_commit": "8c0bd726e252432f7500b4cf66b9428a5c497358",
-            "evidence_artifact": "https://github.com/lgcorzo/lgcorzo.github.io/tree/8c0bd726e252432f7500b4cf66b9428a5c497358/dark-gravity-mcp",
+            "evidence_artifact": "https://github.com/lgcorzo/lgcorzo.github.io/blob/8c0bd726e252432f7500b4cf66b9428a5c497358/dark-gravity-mcp/Cargo.toml",
             "local_artifact": "data/metrics.json",
-            "sha256": portal_metrics_sha,
+            "sha256": mcp_sha,
             "local_sha256": portal_metrics_sha,
             "reproduce_command": "cargo test --manifest-path dark-gravity-mcp/Cargo.toml && pytest -q",
             "ci_run": "https://github.com/lgcorzo/lgcorzo.github.io/pull/71",
@@ -156,7 +178,7 @@ def build_manifest() -> dict:
             "source_commit": "f62fa9221f5dd84add5836ec899f6aeb168f29b3",
             "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/wiki/security/hitl_governance.md",
             "local_artifact": "data/canonical-claims.json",
-            "sha256": portal_canonical_sha,
+            "sha256": hitl_sha,
             "local_sha256": portal_canonical_sha,
             "reproduce_command": "python3 scripts/check_public_claims.py",
             "ci_run": "https://github.com/lgcorzo/lgcorzo.github.io/actions/workflows/site-consistency.yml",
@@ -196,24 +218,43 @@ def validate_manifest(existing: dict, as_of_date: str) -> list[str]:
             errors.append(f"Record {rid} evidence_artifact must start with https://")
         elif "/blob/main/" in evidence_url or "/tree/main/" in evidence_url:
             errors.append(f"Record {rid} evidence_artifact uses mutable main branch link: {evidence_url}")
-        elif "/blob/" in evidence_url or "/tree/" in evidence_url:
-            if f"/{source_commit}/" not in evidence_url:
-                errors.append(
-                    f"Record {rid} evidence_artifact does not match source_commit {source_commit}: {evidence_url}"
-                )
-            if source_repo and source_repo not in evidence_url:
-                errors.append(
-                    f"Record {rid} evidence_artifact does not match source_repository {source_repo}: {evidence_url}"
-                )
+        elif f"/blob/{source_commit}/" not in evidence_url:
+            errors.append(
+                f"Record {rid} evidence_artifact must point to an immutable /blob/{source_commit}/ file: {evidence_url}"
+            )
+        elif source_repo and source_repo not in evidence_url:
+            errors.append(
+                f"Record {rid} evidence_artifact does not match source_repository {source_repo}: {evidence_url}"
+            )
+
+        ev_sha = rec.get("sha256", "")
+        local_sha = rec.get("local_sha256", "")
+        if not SHA64_RE.match(ev_sha):
+            errors.append(f"Record {rid} sha256 '{ev_sha}' is not a 64-char hex digest")
+        if not SHA64_RE.match(local_sha):
+            errors.append(f"Record {rid} local_sha256 '{local_sha}' is not a 64-char hex digest")
 
         local_rel = rec.get("local_artifact")
         if not local_rel or not (REPO_ROOT / local_rel).is_file():
             errors.append(f"Missing local_artifact '{local_rel}' on {rid}")
         else:
             actual_sha = sha256_file(REPO_ROOT / local_rel)
-            if rec.get("local_sha256") != actual_sha:
+            if local_sha != actual_sha:
                 errors.append(
-                    f"SHA-256 mismatch for {rid} ({local_rel}): manifest={rec.get('local_sha256')} actual={actual_sha}"
+                    f"SHA-256 mismatch for {rid} ({local_rel}): manifest={local_sha} actual={actual_sha}"
+                )
+            if not evidence_url.endswith(f"/{local_rel}") and ev_sha == local_sha:
+                errors.append(
+                    f"Record {rid} has identical sha256 and local_sha256 despite distinct artifacts"
+                )
+
+        if f"/blob/{source_commit}/" in evidence_url:
+            rel_ev_path = evidence_url.split(f"/blob/{source_commit}/", 1)[1]
+            target_repo = REPO_ROOT if source_repo == "lgcorzo/lgcorzo.github.io" else FACTORY_ROOT
+            actual_ev_sha = sha256_git_blob(target_repo, source_commit, rel_ev_path)
+            if actual_ev_sha is not None and ev_sha != actual_ev_sha:
+                errors.append(
+                    f"Evidence SHA-256 mismatch for {rid} ({rel_ev_path}@{source_commit[:8]}): manifest={ev_sha} actual={actual_ev_sha}"
                 )
 
         last_checked = rec.get("last_checked", "")

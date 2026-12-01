@@ -62,7 +62,7 @@
             <li>The code is five Rust crates. The inner crate does no I/O.</li>
             <li>A mission is five Hatchet steps. Untrusted code runs only in a gVisor sandbox.</li>
             <li>ADR-008 adds a Kubernetes object, <code>AgentWorkspace</code>, and hard sandbox limits.</li>
-            <li>Tags show how much is proven: <a href="index.html#status-tags">Designed, Implemented, Deployed, Verified</a>.</li>
+            <li>Tags show how much is proven: <a href="index.html#status-tags">Designed, Implemented, CI tested, Live observed, Independently verified</a>.</li>
           </ul>
         </div>
       </section>
@@ -130,7 +130,7 @@
           <li><strong><code>factory-deliver</code></strong>Opens a pull request that links the issue. A human reviews and merges.</li>
         </ol>
         <p class="status-line">
-          Status: <span class="status-tag status-deployed">Deployed</span> <span class="status-tag status-verified">Verified</span>
+          Status: <span class="status-tag status-live-observed">Live observed</span>
           Task names: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-application/src/workflows/autonomous_mission.rs"><code>autonomous_mission.rs</code></a>.
           A full end-to-end run on <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a> (<code>diag-mission-1794303600-1794303618</code> / Hatchet run <code>e07c7bc1-3164-4460-99c1-3473cd842150</code>) succeeded across all 5 steps in <code>3m 03s</code> and is recorded in <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md"><code>PROVENANCE_DG_RVP_016.md</code></a>.
         </p>
@@ -179,9 +179,9 @@
             <tbody>
               <tr><td>Decision text (v3, accepted 2026-10-30)</td><td><span class="status-tag status-designed">Designed</span></td><td>The v3.1 amendment is marked &ldquo;Proposed, pending Architecture Board review&rdquo; in the ADR file.</td></tr>
               <tr><td>Code merged in PR #547</td><td><span class="status-tag status-implemented">Implemented</span></td><td>CRD, operator, admission policies and tests are in the repository.</td></tr>
-              <tr><td><code>AgentWorkspace</code> CRD installed</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Present in the cluster since 2026-10-31.</td></tr>
-              <tr><td>Admission policies for sandbox limits</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Policies and bindings <code>dg-sandbox-bounds-jobs</code> and <code>-pods</code> are live.</td></tr>
-              <tr><td>Operator running and managing workspaces</td><td><span class="status-tag status-implemented">Implemented</span></td><td>No operator pod and no <code>AgentWorkspace</code> objects were found on 2026-10-31.</td></tr>
+              <tr><td><code>AgentWorkspace</code> CRD installed</td><td><span class="status-tag status-live-observed">Live observed</span></td><td>Present in the cluster since 2026-10-31 (re-checked 2026-12-01).</td></tr>
+              <tr><td>Admission policies for sandbox limits</td><td><span class="status-tag status-live-observed">Live observed</span></td><td>Policies and bindings <code>dg-sandbox-bounds-jobs</code> and <code>-pods</code> are live (<code>30Mi</code>/<code>250m</code> micro-sandbox and <code>512Mi</code>/<code>500m</code> compilation-sandbox).</td></tr>
+              <tr><td>Operator running and managing workspaces</td><td><span class="status-tag status-ci-tested">CI tested</span> <span class="status-tag status-live-observed">Live observed</span></td><td><code>WorkspaceController::reconcile</code> wired in <code>factory-cli</code> (PR #877) and <code>agents/factory-operator</code> running on the owner's lab cluster (checked 2026-12-01; see <a href="evidence.html#DG-OP-001"><code>DG-OP-001</code></a>). Historical note: on 2026-10-31 no operator pod existed yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -204,15 +204,15 @@
           <table>
             <thead><tr><th scope="col">Namespace</th><th scope="col">What runs there</th><th scope="col">Status</th></tr></thead>
             <tbody>
-              <tr><td><code>agents</code></td><td>Factory worker, deep-research worker, Git poller and MCP server (image <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a> / <code>7ce46c2d</code>).</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td><code>orchestrators</code></td><td>The Hatchet engine and KEDA autoscaler.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td><code>confluent</code></td><td>Kafka brokers and KRaft controller, managed by the Confluent operator.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td><code>factory-sandboxes</code> &amp; <code>development</code></td><td>Sandbox jobs on the <code>gvisor</code> runtime class (<code>io.containerd.runsc.v1</code>), under <code>PodSecurity=restricted</code>, default-deny egress, and 512Mi/500m bounds.</td><td><span class="status-tag status-verified">Verified</span></td></tr>
-              <tr><td><code>llm-apps</code></td><td>LiteLLM, R2R, Semantica, MLflow, Ollama, OpenWebUI and document tools.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td><code>storage</code></td><td>PostgreSQL (CloudNativePG, 3 instances), MinIO, Redis, RabbitMQ.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td><code>security</code></td><td>Keycloak for sign-in.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td><code>openziti</code></td><td>OpenZiti controller and router.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td><code>jules-remediator</code>, <code>ml-apps</code></td><td>The remediation service and the MLOps package.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
+              <tr><td><code>agents</code></td><td>Factory worker, deep-research worker, Git poller, <code>factory-operator</code>, and MCP server (release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a> / <code>0a191808</code>, <code>main</code> <code>f62fa922</code>).</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>orchestrators</code></td><td>The Hatchet engine and KEDA autoscaler.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>confluent</code></td><td>Kafka brokers and KRaft controller, managed by the Confluent operator.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>factory-sandboxes</code> &amp; <code>development</code></td><td>Sandbox jobs on the <code>gvisor</code> runtime class (<code>io.containerd.runsc.v1</code>), under <code>PodSecurity=restricted</code>, default-deny egress, and dual <code>30Mi</code>/<code>250m</code> &amp; <code>512Mi</code>/<code>500m</code> bounds.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>llm-apps</code></td><td>LiteLLM, R2R, Semantica, MLflow, Ollama, OpenWebUI and document tools.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>storage</code></td><td>PostgreSQL (CloudNativePG, 3 instances), MinIO, Redis, RabbitMQ.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>security</code></td><td>Keycloak for sign-in.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>openziti</code></td><td>OpenZiti controller and router.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td><code>jules-remediator</code>, <code>ml-apps</code></td><td>The remediation service and the MLOps package.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -230,11 +230,11 @@
           <table>
             <thead><tr><th scope="col">Boundary</th><th scope="col">How it works</th><th scope="col">Status</th></tr></thead>
             <tbody>
-              <tr><td>Sandbox</td><td>Generated code runs under gVisor (runtime class <code>gvisor</code>, handler <code>runsc</code>). Firecracker was considered and not chosen, because gVisor starts faster and fits Kubernetes.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
-              <tr><td>Resource limits</td><td>512Mi and 500m per container, checked when the job is created.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
+              <tr><td>Sandbox</td><td>Generated code runs under gVisor (runtime class <code>gvisor</code>, handler <code>runsc</code>). Firecracker was considered and not chosen, because gVisor starts faster and fits Kubernetes.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+              <tr><td>Resource limits</td><td>Dual profiles: <code>30Mi</code>/<code>250m</code> micro-sandbox and <code>512Mi</code>/<code>500m</code> compilation-sandbox per container, checked when the job is created.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
               <tr><td>Identity</td><td>Missions are signed with Ed25519 keys as W3C verifiable credentials.</td><td><span class="status-tag status-implemented">Implemented</span></td></tr>
               <tr><td>Secrets</td><td>Vault tokens that last five minutes, wiped from memory on drop.</td><td><span class="status-tag status-implemented">Implemented</span></td></tr>
-              <tr><td>Network</td><td>OpenZiti overlay. The controller and router run; the claim of zero inbound ports is not verified here.</td><td><span class="status-tag status-deployed">Deployed</span></td></tr>
+              <tr><td>Network</td><td>OpenZiti overlay. The controller and router run; the claim of zero inbound ports is not verified here.</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
               <tr><td>Spend</td><td>Halts missions at 90% of a daily budget (default $50, so $45) and flags a rise above $1 per minute.</td><td><span class="status-tag status-implemented">Implemented</span></td></tr>
               <tr><td>Human approval</td><td>The pipeline only opens a pull or merge request. It has no merge step, so a person merges.</td><td><span class="status-tag status-implemented">Implemented</span></td></tr>
             </tbody>
@@ -258,8 +258,8 @@
           <table>
             <thead><tr><th scope="col">File</th><th scope="col">What it covers</th><th scope="col">Limit</th></tr></thead>
             <tbody>
-              <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md"><code>PROVENANCE_DG_RVP_016.md</code></a></td><td>Format, lint, adversarial, unit-test, live gVisor, and Hatchet E2E mission gates passed.</td><td>Verified on 2026-11-10 for release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a> (<code>281223f1</code>).</td></tr>
-              <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security/live-gvisor-isolation.json"><code>live-gvisor-isolation.json</code></a></td><td>Live MicroK8s gVisor (<code>runsc</code>) positive/negative isolation probes and end-to-end Hatchet mission attestation (<code>sandbox-job-a68ab421-mmzwz</code>).</td><td>Verified on 2026-11-09 on <code>server.internal.lgcorzo</code>.</td></tr>
+              <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md"><code>PROVENANCE_DG_RVP_016.md</code></a></td><td>Format, lint, adversarial, unit-test, live gVisor, and Hatchet EE mission gates passed.</td><td>Live observed for release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a> (<code>0a191808</code>) / <code>main</code> (<code>f62fa922</code>), re-checked 2026-12-01 (see <a href="evidence.html#DG-EXEC-001"><code>DG-EXEC-001</code></a>).</td></tr>
+              <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/evidence/security/live-gvisor-isolation.json"><code>live-gvisor-isolation.json</code></a></td><td>Live MicroK8s gVisor (<code>runsc</code>) positive/negative isolation probes and end-to-end Hatchet mission attestation (<code>sandbox-job-a68ab421-mmzwz</code>).</td><td>Live observed on the owner's single-node lab cluster (2026-11-09; re-checked 2026-12-01; see <a href="evidence.html#DG-SEC-001"><code>DG-SEC-001</code></a>).</td></tr>
               <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/REMEDIATION_REPORT_013.md"><code>REMEDIATION_REPORT_013.md</code></a></td><td>Full DG-RVP-013 closure report: fail-closed execution policy, gVisor runtime verification, and 5-step Hatchet run <code>e32a4202-2a30-44a4-b1dd-ef23f620e481</code>.</td><td>Single-cluster verification on 2026-11-09.</td></tr>
               <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/baseline.md"><code>baseline.md</code></a></td><td>Workloads, custom resources and permissions in the cluster.</td><td>Historical snapshot of 2026-10-01; superseded by <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/GITOPS_RUNTIME_VERIFICATION.md"><code>GITOPS_RUNTIME_VERIFICATION.md</code></a> (2026-11-09).</td></tr>
               <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/reliability-tests.md"><code>reliability-tests.md</code></a></td><td>Killed worker recovery and a failing-test scenario.</td><td>Historical snapshot of 2026-10-15; updated in <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/WORKFLOW_RELIABILITY.md"><code>WORKFLOW_RELIABILITY.md</code></a> (2026-11-09).</td></tr>
