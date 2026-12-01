@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidence &amp; Assurance: Dark Gravity Lab</title>
+  <meta name="description" content="Verifiable capability cards, SHA-256 evidence digests, immutable commit references, and reproduction commands for Dark Gravity.">
+  <link rel="canonical" href="https://lgcorzo.github.io/evidence.html">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2300f0ff' d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <!--SHELL:HEADER-->
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html" class="site-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span>Dark Gravity Lab</span></a>
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="start-here/index.html" class="nav-link" title="5-minute onboarding across repos, RQs, metrics & MCP">Start Here</a></li>
+          <li><a href="ai-agents/index.html" class="nav-link" title="Quick-entry portal for external AI coding agents">AI Agents</a></li>
+          <li><a href="evidence.html" class="nav-link" aria-current="page" title="Assurance cards, SHA-256 hashes, and independent verification boundaries">Evidence &amp; Audit</a></li>
+          <li><a href="architecture.html" class="nav-link">Architecture</a></li>
+          <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
+          <li><a href="lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
+          <li><a href="fork-policy.html" class="nav-link" title="Dependency governance: 42 maintained open-source forks">Fork policy</a></li>
+          <li><a href="metrics.html" class="nav-link" title="Development, Quality, Security &amp; Agents KPIs">Metrics</a></li>
+          <li><a href="notebooks.html" class="nav-link">Lab notebook</a></li>
+          <li><a href="https://github.com/lgcorzo" class="nav-link" title="GitHub profile and ecosystem overview (@lgcorzo)">GitHub Overview</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!--/SHELL:HEADER-->
+
+  <main id="main">
+    <div class="container">
+      <p class="breadcrumb"><a href="index.html">Home</a> &rsaquo; Evidence &amp; Assurance</p>
+
+      <section class="hero" aria-labelledby="top">
+        <p class="hero-tagline">Assurance &bull; Provenance &bull; Reproducibility</p>
+        <h1 id="top">Evidence &amp; Assurance</h1>
+        <p class="lede">
+          Every technical claim on this portal is backed by a structured assurance card with an immutable commit reference, SHA-256 digest, reproducible command, and explicit limitations.
+        </p>
+        <div class="callout">
+          <strong>Assurance Boundary:</strong> A passing test does not by itself prove a system is secure, and a live lab run does not prove it operates safely under all conditions. Owner-published evidence is labeled <code>Live observed</code> — never <code>Independently verified</code>.
+        </div>
+        <div class="cta-group" style="margin-top: 1rem;">
+          <a href="data/evidence-manifest.json" class="btn btn-primary">Download evidence-manifest.json</a>
+          <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/REMEDIATION_REPORT.md" class="btn btn-secondary" rel="noopener noreferrer" target="_blank">Remediation Report</a>
+          <a href="metrics.html" class="btn btn-secondary">Platform Metrics</a>
+        </div>
+      </section>
+
+      <section id="levels">
+        <h2>Unambiguous Assurance Levels</h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th scope="col">Level</th><th scope="col">Meaning</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="status-tag status-designed">Designed</span></td><td>Specified in architecture or ADRs; not yet implemented in code.</td></tr>
+              <tr><td><span class="status-tag status-implemented">Implemented</span></td><td>Source code exists in the repository and compiles cleanly.</td></tr>
+              <tr><td><span class="status-tag status-ci-tested">CI tested</span></td><td>Automated unit, integration, or security tests pass in CI.</td></tr>
+              <tr><td><span class="status-tag status-live-observed">Live observed</span></td><td>Observed in real execution on the owner's lab cluster (owner-published evidence).</td></tr>
+              <tr><td><span class="status-tag status-independently-verified">Independently verified</span></td><td>Reproduced and signed off by an independent third party (none currently claimed).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cards">
+        <h2>Verifiable Capability Cards (Checked 2026-12-01)</h2>
+        <div class="grid-2">
+          <article class="card" id="DG-SEC-001">
+            <h3><code>DG-SEC-001</code> &mdash; gVisor Sandbox Isolation (FR-008 / CTRL-02)</h3>
+            <p><span class="status-tag status-live-observed">Live observed</span></p>
+            <p><strong>Claim:</strong> Untrusted workloads execute inside Kubernetes Jobs in <code>factory-sandboxes</code> using <code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, and ValidatingAdmissionPolicy bounds.</p>
+            <ul>
+              <li><strong>Source commit:</strong> <code>f62fa922</code> (<code>rust_CACD_autonomous_factory</code>)</li>
+              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security/live-gvisor-isolation.json" rel="noopener noreferrer" target="_blank"><code>live-gvisor-isolation.json</code></a></li>
+              <li><strong>Test:</strong> <code>kubectl get runtimeclass gvisor -o jsonpath='{.handler}' &amp;&amp; runsc --version</code></li>
+              <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
+              <li><strong>Limitations:</strong> Host-level <code>containerd-shim-runsc-v1</code> (<code>runsc release-20261109.0</code>) and kernel <code>4.19.0-gvisor</code> were observed on the owner's single-node lab cluster; independent third-party audit has not been performed.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="DG-SEC-002">
+            <h3><code>DG-SEC-002</code> &mdash; Adversarial Diff SAST Scanner &amp; Webhook Hardening</h3>
+            <p><span class="status-tag status-ci-tested">CI tested</span></p>
+            <p><strong>Claim:</strong> Heuristic SAST diff scanner blocks <code>27/40</code> held-out adversarial evasions (<code>67.50%</code> TPR, <code>0.00%</code> FPR on <code>20</code> benign cases); GitHub webhook deserialization enforces <code>1 MiB</code> + UTF-8 bounds (Issue #827).</p>
+            <ul>
+              <li><strong>Source commit:</strong> <code>f62fa922</code> (PR <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/879" rel="noopener noreferrer" target="_blank">#879</a>)</li>
+              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/SECURITY_REMEDIATION.md" rel="noopener noreferrer" target="_blank"><code>SECURITY_REMEDIATION.md</code></a></li>
+              <li><strong>Test:</strong> <code>cargo test -p factory-application --test adversarial_suite -- --nocapture</code></li>
+              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
+              <li><strong>Limitations:</strong> <code>13/40</code> held-out evasions remain missed; static regex+AST diff inspection is a heuristic tripwire, not a substitute for gVisor isolation or human review.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="DG-EXEC-001">
+            <h3><code>DG-EXEC-001</code> &mdash; 5-Phase Durable Mission Pipeline on Hatchet</h3>
+            <p><span class="status-tag status-live-observed">Live observed</span></p>
+            <p><strong>Claim:</strong> Hatchet coordinates 5 durable steps (<code>rustant-plan</code>, <code>zeroclaw-execute</code>, <code>zeroclaw-validate</code>, <code>rustant-review</code>, <code>factory-deliver</code>) after Kafka <code>mission-ingestion</code>.</p>
+            <ul>
+              <li><strong>Source commit:</strong> <code>0a191808</code> (<a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4" rel="noopener noreferrer" target="_blank"><code>v0.3.4</code></a>)</li>
+              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md" rel="noopener noreferrer" target="_blank"><code>PROVENANCE_DG_RVP_016.md</code></a></li>
+              <li><strong>Test:</strong> <code>kubectl -n agents logs deploy/factory-worker -c worker --tail=50</code></li>
+              <li><strong>Verification:</strong> Owner &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
+              <li><strong>Limitations:</strong> Observed on a single-node 31 GiB lab cluster; multi-node chaos drills and multi-day soak tests remain <code>Designed</code>.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="DG-OP-001">
+            <h3><code>DG-OP-001</code> &mdash; AgentWorkspace CRD &amp; Active Operator Controller (ADR-008)</h3>
+            <p><span class="status-tag status-live-observed">Live observed</span></p>
+            <p><strong>Claim:</strong> <code>AgentWorkspace</code> CRD is installed in Kubernetes, <code>WorkspaceController::reconcile</code> is wired into <code>kube::runtime::Controller</code> in <code>factory-cli</code>, and <code>agents/factory-operator</code> runs on the lab cluster.</p>
+            <ul>
+              <li><strong>Source commit:</strong> <code>021d8a42</code> (PR <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877" rel="noopener noreferrer" target="_blank">#877</a>)</li>
+              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877" rel="noopener noreferrer" target="_blank">PR #877</a></li>
+              <li><strong>Test:</strong> <code>cargo test -p factory-cli --test operator_integration_test</code></li>
+              <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
+              <li><strong>Limitations:</strong> CRD installation, CLI controller wiring, and cluster pod stability are verified separately; large-scale multi-workspace reconciliation stress testing has not been run.</li>
+            </ul>
+          </article>
+
+          <article class="card" id="DG-MCP-001">
+            <h3><code>DG-MCP-001</code> &mdash; Read-Only Rust <code>dark-gravity-mcp</code> &amp; Knowledge Graph</h3>
+            <p><span class="status-tag status-ci-tested">CI tested</span></p>
+            <p><strong>Claim:</strong> Read-only Rust (<code>rmcp</code>) MCP server exposes 6 tools and 7 <code>dark-gravity://</code> resources backed by triple-format Knowledge Graph (JSON-LD, GraphML, RDF/XML) with <code>&lt; 100 ms</code> p95 cached latency.</p>
+            <ul>
+              <li><strong>Source commit:</strong> <code>8c0bd72</code> (PR <a href="https://github.com/lgcorzo/lgcorzo.github.io/pull/71" rel="noopener noreferrer" target="_blank">#71</a>)</li>
+              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/lgcorzo.github.io/tree/main/dark-gravity-mcp" rel="noopener noreferrer" target="_blank"><code>dark-gravity-mcp/</code></a></li>
+              <li><strong>Test:</strong> <code>cargo test --manifest-path dark-gravity-mcp/Cargo.toml &amp;&amp; pytest -q</code></li>
+              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
+              <li><strong>Limitations:</strong> Strictly read-only public documentation server; unmeasured fleet-wide KPIs remain <code>UNMEASURED</code> (<code>baseline_pending</code>).</li>
+            </ul>
+          </article>
+
+          <article class="card" id="DG-GOV-001">
+            <h3><code>DG-GOV-001</code> &mdash; Vertex 4 HITL Merge Governance &amp; Compliance Qualification</h3>
+            <p><span class="status-tag status-implemented">Implemented</span></p>
+            <p><strong>Claim:</strong> Autonomous agents cannot merge directly to <code>main</code> (Vertex 4 HITL enforced); EU AI Act and SOC 2 controls are architectural readiness measures with no third-party certification claimed.</p>
+            <ul>
+              <li><strong>Source commit:</strong> <code>f62fa922</code></li>
+              <li><strong>Evidence:</strong> <a href="data/canonical-claims.json"><code>data/canonical-claims.json</code></a></li>
+              <li><strong>Test:</strong> <code>python3 scripts/check_public_claims.py</code></li>
+              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
+              <li><strong>Limitations:</strong> HITL Vertices 1&ndash;3 remain <code>Designed</code>; only Vertex 4 (manual PR review and merge) is enforced across repository branch protection and agent rules.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="toolchain">
+        <h2>Assurance Toolchain</h2>
+        <ul>
+          <li><strong>Active in CI:</strong> GitHub Actions, CodeQL, Gitleaks, Trivy, SHA-256 manifest verification (<code>tools/build_evidence_manifest.py --check</code>), and JSON Schema validation.</li>
+          <li><strong>Planned (<span class="status-tag status-designed">Designed</span>):</strong> OpenSSF Scorecard, Syft SBOM generation, Cosign artifact signing, and GitHub Artifact Attestations.</li>
+        </ul>
+      </section>
+
+      <!--SHELL:PAGER-->
+      <nav class="pager" aria-label="Reading order">
+        <a class="prev" href="ai-agents/index.html" rel="prev"><small>&larr; Previous</small><strong>AI Agents</strong><br><span class="note">Machine-readable Auditor Pack, KG, Manifest &amp; Rust MCP</span></a>
+        <a class="next" href="architecture.html" rel="next"><small>Next &rarr;</small><strong>Architecture</strong><br><span class="note">How the system is built and where it runs</span></a>
+      </nav>
+      <!--/SHELL:PAGER-->
+      <p class="to-top"><a href="#main">&uarr; Back to top</a></p>
+    </div>
+  </main>
+
+  <!--SHELL:FOOTER-->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <p class="footer-title">About this site</p>
+          <p>A public engineering notebook. Every claim carries a status tag;
+          see <a href="index.html#status-tags">what the tags mean</a> and the
+          <a href="index.html#glossary">glossary</a>.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Pages</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="start-here/index.html">Start Here</a></li>
+            <li><a href="ai-agents/index.html">AI Agents</a></li>
+            <li><a href="evidence.html">Evidence &amp; Audit</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="reference-architecture/index.html">Reference Architecture</a></li>
+            <li><a href="lifecycle.html">Lifecycle</a></li>
+            <li><a href="fork-policy.html">Fork policy</a></li>
+            <li><a href="metrics.html">Metrics</a></li>
+            <li><a href="notebooks.html">Lab notebook</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-title">Sources</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory">Main repository</a></li>
+            <li><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/tree/main/evidence">Evidence folder</a></li>
+            <li><a href="https://github.com/lgcorzo">All public repositories</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Site content &amp; original code: MIT License. Forked repositories: respective upstream open-source licenses.</span>
+        <span>Version: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a></span>
+      </div>
+    </div>
+  </footer>
+  <!--/SHELL:FOOTER-->
+</body>
+</html>

@@ -111,6 +111,9 @@ def main() -> int:
     valid_statuses = {
         "designed",
         "implemented",
+        "ci_tested",
+        "live_observed",
+        "independently_verified",
         "tested",
         "deployed",
         "runtime_verified",
@@ -131,7 +134,7 @@ def main() -> int:
         if not evidence_src.startswith("https://"):
             errors.append(f"Fact {fid} is missing a valid https:// evidence_source link")
 
-        if status in ("verified", "runtime_verified") and has_factory_repo:
+        if status in ("verified", "runtime_verified", "live_observed") and has_factory_repo:
             if "live-gvisor-isolation.json" in evidence_src:
                 rel_ev_file = "evidence/security/live-gvisor-isolation.json"
                 ev_path = factory_repo_root / rel_ev_file

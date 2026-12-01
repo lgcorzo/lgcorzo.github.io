@@ -1,12 +1,20 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-11-10",
+  "as_of_date": "2026-12-01",
   "source_repository": {
     "repository": "lgcorzo/rust_CACD_autonomous_factory",
     "branch": "main",
     "release_tag": "v0.3.4",
-    "commit_sha": "281223f1",
+    "release_commit_sha": "0a1918081ac6307051aee73ffadddb372e032db8",
+    "commit_sha": "f62fa922",
     "audit_directory": "docs/audit"
+  },
+  "assurance_levels": {
+    "designed": "Specified in architecture or ADRs; not yet implemented in code.",
+    "implemented": "Source code exists in the repository and compiles cleanly.",
+    "ci_tested": "Automated unit, integration, or security tests pass in CI.",
+    "live_observed": "Observed in real execution on the owner's lab cluster (owner-published evidence).",
+    "independently_verified": "Reproduced and signed off by an independent third party (none currently claimed)."
   },
   "repository_statistics": {
     "public_repositories_total": 64,
@@ -27,15 +35,15 @@
       "fact_id": "FACT-WORKSPACE-CRATES",
       "category": "architecture",
       "claim": "The Rust workspace consists of 5 crates (factory-core, factory-application, factory-infrastructure, factory-mcp-server, factory-cli) on Rust Edition 2024.",
-      "verification_status": "verified",
+      "verification_status": "ci_tested",
       "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/Cargo.toml",
       "required_pages": ["index.html", "architecture.html"]
     },
     {
       "fact_id": "FACT-MISSION-DAG-PHASES",
       "category": "lifecycle",
-      "claim": "The Hatchet mission workflow executes 5 durable steps (rustant-plan, zeroclaw-execute, zeroclaw-validate, rustant-review, factory-deliver) triggered after Kafka mission-input ingestion, runtime-verified on v0.3.4 via Hatchet run e07c7bc1-3164-4460-99c1-3473cd842150 (diag-mission-1794303600-1794303618).",
-      "verification_status": "verified",
+      "claim": "The Hatchet mission workflow executes 5 durable steps (rustant-plan, zeroclaw-execute, zeroclaw-validate, rustant-review, factory-deliver) triggered after Kafka mission-input ingestion, live-observed on v0.3.4 via Hatchet run e07c7bc1-3164-4460-99c1-3473cd842150 (diag-mission-1794303600-1794303618).",
+      "verification_status": "live_observed",
       "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md",
       "required_pages": ["index.html", "architecture.html", "lifecycle.html", "notebooks.html"]
     },
@@ -43,7 +51,7 @@
       "fact_id": "FACT-SANDBOX-ISOLATION",
       "category": "security",
       "claim": "Untrusted execution routes through SandboxDriver and Kubernetes Jobs in factory-sandboxes/development using RuntimeClass=gvisor (runsc), PodSecurity restricted, and fail-closed zero-trust admission across all environments.",
-      "verification_status": "verified",
+      "verification_status": "live_observed",
       "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security/live-gvisor-isolation.json",
       "required_pages": ["index.html", "architecture.html", "lifecycle.html", "fork-policy.html"]
     },

@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dark Gravity: Autonomous Software Factory</title>
-  <meta name="description" content="Experimental software factory in Rust &amp; Kubernetes. AI agents propose pull requests in isolated sandboxes with human-in-the-loop merge governance.">
+  <title>Dark Gravity — Autonomous Software Engineering Lab</title>
+  <meta name="description" content="An open, evidence-driven autonomous software engineering research platform. AI agents build. Sandboxes contain. Evidence proves. Humans decide.">
   <link rel="canonical" href="https://lgcorzo.github.io/">
   <meta property="og:site_name" content="Dark Gravity Lab">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Dark Gravity: Autonomous Software Factory">
-  <meta property="og:description" content="Experimental software factory in Rust &amp; Kubernetes. AI agents propose pull requests in isolated sandboxes with human-in-the-loop merge governance.">
+  <meta property="og:title" content="Dark Gravity — Autonomous Software Engineering Lab">
+  <meta property="og:description" content="Building autonomous software factories under real-world constraints. AI agents build. Sandboxes contain. Evidence proves. Humans decide.">
   <meta property="og:url" content="https://lgcorzo.github.io/">
   <meta property="og:image" content="https://lgcorzo.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dark Gravity: Autonomous Software Factory">
-  <meta name="twitter:description" content="Experimental software factory in Rust &amp; Kubernetes. AI agents propose pull requests in isolated sandboxes with human-in-the-loop merge governance.">
+  <meta name="twitter:title" content="Dark Gravity — Autonomous Software Engineering Lab">
+  <meta name="twitter:description" content="Building autonomous software factories under real-world constraints. AI agents build. Sandboxes contain. Evidence proves. Humans decide.">
   <meta name="twitter:image" content="https://lgcorzo.github.io/assets/og-image.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2300f0ff' d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
@@ -32,6 +32,7 @@
           <li><a href="index.html" class="nav-link" aria-current="page">Home</a></li>
           <li><a href="start-here/index.html" class="nav-link" title="5-minute onboarding across repos, RQs, metrics & MCP">Start Here</a></li>
           <li><a href="ai-agents/index.html" class="nav-link" title="Quick-entry portal for external AI coding agents">AI Agents</a></li>
+          <li><a href="evidence.html" class="nav-link" title="Assurance cards, SHA-256 hashes, and independent verification boundaries">Evidence &amp; Audit</a></li>
           <li><a href="architecture.html" class="nav-link">Architecture</a></li>
           <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
@@ -49,212 +50,145 @@
     <div class="container">
 
       <section class="hero" aria-labelledby="top">
-        <p class="hero-tagline">Industrial AI Systems &bull; Autonomous Software Engineering &bull; Cloud-Native Architecture</p>
-        <h1 id="top">An autonomous software factory in Rust and Kubernetes where AI agents propose pull requests in isolated sandboxes and a human decides the merge</h1>
-        
-        <div class="research-question">
-          <strong>Research Question</strong>
-          Can autonomous coding agents be contained within deterministic security boundaries and strict budget limits, while keeping human-in-the-loop merge governance?
-        </div>
-
+        <p class="hero-tagline">DARK GRAVITY &bull; ENGINEERING RESEARCH LAB &bull; OPEN ENGINEERING RESEARCH</p>
+        <h1 id="top">Building autonomous software factories under real-world constraints.</h1>
         <p class="lede">
-          Dark Gravity is an experimental research system that turns a GitHub issue
-          into a verified <abbr title="Pull Request">PR</abbr>. Autonomous agents do the implementation work inside
-          locked-down <abbr title="User-space kernel container sandbox">gVisor</abbr> sandboxes, and a human maintainer always makes the merge decision.
-        </p>
-        <p class="lede">
-          It is built for engineers exploring how agentic autonomy, micro-sandboxing, and strict operational controls can live together. It is a personal engineering research lab, not a commercial product.
+          <strong>AI agents build. Sandboxes contain. Evidence proves. Humans decide.</strong><br>
+          Research into autonomous software engineering, constrained computing, security boundaries, and verifiable execution.
         </p>
 
         <div class="cta-group">
-          <a href="notebooks.html" class="btn btn-primary">Open Lab Notebook &rarr;</a>
-          <a href="https://github.com/lgcorzo" class="btn btn-secondary">GitHub Overview (@lgcorzo)</a>
-          <a href="architecture.html" class="btn btn-secondary">Architecture</a>
-          <a href="lifecycle.html" class="btn btn-secondary">Mission Lifecycle</a>
-          <a href="fork-policy.html" class="btn btn-secondary">Fork Policy</a>
+          <a href="architecture.html" class="btn btn-primary">See the factory &rarr;</a>
+          <a href="evidence.html" class="btn btn-secondary">Audit the evidence</a>
+          <a href="notebooks.html" class="btn btn-secondary">Lab Notebook</a>
+          <a href="start-here/index.html" class="btn btn-secondary">Start Here</a>
         </div>
 
         <p class="status-line" style="margin-top: 1.25rem;">
-          <strong>Honest status:</strong> latest release is <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a>. An end-to-end mission (<code>real-mission-e7-001-1794296036</code> / Hatchet run <code>766277c0-ad06-41e0-9e36-9134736d7464</code>) has executed and succeeded across all 5 Hatchet steps on the lab cluster. Multi-node chaos drills and soak tests remain in Designed status (not published as verified).
+          <strong>Honest status (checked 2026-12-01):</strong> Experimental system &middot; Personal research lab &middot; No third-party certification (EU AI Act, SOC 2 or other) is claimed. Latest release is <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4"><code>v0.3.4</code></a> (tag commit <code>0a191808</code>); active <code>main</code> is at <code>f62fa922</code>. The <strong>5-phase durable mission pipeline</strong> has executed end-to-end on the lab cluster, while multi-node chaos drills and soak tests remain <code>Designed</code>.
         </p>
       </section>
 
-      <nav class="toc" aria-label="On this page">
-        <h2>On this page</h2>
-        <ol>
-          <li><a href="#site-map">Where do I find what?</a></li>
-          <li><a href="#status-tags">What do the status tags mean?</a></li>
-          <li><a href="#works-today">What works today? (Actual Factory Status)</a></li>
-          <li><a href="#projects">Which projects are there?</a></li>
-          <li><a href="#glossary">What do the terms mean?</a></li>
-        </ol>
-      </nav>
+      <section id="execution-loop" aria-labelledby="loop-heading">
+        <h2 id="loop-heading">The Autonomous Execution Loop</h2>
+        <div class="loop-grid">
+          <div class="loop-step"><span class="loop-num">01</span><h3>GitHub issue</h3><p>A defined engineering task</p></div>
+          <div class="loop-step"><span class="loop-num">02</span><h3>AI agents</h3><p>Plan and implement</p></div>
+          <div class="loop-step"><span class="loop-num">03</span><h3>Isolated sandbox</h3><p>Constrained execution</p></div>
+          <div class="loop-step"><span class="loop-num">04</span><h3>Validation</h3><p>Tests and security gates</p></div>
+          <div class="loop-step"><span class="loop-num">05</span><h3>Pull request</h3><p>Reviewable code and evidence</p></div>
+          <div class="loop-step"><span class="loop-num">06</span><h3>Human approval</h3><p>Final merge decision</p></div>
+        </div>
+      </section>
 
-      <section id="site-map">
-        <h2>Where do I find what?</h2>
-        <p>Read the pages in this order, or jump straight to your question.</p>
-        <div class="table-container">
-          <table>
-            <thead><tr><th scope="col">Your question</th><th scope="col">Go to</th></tr></thead>
-            <tbody>
-              <tr><td>What is each component and where does it run?</td><td><a href="architecture.html">Architecture</a></td></tr>
-              <tr><td>How is the Zero Trust GitOps control plane operated?</td><td><a href="reference-architecture/">Reference Architecture</a></td></tr>
-              <tr><td>What happens between an issue and a pull request?</td><td><a href="lifecycle.html">Lifecycle</a></td></tr>
-              <tr><td>Why does the lab fork open-source projects?</td><td><a href="fork-policy.html">Fork policy</a></td></tr>
-              <tr><td>What was tried, what broke, what was learned?</td><td><a href="notebooks.html">Lab notebook</a></td></tr>
-              <tr><td>What does a word like <abbr title="Custom Resource Definition">CRD</abbr> or <abbr title="Directed Acyclic Graph">DAG</abbr> mean?</td><td><a href="#glossary">Glossary</a> (below)</td></tr>
-            </tbody>
-          </table>
+      <section id="audiences" aria-labelledby="audiences-heading">
+        <h2 id="audiences-heading">Choose Your Entry Point</h2>
+        <div class="grid-3">
+          <div class="card">
+            <span class="audience-badge">Technical</span>
+            <h3>For Engineers</h3>
+            <p>Code, 5-crate Rust workspace, APIs, local execution, CI, and empirical experiments.</p>
+            <p><a href="architecture.html">Architecture</a> &middot; <a href="lifecycle.html">Lifecycle</a> &middot; <a href="reference-architecture/">Reference Architecture</a></p>
+          </div>
+          <div class="card">
+            <span class="audience-badge">Assurance</span>
+            <h3>For Auditors</h3>
+            <p>Verifiable capability cards, SHA-256 digests, security controls, reproducibility, and limitations.</p>
+            <p><a href="evidence.html">Evidence &amp; Audit</a> &middot; <a href="ai-agents/index.html">AI Agents</a> &middot; <a href="metrics.html">Metrics</a></p>
+          </div>
+          <div class="card">
+            <span class="audience-badge">Executive</span>
+            <h3>For Industry &amp; Research</h3>
+            <p>Industrial problem statement, constrained compute efficiency, outcomes, and research collaboration.</p>
+            <p><a href="start-here/index.html">Start Here</a> &middot; <a href="#constrained-engineering">Autonomy Under Constraints</a> &middot; <a href="notebooks.html">Lab Notebook</a></p>
+          </div>
         </div>
       </section>
 
       <section id="status-tags">
-        <h2>What do the status tags mean?</h2>
-        <p>Every claim, component, and capability on this site carries one of four explicit status tags:</p>
+        <h2>Unambiguous Assurance Levels</h2>
+        <p>Every claim and capability on this portal uses one of five explicit levels. Owner-published lab runs are labeled <strong>Live observed</strong> — never <strong>Independently verified</strong>.</p>
         <div class="status-legend">
-          <div class="status-legend-item"><span class="status-tag status-verified">Verified</span><span>Confirmed by published test suites or empirical evidence files.</span></div>
-          <div class="status-legend-item"><span class="status-tag status-deployed">Deployed</span><span>Running and reconciled in the Kubernetes cluster or production CI/CD workflows.</span></div>
-          <div class="status-legend-item"><span class="status-tag status-implemented">Implemented</span><span>Code exists in workspace, compiles cleanly, and passes automated unit/integration tests.</span></div>
-          <div class="status-legend-item"><span class="status-tag status-designed">Designed</span><span>Described in specifications or wiki architecture only; live cluster verification in progress.</span></div>
+          <div class="status-legend-item"><span class="status-tag status-designed">Designed</span><span>Specified in architecture or ADRs; not yet implemented.</span></div>
+          <div class="status-legend-item"><span class="status-tag status-implemented">Implemented</span><span>Source code exists and compiles cleanly.</span></div>
+          <div class="status-legend-item"><span class="status-tag status-ci-tested">CI tested</span><span>Automated unit, integration, or security tests pass in CI.</span></div>
+          <div class="status-legend-item"><span class="status-tag status-live-observed">Live observed</span><span>Observed in real execution on the owner's lab cluster.</span></div>
+          <div class="status-legend-item"><span class="status-tag status-independently-verified">Independently verified</span><span>Reproduced by an independent third party (none claimed).</span></div>
         </div>
-        <p class="note">
-          Compliance wording: all controls are architectural readiness measures. No third-party certification (EU AI Act, SOC 2 or other) is claimed.
-        </p>
       </section>
 
       <section id="works-today">
-        <h2>What works today? (Actual Factory Status)</h2>
+        <h2>What Works Today (Checked 2026-12-01)</h2>
         <p>
-          Each capability below is stated in plain language with its verification tag, evidence source, and expandable technical details. Checked on 2026-11-10 against the repository (<a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a>) and the lab cluster.
+          Reconciled against release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4"><code>v0.3.4</code></a> (<code>0a191808</code>) and current <code>main</code> (<code>f62fa922</code>). Full SHA-256 cards live on <a href="evidence.html">Evidence &amp; Assurance</a>.
         </p>
         <div class="table-container">
           <table>
             <thead>
-              <tr><th scope="col">Capability</th><th scope="col">Status</th><th scope="col">Plain-Language Summary &amp; Evidence</th></tr>
+              <tr><th scope="col">Capability</th><th scope="col">Level</th><th scope="col">Summary &amp; Evidence Card</th></tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Rust 5-crate workspace &amp; quality gates</strong></td>
-                <td><span class="status-tag status-verified">Verified</span></td>
-                <td>
-                  The core factory codebase compiles without warnings and passes all linter, adversarial, and unit-test gates.
-                  <details>
-                    <summary>Technical details &amp; evidence source</summary>
-                    <div>
-                      Source: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md"><code>docs/audit/PROVENANCE_DG_RVP_016.md</code></a> (release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a>, commit <code>281223f1</code>).
-                      Architecture follows a 5-crate onion model (<code>factory-core</code>, <code>factory-application</code>, <code>factory-infrastructure</code>, <code>factory-mcp-server</code>, <code>factory-cli</code>) on Rust Edition 2024 (<code>rustc 1.85+</code>).
-                    </div>
-                  </details>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Forensic memory zeroization</strong></td>
-                <td><span class="status-tag status-implemented">Implemented</span> <span class="status-tag status-verified">Verified</span></td>
-                <td>
-                  Ephemeral credentials and <abbr title="Model Context Protocol">MCP</abbr> tokens in RAM undergo an automated null-byte wipe on drop to prevent forensic memory dumping.
-                  <details>
-                    <summary>Technical details &amp; benchmark context</summary>
-                    <div>
-                      Credential carriers derive <code>Zeroize</code> and <code>ZeroizeOnDrop</code>. Criterion micro-benchmarks measure this forensic wipe at <strong>54.2 ns</strong> (0.0542 &micro;s) on AMD x86_64 hardware.
-                      Source: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-core/benches/zeroize_benchmark.rs"><code>crates/factory-core/benches/zeroize_benchmark.rs</code></a>. Reproduce via <code>cargo bench -p factory-core --bench zeroize_benchmark</code>.
-                    </div>
-                  </details>
-                </td>
+                <td><span class="status-tag status-ci-tested">CI tested</span></td>
+                <td>5-crate onion workspace (<code>factory-core</code>, <code>factory-application</code>, <code>factory-infrastructure</code>, <code>factory-mcp-server</code>, <code>factory-cli</code>) on Rust Edition 2024. <a href="evidence.html#DG-EXEC-001"><code>DG-EXEC-001</code></a></td>
               </tr>
               <tr>
                 <td><strong>5-phase durable mission pipeline</strong></td>
-                <td><span class="status-tag status-deployed">Deployed</span> <span class="status-tag status-verified">Verified</span></td>
-                <td>
-                  Missions execute a 5-step workflow (plan, execute, validate, review, deliver) on Hatchet with automatic task retries and state checkpointing.
-                  <details>
-                    <summary>Technical details &amp; worker deployment</summary>
-                    <div>
-                      Workers run release image <code>7ce46c2d</code> (<a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a>) in namespace <code>agents</code>.
-                      Hatchet coordinates <code>rustant-plan</code>, <code>zeroclaw-execute</code>, <code>zeroclaw-validate</code>, <code>rustant-review</code>, and <code>factory-deliver</code>. Live run <code>diag-mission-1794303600-1794303618</code> (<code>e07c7bc1-3164-4460-99c1-3473cd842150</code>) succeeded across all 5 steps in <code>3m 03s</code>; recorded in <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md"><code>PROVENANCE_DG_RVP_016.md</code></a>.
-                    </div>
-                  </details>
-                </td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
+                <td>Hatchet coordinates <code>rustant-plan</code>, <code>zeroclaw-execute</code>, <code>zeroclaw-validate</code>, <code>rustant-review</code>, and <code>factory-deliver</code> after Kafka ingestion. <a href="evidence.html#DG-EXEC-001"><code>DG-EXEC-001</code></a></td>
               </tr>
               <tr>
-                <td><strong>Micro-sandbox limits enforced at admission</strong></td>
-                <td><span class="status-tag status-deployed">Deployed</span> <span class="status-tag status-verified">Verified</span></td>
-                <td>
-                  Untrusted code execution pods run inside <code>factory-sandboxes</code> (512Mi RAM / 500m CPU, <code>PodSecurity=restricted</code>) under gVisor isolation, blocking unisolated or runaway processes.
-                  <details>
-                    <summary>Technical details &amp; admission policies</summary>
-                    <div>
-                      Enforced by Kubernetes <code>PodSecurity: restricted</code> and resource limits in <code>factory-sandboxes</code> (and ValidatingAdmissionPolicies <code>dg-sandbox-bounds-jobs</code> and <code>dg-sandbox-bounds-pods</code>).
-                      Sandbox containers run under <code>RuntimeClass=gvisor</code> (<abbr title="User-space kernel container sandbox">gVisor</abbr> <code>runsc</code> kernel emulation, <code>io.containerd.runsc.v1</code>) with <code>readOnlyRootFilesystem: true</code> and dropped capabilities (verified via pod <code>sandbox-job-a68ab421-mmzwz</code>, <code>exit_code: 0</code>).
-                      Source: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security/live-gvisor-isolation.json"><code>evidence/security/live-gvisor-isolation.json</code></a>, <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/benchmarks/resource-profiling-512mi.json"><code>resource-profiling-512mi.json</code></a>, and <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/deploy/policies/validating-admission-policies.yaml"><code>deploy/policies/</code></a>.
-                    </div>
-                  </details>
-                </td>
+                <td><strong>gVisor sandbox isolation (FR-008 / CTRL-02)</strong></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
+                <td><code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, and ValidatingAdmissionPolicy bounds; host <code>containerd-shim-runsc-v1</code> observed. <a href="evidence.html#DG-SEC-001"><code>DG-SEC-001</code></a></td>
               </tr>
               <tr>
-                <td><strong>AgentWorkspace custom resource (<abbr title="Architecture Decision Record">ADR</abbr>-008)</strong></td>
-                <td><span class="status-tag status-deployed">Deployed</span> <span class="status-tag status-implemented">Implemented</span></td>
-                <td>
-                  A declarative Kubernetes specification defines the repository, target branch, and immutable resource envelope for agent workspaces.
-                  <details>
-                    <summary>Technical details &amp; controller state</summary>
-                    <div>
-                      The <code>agentworkspaces.darkgravity.io</code> <abbr title="Custom Resource Definition">CRD</abbr> is installed in the cluster.
-                      The operator controller is implemented in <code>factory-cli</code> using <code>kube-rs</code> v0.93. Active reconciliation loop operates within the CLI binary.
-                    </div>
-                  </details>
-                </td>
+                <td><strong>Adversarial SAST &amp; webhook hardening</strong></td>
+                <td><span class="status-tag status-ci-tested">CI tested</span></td>
+                <td>Held-out SAST diff scanner: <code>27/40</code> blocked (<code>67.50%</code> TPR, <code>0.00%</code> FPR on <code>20</code> benign); webhook <code>1 MiB</code> + UTF-8 bounds (Issue #827). <a href="evidence.html#DG-SEC-002"><code>DG-SEC-002</code></a></td>
               </tr>
               <tr>
-                <td><strong><abbr title="Financial Operations">FinOps</abbr> budget limits and spend velocity guard</strong></td>
+                <td><strong>AgentWorkspace (ADR-008) &mdash; CRD, controller &amp; pod</strong></td>
+                <td><span class="status-tag status-ci-tested">CI tested</span> <span class="status-tag status-live-observed">Live observed</span></td>
+                <td>CRD installed (<code>Live observed</code>), <code>WorkspaceController::reconcile</code> wired in <code>factory-cli</code> (<code>CI tested</code>, PR #877), and <code>factory-operator</code> running. <a href="evidence.html#DG-OP-001"><code>DG-OP-001</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>Read-only Rust <code>dark-gravity-mcp</code> &amp; KG</strong></td>
+                <td><span class="status-tag status-ci-tested">CI tested</span></td>
+                <td>6 read-only tools &amp; 7 <code>dark-gravity://</code> resources over triple-format Knowledge Graph (<code>&lt; 100 ms</code> p95). <a href="evidence.html#DG-MCP-001"><code>DG-MCP-001</code></a></td>
+              </tr>
+              <tr>
+                <td><strong>Vertex 4 HITL &amp; FinOps guardrails</strong></td>
                 <td><span class="status-tag status-implemented">Implemented</span></td>
-                <td>
-                  Missions are halted automatically if daily spend reaches 90% of the limit or if expenditure accelerates faster than $1.00 per minute.
-                  <details>
-                    <summary>Technical details &amp; LiteLLM headers</summary>
-                    <div>
-                      Implemented in <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-application/src/agents/finops.rs"><code>finops.rs</code></a> with unit tests.
-                      Default threshold: halts at $45.00 of $50.00 daily budget. Outbound requests inject LiteLLM virtual tags (<code>x-vtags-team</code>, <code>x-vtags-epic</code>). Halting triggers a <code>budget-exceeded</code> Kafka event.
-                    </div>
-                  </details>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Cryptographic Non-Human Identity (<abbr title="Non-Human Identity">NHI</abbr>)</strong></td>
-                <td><span class="status-tag status-implemented">Implemented</span></td>
-                <td>
-                  Autonomous agents sign every mission intake, tool call, and code diff with asymmetric keypairs for tamper-evident provenance.
-                  <details>
-                    <summary>Technical details &amp; W3C credentials</summary>
-                    <div>
-                      Implemented via Ed25519 asymmetric keypairs (<code>ed25519-dalek</code> v2) producing W3C Verifiable Credential envelopes (<code>Ed25519Signature2020</code>).
-                      Source: <code>crates/factory-core/src/security_nhi.rs</code> and <code>evidence/security-tests.md</code>.
-                    </div>
-                  </details>
-                </td>
-              </tr>
-              <tr>
-                <td><strong>Multi-node chaos drills and soak testing</strong></td>
-                <td><span class="status-tag status-designed">Designed</span></td>
-                <td>
-                  Multi-node cluster failure drills and continuous multi-day soak tests are architecturally planned but not yet published as verified facts.
-                  <details>
-                    <summary>Technical details &amp; reliability status</summary>
-                    <div>
-                      Single-worker kill recovery is verified in <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/reliability-tests.md"><code>reliability-tests.md</code></a>.
-                      Chaos Mesh broker-loss and multi-node failure injection scenarios remain in Designed status.
-                    </div>
-                  </details>
-                </td>
+                <td>Manual PR merge enforced (Vertex 4); Vertices 1&ndash;3 and multi-node chaos/soak tests remain <code>Designed</code>. <a href="evidence.html#DG-GOV-001"><code>DG-GOV-001</code></a></td>
               </tr>
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="constrained-engineering">
+        <h2>Resource-Constrained Autonomous Engineering</h2>
+        <div class="research-question">
+          <strong>Autonomy Under Constraints</strong>
+          Can an autonomous software factory operate reliably with limited compute, memory, and budget?
+        </div>
+        <p>
+          Dark Gravity runs on a single-node <strong>31 GiB RAM + 12 GiB RTX 3060</strong> lab host. Rather than assuming unlimited cloud compute, we track eight operational dimensions (fleet-wide aggregates remain <code>UNMEASURED</code> / <code>baseline_pending</code> on <a href="metrics.html">Metrics</a> until <code>N &ge; 10</code> frozen-repo runs are completed):
+        </p>
+        <ul>
+          <li>Peak memory per mission &amp; CPU / wall-clock execution time</li>
+          <li>Token cost per task &amp; time to generate a Pull Request</li>
+          <li>Task completion rate &amp; PR test pass rate</li>
+          <li>Human interventions required &amp; security failures / recoveries</li>
+        </ul>
       </section>
 
       <section id="projects">
         <h2>Which projects are there?</h2>
         <p>
-          I maintain 64 public repositories on GitHub (10 original source repositories + 54 maintained forks and upstream mirrors), verified on 2026-11-15. Here are the core projects grouped by function:
+          The ecosystem comprises <strong>64 public repositories</strong> on GitHub (<strong>22 original</strong> source repositories + <strong>42 maintained</strong> open-source forks; historical EXP-2026-011/012 audits also included 5 private/archived repositories = 69 total), reconciled on <code>2026-12-01</code>:
         </p>
         <div class="grid-2">
           <div class="card">
@@ -283,7 +217,7 @@
           <div class="card">
             <h3>Open-Source Governance</h3>
             <p>
-              I maintain 42 dependencies as independent forks to guarantee <abbr title="Spec-Driven Development">SDD</abbr> interface stability, zero-warning linter gates, and automated security patching.
+              I maintain <strong>42 maintained</strong> dependencies as independent forks to guarantee <abbr title="Spec-Driven Development">SDD</abbr> interface stability, zero-warning linter gates, and automated security patching.
               Read the full rationale on the <a href="fork-policy.html">Fork policy</a> page or inspect all repositories on <a href="https://github.com/lgcorzo?tab=repositories">GitHub</a>.
             </p>
           </div>
@@ -334,6 +268,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="start-here/index.html">Start Here</a></li>
             <li><a href="ai-agents/index.html">AI Agents</a></li>
+            <li><a href="evidence.html">Evidence &amp; Audit</a></li>
             <li><a href="architecture.html">Architecture</a></li>
             <li><a href="reference-architecture/index.html">Reference Architecture</a></li>
             <li><a href="lifecycle.html">Lifecycle</a></li>
