@@ -10,10 +10,13 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANONICAL_PATH = REPO_ROOT / "data" / "canonical-claims.json"
+MANIFEST_PATH = REPO_ROOT / "data" / "evidence-manifest.json"
+SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 
 REQUIRED_PAGES = [
     "index.html",
@@ -62,6 +65,28 @@ def main() -> int:
     optional_metrics = REPO_ROOT / "metrics.html"
     if optional_metrics.is_file():
         pages["metrics.html"] = optional_metrics.read_text(encoding="utf-8")
+
+    # 5. Verify evidence-manifest.json immutability & Auditor Pack as_of_date sync
+    if not MANIFEST_PATH.is_file():
+        errors.append(f"Missing evidence manifest: {MANIFEST_PATH}")
+    else:
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        for rec in manifest.get("records", []):
+            rid = rec.get("id", "<unknown>")
+            commit = rec.get("source_commit", "")
+            if not SHA40_RE.match(commit):
+                errors.append(f"Manifest {rid} source_commit '{commit}' is not a 40-char hex SHA")
+            ev_url = rec.get("evidence_artifact", "")
+            if "/blob/main/" in ev_url or "/tree/main/" in ev_url:
+                errors.append(f"Manifest {rid} uses mutable main link: {ev_url}")
+
+    as_of_date = canonical.get("as_of_date", "")
+    for name in ("executive-summary", "architecture", "research", "metrics", "ecosystem"):
+        doc_path = REPO_ROOT / "docs" / "auditor" / f"{name}.md"
+        if not doc_path.is_file():
+            errors.append(f"Missing Auditor Pack file: {doc_path}")
+        elif f'as_of_date: "{as_of_date}"' not in doc_path.read_text(encoding="utf-8"):
+            errors.append(f"{doc_path.relative_to(REPO_ROOT)} missing as_of_date: \"{as_of_date}\"")
 
     if errors:
         for err in errors:
@@ -133,6 +158,8 @@ def main() -> int:
         evidence_src = fact.get("evidence_source", "")
         if not evidence_src.startswith("https://"):
             errors.append(f"Fact {fid} is missing a valid https:// evidence_source link")
+        elif "/blob/main/" in evidence_src or "/tree/main/" in evidence_src:
+            errors.append(f"Fact {fid} uses mutable main branch link in evidence_source: {evidence_src}")
 
         if status in ("verified", "runtime_verified", "live_observed") and has_factory_repo:
             if "live-gvisor-isolation.json" in evidence_src:
@@ -167,6 +194,28 @@ def main() -> int:
                             errors.append(f"Fact {fid} backed by mock evidence class, forbidden for verified status")
                     except Exception as e:
                         errors.append(f"Fact {fid} corrupt evidence record {filename}: {e}")
+
+    # 5. Verify evidence-manifest.json immutability & Auditor Pack as_of_date sync
+    if not MANIFEST_PATH.is_file():
+        errors.append(f"Missing evidence manifest: {MANIFEST_PATH}")
+    else:
+        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        for rec in manifest.get("records", []):
+            rid = rec.get("id", "<unknown>")
+            commit = rec.get("source_commit", "")
+            if not SHA40_RE.match(commit):
+                errors.append(f"Manifest {rid} source_commit '{commit}' is not a 40-char hex SHA")
+            ev_url = rec.get("evidence_artifact", "")
+            if "/blob/main/" in ev_url or "/tree/main/" in ev_url:
+                errors.append(f"Manifest {rid} uses mutable main link: {ev_url}")
+
+    as_of_date = canonical.get("as_of_date", "")
+    for name in ("executive-summary", "architecture", "research", "metrics", "ecosystem"):
+        doc_path = REPO_ROOT / "docs" / "auditor" / f"{name}.md"
+        if not doc_path.is_file():
+            errors.append(f"Missing Auditor Pack file: {doc_path}")
+        elif f'as_of_date: "{as_of_date}"' not in doc_path.read_text(encoding="utf-8"):
+            errors.append(f"{doc_path.relative_to(REPO_ROOT)} missing as_of_date: \"{as_of_date}\"")
 
     if errors:
         for err in errors:

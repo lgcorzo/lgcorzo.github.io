@@ -49,7 +49,7 @@
         </div>
         <div class="cta-group" style="margin-top: 1rem;">
           <a href="data/evidence-manifest.json" class="btn btn-primary">Download evidence-manifest.json</a>
-          <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/REMEDIATION_REPORT.md" class="btn btn-secondary" rel="noopener noreferrer" target="_blank">Remediation Report</a>
+          <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/ef0576b38742ef01de0c99ec9f9445741ef09606/REMEDIATION_REPORT.md" class="btn btn-secondary" rel="noopener noreferrer" target="_blank">Remediation Report</a>
           <a href="metrics.html" class="btn btn-secondary">Platform Metrics</a>
         </div>
       </section>
@@ -73,86 +73,94 @@
       </section>
 
       <section id="cards">
+        <!--CANONICAL:EVIDENCE_CARDS-->
         <h2>Verifiable Capability Cards (Checked 2026-12-01)</h2>
         <div class="grid-2">
           <article class="card" id="DG-SEC-001">
             <h3><code>DG-SEC-001</code> &mdash; gVisor Sandbox Isolation (FR-008 / CTRL-02)</h3>
             <p><span class="status-tag status-live-observed">Live observed</span></p>
-            <p><strong>Claim:</strong> Untrusted workloads execute inside Kubernetes Jobs in <code>factory-sandboxes</code> using <code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, and ValidatingAdmissionPolicy bounds.</p>
+            <p><strong>Claim:</strong> Untrusted workloads execute inside Kubernetes Jobs in factory-sandboxes using RuntimeClass=gvisor (runsc), PodSecurity restricted, dual resource profiles (30Mi/250m micro-sandbox and 512Mi/500m compilation-sandbox), and ValidatingAdmissionPolicy bounds.</p>
             <ul>
-              <li><strong>Source commit:</strong> <code>f62fa922</code> (<code>rust_CACD_autonomous_factory</code>)</li>
-              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security/live-gvisor-isolation.json" rel="noopener noreferrer" target="_blank"><code>live-gvisor-isolation.json</code></a></li>
-              <li><strong>Test:</strong> <code>kubectl get runtimeclass gvisor -o jsonpath='{.handler}' &amp;&amp; runsc --version</code></li>
+              <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/f62fa9221f5dd84add5836ec899f6aeb168f29b3" rel="noopener noreferrer" target="_blank"><code>f62fa922</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
+              <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/evidence/security/live-gvisor-isolation.json" rel="noopener noreferrer" target="_blank"><code>live-gvisor-isolation.json</code></a></li>
+              <li><strong>Local SHA-256:</strong> <code title="f24d25f34bb9cabed648092de9d09521c9c1609a50c650be1292414645792cb8">f24d25f34bb9cabe&hellip;</code></li>
+              <li><strong>Reproduce:</strong> <code>kubectl get runtimeclass gvisor -o jsonpath=&#x27;{.handler}&#x27; &amp;&amp; runsc --version</code></li>
               <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
-              <li><strong>Limitations:</strong> Host-level <code>containerd-shim-runsc-v1</code> (<code>runsc release-20261109.0</code>) and kernel <code>4.19.0-gvisor</code> were observed on the owner's single-node lab cluster; independent third-party audit has not been performed.</li>
+              <li><strong>Limitations:</strong> Host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner&#x27;s single-node lab cluster; independent third-party audit has not been performed.</li>
             </ul>
           </article>
 
           <article class="card" id="DG-SEC-002">
             <h3><code>DG-SEC-002</code> &mdash; Adversarial Diff SAST Scanner &amp; Webhook Hardening</h3>
             <p><span class="status-tag status-ci-tested">CI tested</span></p>
-            <p><strong>Claim:</strong> Heuristic SAST diff scanner blocks <code>27/40</code> held-out adversarial evasions (<code>67.50%</code> TPR, <code>0.00%</code> FPR on <code>20</code> benign cases); GitHub webhook deserialization enforces <code>1 MiB</code> + UTF-8 bounds (Issue #827).</p>
+            <p><strong>Claim:</strong> Heuristic SAST diff scanner blocks 27/40 held-out adversarial evasions (67.50% TPR, 0.00% FPR on 20 benign cases); GitHub webhook deserialization enforces 1 MiB + UTF-8 bounds (Issue #827).</p>
             <ul>
-              <li><strong>Source commit:</strong> <code>f62fa922</code> (PR <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/879" rel="noopener noreferrer" target="_blank">#879</a>)</li>
-              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/SECURITY_REMEDIATION.md" rel="noopener noreferrer" target="_blank"><code>SECURITY_REMEDIATION.md</code></a></li>
-              <li><strong>Test:</strong> <code>cargo test -p factory-application --test adversarial_suite -- --nocapture</code></li>
+              <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/f62fa9221f5dd84add5836ec899f6aeb168f29b3" rel="noopener noreferrer" target="_blank"><code>f62fa922</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
+              <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/crates/factory-application/tests/adversarial_suite.rs" rel="noopener noreferrer" target="_blank"><code>adversarial_suite.rs</code></a></li>
+              <li><strong>Local SHA-256:</strong> <code title="f24d25f34bb9cabed648092de9d09521c9c1609a50c650be1292414645792cb8">f24d25f34bb9cabe&hellip;</code></li>
+              <li><strong>Reproduce:</strong> <code>cargo test -p factory-application --test adversarial_suite -- --nocapture &amp;&amp; cargo test -p factory-mcp-server</code></li>
               <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
-              <li><strong>Limitations:</strong> <code>13/40</code> held-out evasions remain missed; static regex+AST diff inspection is a heuristic tripwire, not a substitute for gVisor isolation or human review.</li>
+              <li><strong>Limitations:</strong> 13/40 held-out evasions remain missed; static regex+AST diff inspection is a heuristic tripwire, not a substitute for gVisor isolation or human review.</li>
             </ul>
           </article>
 
           <article class="card" id="DG-EXEC-001">
             <h3><code>DG-EXEC-001</code> &mdash; 5-Phase Durable Mission Pipeline on Hatchet</h3>
             <p><span class="status-tag status-live-observed">Live observed</span></p>
-            <p><strong>Claim:</strong> Hatchet coordinates 5 durable steps (<code>rustant-plan</code>, <code>zeroclaw-execute</code>, <code>zeroclaw-validate</code>, <code>rustant-review</code>, <code>factory-deliver</code>) after Kafka <code>mission-ingestion</code>.</p>
+            <p><strong>Claim:</strong> Hatchet coordinates 5 durable steps (rustant-plan, zeroclaw-execute, zeroclaw-validate, rustant-review, factory-deliver) after Kafka mission-ingestion, live-observed on v0.3.4 (0a191808).</p>
             <ul>
-              <li><strong>Source commit:</strong> <code>0a191808</code> (<a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4" rel="noopener noreferrer" target="_blank"><code>v0.3.4</code></a>)</li>
-              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/PROVENANCE_DG_RVP_016.md" rel="noopener noreferrer" target="_blank"><code>PROVENANCE_DG_RVP_016.md</code></a></li>
-              <li><strong>Test:</strong> <code>kubectl -n agents logs deploy/factory-worker -c worker --tail=50</code></li>
+              <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/f62fa9221f5dd84add5836ec899f6aeb168f29b3" rel="noopener noreferrer" target="_blank"><code>f62fa922</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
+              <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md" rel="noopener noreferrer" target="_blank"><code>PROVENANCE_DG_RVP_016.md</code></a></li>
+              <li><strong>Local SHA-256:</strong> <code title="15475997e8bf372c13039c8e7d3778433d6b824247ae9ea76d39e3176fd4169c">15475997e8bf372c&hellip;</code></li>
+              <li><strong>Reproduce:</strong> <code>kubectl -n agents logs deploy/factory-worker -c worker --tail=50</code></li>
               <li><strong>Verification:</strong> Owner &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
-              <li><strong>Limitations:</strong> Observed on a single-node 31 GiB lab cluster; multi-node chaos drills and multi-day soak tests remain <code>Designed</code>.</li>
+              <li><strong>Limitations:</strong> Observed on a single-node 31 GiB lab cluster; multi-node chaos drills and multi-day soak tests remain Designed.</li>
             </ul>
           </article>
 
           <article class="card" id="DG-OP-001">
             <h3><code>DG-OP-001</code> &mdash; AgentWorkspace CRD &amp; Active Operator Controller (ADR-008)</h3>
             <p><span class="status-tag status-live-observed">Live observed</span></p>
-            <p><strong>Claim:</strong> <code>AgentWorkspace</code> CRD is installed in Kubernetes, <code>WorkspaceController::reconcile</code> is wired into <code>kube::runtime::Controller</code> in <code>factory-cli</code>, and <code>agents/factory-operator</code> runs on the lab cluster.</p>
+            <p><strong>Claim:</strong> AgentWorkspace CRD is installed in Kubernetes, WorkspaceController::reconcile is wired into kube::runtime::Controller in factory-cli, and agents/factory-operator runs on the lab cluster.</p>
             <ul>
-              <li><strong>Source commit:</strong> <code>021d8a42</code> (PR <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877" rel="noopener noreferrer" target="_blank">#877</a>)</li>
-              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877" rel="noopener noreferrer" target="_blank">PR #877</a></li>
-              <li><strong>Test:</strong> <code>cargo test -p factory-cli --test operator_integration_test</code></li>
+              <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/021d8a42b51c977cace497653f6caaa8159649c7" rel="noopener noreferrer" target="_blank"><code>021d8a42</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
+              <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/021d8a42b51c977cace497653f6caaa8159649c7/crates/factory-cli/src/operator/mod.rs" rel="noopener noreferrer" target="_blank"><code>mod.rs</code></a></li>
+              <li><strong>Local SHA-256:</strong> <code title="84f749d16be2d60638c9fc67f882c59e5741b5765129c734739d141bff8e0350">84f749d16be2d606&hellip;</code></li>
+              <li><strong>Reproduce:</strong> <code>cargo test -p factory-cli --test operator_integration_test</code></li>
               <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
               <li><strong>Limitations:</strong> CRD installation, CLI controller wiring, and cluster pod stability are verified separately; large-scale multi-workspace reconciliation stress testing has not been run.</li>
             </ul>
           </article>
 
           <article class="card" id="DG-MCP-001">
-            <h3><code>DG-MCP-001</code> &mdash; Read-Only Rust <code>dark-gravity-mcp</code> &amp; Knowledge Graph</h3>
+            <h3><code>DG-MCP-001</code> &mdash; Read-Only Rust dark-gravity-mcp Server &amp; Knowledge Graph</h3>
             <p><span class="status-tag status-ci-tested">CI tested</span></p>
-            <p><strong>Claim:</strong> Read-only Rust (<code>rmcp</code>) MCP server exposes 6 tools and 7 <code>dark-gravity://</code> resources backed by triple-format Knowledge Graph (JSON-LD, GraphML, RDF/XML) with <code>&lt; 100 ms</code> p95 cached latency.</p>
+            <p><strong>Claim:</strong> Read-only Rust (rmcp) MCP server exposes 6 tools and 7 dark-gravity:// resources backed by triple-format Knowledge Graph (JSON-LD, GraphML, RDF/XML) with &lt; 100 ms p95 cached latency.</p>
             <ul>
-              <li><strong>Source commit:</strong> <code>8c0bd72</code> (PR <a href="https://github.com/lgcorzo/lgcorzo.github.io/pull/71" rel="noopener noreferrer" target="_blank">#71</a>)</li>
-              <li><strong>Evidence:</strong> <a href="https://github.com/lgcorzo/lgcorzo.github.io/tree/main/dark-gravity-mcp" rel="noopener noreferrer" target="_blank"><code>dark-gravity-mcp/</code></a></li>
-              <li><strong>Test:</strong> <code>cargo test --manifest-path dark-gravity-mcp/Cargo.toml &amp;&amp; pytest -q</code></li>
+              <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/lgcorzo.github.io/commit/8c0bd726e252432f7500b4cf66b9428a5c497358" rel="noopener noreferrer" target="_blank"><code>8c0bd726</code></a> (<code>lgcorzo/lgcorzo.github.io</code>)</li>
+              <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/lgcorzo.github.io/tree/8c0bd726e252432f7500b4cf66b9428a5c497358/dark-gravity-mcp" rel="noopener noreferrer" target="_blank"><code>dark-gravity-mcp</code></a></li>
+              <li><strong>Local SHA-256:</strong> <code title="81abf3b9d05433a221a15239cd4207895d6be227c068cf211554954e5de5555d">81abf3b9d05433a2&hellip;</code></li>
+              <li><strong>Reproduce:</strong> <code>cargo test --manifest-path dark-gravity-mcp/Cargo.toml &amp;&amp; pytest -q</code></li>
               <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
-              <li><strong>Limitations:</strong> Strictly read-only public documentation server; unmeasured fleet-wide KPIs remain <code>UNMEASURED</code> (<code>baseline_pending</code>).</li>
+              <li><strong>Limitations:</strong> Strictly read-only public documentation server; unmeasured fleet-wide operational KPIs remain labeled UNMEASURED (baseline_pending).</li>
             </ul>
           </article>
 
           <article class="card" id="DG-GOV-001">
-            <h3><code>DG-GOV-001</code> &mdash; Vertex 4 HITL Merge Governance &amp; Compliance Qualification</h3>
+            <h3><code>DG-GOV-001</code> &mdash; Vertex 4 Human-in-the-Loop Merge Governance &amp; Compliance Qualification</h3>
             <p><span class="status-tag status-implemented">Implemented</span></p>
-            <p><strong>Claim:</strong> Autonomous agents cannot merge directly to <code>main</code> (Vertex 4 HITL enforced); EU AI Act and SOC 2 controls are architectural readiness measures with no third-party certification claimed.</p>
+            <p><strong>Claim:</strong> Autonomous agents cannot merge directly to main (Vertex 4 HITL enforced); EU AI Act and SOC 2 controls are architectural readiness measures with no third-party certification claimed.</p>
             <ul>
-              <li><strong>Source commit:</strong> <code>f62fa922</code></li>
-              <li><strong>Evidence:</strong> <a href="data/canonical-claims.json"><code>data/canonical-claims.json</code></a></li>
-              <li><strong>Test:</strong> <code>python3 scripts/check_public_claims.py</code></li>
+              <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/f62fa9221f5dd84add5836ec899f6aeb168f29b3" rel="noopener noreferrer" target="_blank"><code>f62fa922</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
+              <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/wiki/security/hitl_governance.md" rel="noopener noreferrer" target="_blank"><code>hitl_governance.md</code></a></li>
+              <li><strong>Local SHA-256:</strong> <code title="15475997e8bf372c13039c8e7d3778433d6b824247ae9ea76d39e3176fd4169c">15475997e8bf372c&hellip;</code></li>
+              <li><strong>Reproduce:</strong> <code>python3 scripts/check_public_claims.py</code></li>
               <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-01</code></li>
-              <li><strong>Limitations:</strong> HITL Vertices 1&ndash;3 remain <code>Designed</code>; only Vertex 4 (manual PR review and merge) is enforced across repository branch protection and agent rules.</li>
+              <li><strong>Limitations:</strong> HITL Vertices 1-3 remain Designed; only Vertex 4 (manual PR review and merge) is enforced across repository branch protection and agent rules.</li>
             </ul>
           </article>
         </div>
+<!--/CANONICAL:EVIDENCE_CARDS-->
       </section>
 
       <section id="toolchain">

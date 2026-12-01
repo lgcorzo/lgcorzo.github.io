@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import json
 import pathlib
+import re
 import subprocess
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
+SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
 def test_evidence_manifest_sha256_integrity() -> None:
@@ -18,12 +21,47 @@ def test_evidence_manifest_sha256_integrity() -> None:
     assert proc.returncode == 0, f"build_evidence_manifest.py --check failed:\n{proc.stdout}\n{proc.stderr}"
 
 
+def test_sync_portal_from_canonical_check() -> None:
+    proc = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "tools" / "sync_portal_from_canonical.py"), "--check"],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, f"sync_portal_from_canonical.py --check failed:\n{proc.stdout}\n{proc.stderr}"
+
+
+def test_evidence_manifest_immutable_links_and_fields() -> None:
+    manifest = json.loads((REPO_ROOT / "data" / "evidence-manifest.json").read_text(encoding="utf-8"))
+    records = manifest.get("records", [])
+    assert len(records) == 6
+    for rec in records:
+        assert SHA40_RE.match(rec["source_commit"]), f"Non-40-char SHA on {rec['id']}"
+        assert "/blob/main/" not in rec["evidence_artifact"]
+        assert "/tree/main/" not in rec["evidence_artifact"]
+        assert rec["reproduce_command"].strip()
+        assert rec["limitations"].strip()
+
+
+def test_auditor_pack_dates_synchronized() -> None:
+    for name in ("executive-summary", "architecture", "research", "metrics", "ecosystem"):
+        text = (REPO_ROOT / "docs" / "auditor" / f"{name}.md").read_text(encoding="utf-8")
+        assert 'as_of_date: "2026-12-01"' in text
+        assert 'verified: "false"' in text
+
+
 def test_evidence_page_has_all_cards_and_levels() -> None:
     text = (REPO_ROOT / "evidence.html").read_text(encoding="utf-8")
     for card_id in ("DG-SEC-001", "DG-SEC-002", "DG-EXEC-001", "DG-OP-001", "DG-MCP-001", "DG-GOV-001"):
         assert card_id in text, f"evidence.html missing card {card_id}"
     for level in ("Designed", "Implemented", "CI tested", "Live observed", "Independently verified"):
         assert level in text, f"evidence.html missing assurance level {level}"
+    cards_block = text.split("<!--CANONICAL:EVIDENCE_CARDS-->", 1)[1].split("<!--/CANONICAL:EVIDENCE_CARDS-->", 1)[0]
+    assert "/blob/main/" not in cards_block
+    assert "/tree/main/" not in cards_block
+    assert "30Mi/250m" in text
+    assert "512Mi/500m" in text
 
 
 def test_index_reconciles_credibility_items() -> None:
@@ -35,6 +73,10 @@ def test_index_reconciles_credibility_items() -> None:
     assert "0a191808" in text
     assert "f62fa922" in text
     assert "Resource-Constrained Autonomous Engineering" in text
+    assert "diag-mission-1794303600-1794303618" in text
+    assert "sandbox-job-544c1af1-q6k2k" in text
+    assert "30Mi" in text and "250m" in text
+    assert "512Mi" in text and "500m" in text
 
 
 def test_ai_agents_renders_markdown_via_github_and_keeps_raw() -> None:
