@@ -64,9 +64,11 @@
           <a href="start-here/index.html" class="btn btn-secondary">Start Here</a>
         </div>
 
+        <!--CANONICAL:STATUS_LINE-->
         <p class="status-line" style="margin-top: 1.25rem;">
           <strong>Honest status (checked 2026-12-01):</strong> Experimental system &middot; Personal research lab &middot; No third-party certification (EU AI Act, SOC 2 or other) is claimed. Latest release is <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4"><code>v0.3.4</code></a> (tag commit <code>0a191808</code>); active <code>main</code> is at <code>f62fa922</code>. The <strong>5-phase durable mission pipeline</strong> has executed end-to-end on the lab cluster, while multi-node chaos drills and soak tests remain <code>Designed</code>.
         </p>
+<!--/CANONICAL:STATUS_LINE-->
       </section>
 
       <section id="execution-loop" aria-labelledby="loop-heading">
@@ -78,6 +80,21 @@
           <div class="loop-step"><span class="loop-num">04</span><h3>Validation</h3><p>Tests and security gates</p></div>
           <div class="loop-step"><span class="loop-num">05</span><h3>Pull request</h3><p>Reviewable code and evidence</p></div>
           <div class="loop-step"><span class="loop-num">06</span><h3>Human approval</h3><p>Final merge decision</p></div>
+        </div>
+      </section>
+
+      <section id="mission-demo" aria-labelledby="mission-demo-heading">
+        <h2 id="mission-demo-heading">In 30 Seconds: One Real Autonomous Mission</h2>
+        <p>
+          Below is a real, live-observed execution trace (<code>diag-mission-1794303600-1794303618</code>, Hatchet run <code>e07c7bc1-3164-4460-99c1-3473cd842150</code> on <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4"><code>v0.3.4</code></a>):
+        </p>
+        <div class="callout">
+          <ul>
+            <li><strong>Trigger &amp; Orchestration:</strong> Kafka <code>mission-input</code> &rarr; 5 durable Hatchet steps (<code>rustant-plan</code> &rarr; <code>zeroclaw-execute</code> &rarr; <code>zeroclaw-validate</code> &rarr; <code>rustant-review</code> &rarr; <code>factory-deliver</code>).</li>
+            <li><strong>Sandboxed Execution:</strong> Kubernetes Job <code>sandbox-job-544c1af1-q6k2k</code> in <code>factory-sandboxes</code> with <code>RuntimeClass=gvisor</code> (<code>runsc</code>), enforcing <code>30Mi</code>/<code>250m</code> micro-sandbox and <code>512Mi</code>/<code>500m</code> compilation profiles.</li>
+            <li><strong>Outcome &amp; Gate:</strong> <code>exit_code: 0</code> in <code>10.1 s</code>; Pull Request delivery gated by Vertex 4 human approval (autonomous merge to <code>main</code> is prohibited).</li>
+            <li><strong>Immutable Evidence &amp; Inspect:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md" rel="noopener noreferrer" target="_blank"><code>PROVENANCE_DG_RVP_016.md</code></a> &middot; <a href="evidence.html#DG-EXEC-001"><code>DG-EXEC-001</code></a> &middot; <code>kubectl -n agents logs deploy/factory-worker -c worker --tail=50</code></li>
+          </ul>
         </div>
       </section>
 
@@ -118,6 +135,7 @@
       </section>
 
       <section id="works-today">
+        <!--CANONICAL:CAPABILITIES-->
         <h2>What Works Today (Checked 2026-12-01)</h2>
         <p>
           Reconciled against release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4"><code>v0.3.4</code></a> (<code>0a191808</code>) and current <code>main</code> (<code>f62fa922</code>). Full SHA-256 cards live on <a href="evidence.html">Evidence &amp; Assurance</a>.
@@ -141,7 +159,7 @@
               <tr>
                 <td><strong>gVisor sandbox isolation (FR-008 / CTRL-02)</strong></td>
                 <td><span class="status-tag status-live-observed">Live observed</span></td>
-                <td><code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, and ValidatingAdmissionPolicy bounds; host <code>containerd-shim-runsc-v1</code> observed. <a href="evidence.html#DG-SEC-001"><code>DG-SEC-001</code></a></td>
+                <td><code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, dual resource profiles (<code>30Mi</code>/<code>250m</code> micro-sandbox and <code>512Mi</code>/<code>500m</code> compilation-sandbox), and ValidatingAdmissionPolicy bounds. <a href="evidence.html#DG-SEC-001"><code>DG-SEC-001</code></a></td>
               </tr>
               <tr>
                 <td><strong>Adversarial SAST &amp; webhook hardening</strong></td>
@@ -166,6 +184,7 @@
             </tbody>
           </table>
         </div>
+<!--/CANONICAL:CAPABILITIES-->
       </section>
 
       <section id="constrained-engineering">
@@ -187,9 +206,11 @@
 
       <section id="projects">
         <h2>Which projects are there?</h2>
+        <!--CANONICAL:INVENTORY-->
         <p>
           The ecosystem comprises <strong>64 public repositories</strong> on GitHub (<strong>22 original</strong> source repositories + <strong>42 maintained</strong> open-source forks; historical EXP-2026-011/012 audits also included 5 private/archived repositories = 69 total), reconciled on <code>2026-12-01</code>:
         </p>
+<!--/CANONICAL:INVENTORY-->
         <div class="grid-2">
           <div class="card">
             <h3>The Factory</h3>

@@ -67,6 +67,13 @@
 
       <section id="executive-summary">
         <h2>1. Executive Summary</h2>
+        <div class="callout">
+          <ul>
+            <li><strong>What it solves:</strong> Automates GitHub issue-to-PR delivery under strict memory/compute bounds (<code>31 GiB</code> single-node lab) using sandboxed execution and durable checkpoints.</li>
+            <li><strong>What is proven today:</strong> <code>Live observed</code> 5-step Hatchet mission runs, <code>gVisor</code> (<code>runsc</code>) isolation, and <code>CI tested</code> adversarial SAST &amp; read-only Rust MCP server (<a href="../evidence.html">Evidence &amp; Assurance</a>).</li>
+            <li><strong>What is not claimed:</strong> No third-party certification, no autonomous merges to <code>main</code> (Vertex 4 HITL enforced), and fleet-wide KPIs remain <code>UNMEASURED</code>.</li>
+          </ul>
+        </div>
         <p>
           Dark Gravity converts labeled GitHub issues into verified Pull Requests through a <strong>5-phase durable mission pipeline</strong> (<code>rustant-plan</code>, <code>zeroclaw-execute</code>, <code>zeroclaw-validate</code>, <code>rustant-review</code>, <code>factory-deliver</code>) triggered from Kafka <code>mission-input</code> ingestion. Autonomous merges into <code>main</code> are prohibited by Vertex 4 Human-in-the-Loop (HITL) governance.
         </p>

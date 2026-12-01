@@ -2,7 +2,7 @@
 title: "Dark Gravity AI Auditor Pack — System Architecture"
 doc_role: "architecture"
 schema_version: "1.0"
-as_of_date: "2026-11-27"
+as_of_date: "2026-12-01"
 verification_status: "mixed"
 verified: "false"
 visibility: "public"
