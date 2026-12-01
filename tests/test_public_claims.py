@@ -5,6 +5,7 @@ import pathlib
 import re
 import subprocess
 import sys
+from urllib.parse import urlparse
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 CANONICAL_PATH = REPO_ROOT / "data" / "canonical-claims.json"
@@ -93,7 +94,15 @@ def test_homepage_has_how_to_verify_claims_table() -> None:
         re.DOTALL,
     ):
         assert row.count('class="verification-method"') >= 2
-        assert "github.com/lgcorzo/" in row or "lgcorzo.github.io/" in row
+        hrefs = re.findall(r'href="(https://[^"]+)"', row)
+        assert any(
+            (parsed := urlparse(url)).scheme == "https"
+            and (
+                parsed.netloc == "lgcorzo.github.io"
+                or (parsed.netloc == "github.com" and parsed.path.startswith("/lgcorzo"))
+            )
+            for url in hrefs
+        ), f"Row missing verified public lgcorzo URL: {row}"
 
 
 def test_zero_trust_reference_is_versioned_and_sanitized() -> None:

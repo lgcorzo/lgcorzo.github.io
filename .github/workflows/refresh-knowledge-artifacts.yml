@@ -31,13 +31,18 @@ jobs:
         run: python3 tools/metrics/collect_platform_metrics.py --github-live --out data/metrics.json --refresh-auditor-metrics
 
       - name: Rebuild deterministic Knowledge Graph & refresh AI Auditor Pack
-        run: python3 tools/knowledge_graph/build_knowledge_graph.py --out-dir . --refresh-auditor
+        run: |
+          python3 tools/knowledge_graph/build_knowledge_graph.py --out-dir . --refresh-auditor
+          python3 tools/build_evidence_manifest.py
+          python3 tools/sync_portal_from_canonical.py
 
       - name: Run knowledge validation suites
         run: |
+          python3 tools/build_evidence_manifest.py --check
+          python3 tools/sync_portal_from_canonical.py --check
           python3 scripts/verify_ecosystem_knowledge.py --public-only
           python3 scripts/check_public_claims.py
-          pytest -q tests/test_public_claims.py tests/test_ecosystem_registry.py tests/test_auditor_pack_and_research.py tests/test_knowledge_graph.py tests/test_platform_metrics.py
+          pytest -q tests/test_public_claims.py tests/test_ecosystem_registry.py tests/test_auditor_pack_and_research.py tests/test_knowledge_graph.py tests/test_platform_metrics.py tests/test_evidence_manifest.py
 
       - name: Open HITL Pull Request if artifacts changed
         uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7

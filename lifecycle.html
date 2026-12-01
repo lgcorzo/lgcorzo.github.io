@@ -32,6 +32,7 @@
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="start-here/index.html" class="nav-link" title="5-minute onboarding across repos, RQs, metrics & MCP">Start Here</a></li>
           <li><a href="ai-agents/index.html" class="nav-link" title="Quick-entry portal for external AI coding agents">AI Agents</a></li>
+          <li><a href="evidence.html" class="nav-link" title="Assurance cards, SHA-256 hashes, and independent verification boundaries">Evidence &amp; Audit</a></li>
           <li><a href="architecture.html" class="nav-link">Architecture</a></li>
           <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="lifecycle.html" class="nav-link" aria-current="page" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
@@ -89,7 +90,7 @@
           <li><strong>Deliver</strong>The step <code>factory-deliver</code> pushes a branch, opens a pull or merge request that links the issue, and comments that it is ready for a human reviewer.</li>
         </ol>
         <p class="status-line">
-          Status: <span class="status-tag status-deployed">Deployed</span> <span class="status-tag status-verified">Verified</span>
+          Status: <span class="status-tag status-live-observed">Live observed</span> <span class="status-tag status-live-observed">Live observed</span>
           Source:
           <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-application/src/workflows/autonomous_mission.rs"><code>autonomous_mission.rs</code></a>,
           <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/crates/factory-application/src/poller_service.rs"><code>poller_service.rs</code></a>,
@@ -135,7 +136,7 @@
             <h3>A worker dies mid-step</h3>
             <p>Hatchet notices the lost worker and runs the step again
             on another one. Saved state avoids repeating finished work.</p>
-            <p class="status-line"><span class="status-tag status-verified">Verified</span>
+            <p class="status-line"><span class="status-tag status-live-observed">Live observed</span>
             <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/reliability-tests.md"><code>reliability-tests.md</code></a>. One killed pod in a sandbox environment.</p>
           </div>
           <div class="card">
@@ -153,7 +154,7 @@
           <div class="card">
             <h3>A step is rejected by the sandbox rules</h3>
             <p>If a job asks for more than 512Mi or 500m, or leaves out requests, the cluster refuses it at creation.</p>
-            <p class="status-line"><span class="status-tag status-deployed">Deployed</span>
+            <p class="status-line"><span class="status-tag status-live-observed">Live observed</span>
             <a href="notebooks.html#exp-2026-011-adr008">Lab note on ADR-008</a></p>
           </div>
         </div>
@@ -213,6 +214,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="start-here/index.html">Start Here</a></li>
             <li><a href="ai-agents/index.html">AI Agents</a></li>
+            <li><a href="evidence.html">Evidence &amp; Audit</a></li>
             <li><a href="architecture.html">Architecture</a></li>
             <li><a href="reference-architecture/index.html">Reference Architecture</a></li>
             <li><a href="lifecycle.html">Lifecycle</a></li>

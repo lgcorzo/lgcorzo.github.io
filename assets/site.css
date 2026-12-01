@@ -832,3 +832,71 @@ abbr[title] {
   color: #34d399;
   border: 1px solid #059669;
 }
+
+/* DG-MISSION-WEB-001 additions */
+.status-ci-tested {
+  background: rgba(0, 240, 255, 0.12);
+  color: #00f0ff;
+  border-color: rgba(0, 240, 255, 0.35);
+}
+.status-ci-tested::before { background: #00f0ff; }
+
+.status-live-observed {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.status-live-observed::before { background: #34d399; }
+
+.status-independently-verified {
+  background: rgba(168, 85, 247, 0.14);
+  color: #c084fc;
+  border-color: rgba(168, 85, 247, 0.35);
+}
+.status-independently-verified::before { background: #c084fc; }
+
+.status-demonstration {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+.status-demonstration::before { background: #94a3b8; }
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.loop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.loop-step {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.85rem;
+}
+
+.loop-num {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #00f0ff;
+  margin-bottom: 0.25rem;
+}
+
+.audience-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-family: monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #00f0ff;
+  margin-bottom: 0.35rem;
+}

@@ -32,6 +32,7 @@
           <li><a href="index.html" class="nav-link">Home</a></li>
           <li><a href="start-here/index.html" class="nav-link" title="5-minute onboarding across repos, RQs, metrics & MCP">Start Here</a></li>
           <li><a href="ai-agents/index.html" class="nav-link" title="Quick-entry portal for external AI coding agents">AI Agents</a></li>
+          <li><a href="evidence.html" class="nav-link" title="Assurance cards, SHA-256 hashes, and independent verification boundaries">Evidence &amp; Audit</a></li>
           <li><a href="architecture.html" class="nav-link">Architecture</a></li>
           <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
@@ -109,49 +110,49 @@
               <tr>
                 <td><a href="#exp-2026-014"><strong>EXP-2026-014</strong>: Autonomous Swarm Mode &amp; R2R Read/Write Split</a></td>
                 <td>2026-11-26</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Mission #478 executed 3 <code>[P]</code> lanes in parallel (<code>swarm_mode=true, peak_parallel_lanes=3</code>), merged PR #479, and indexed <code>376b77ad</code> into R2R (5 docs in <code>lgcorzo-mlops-python-package</code>) with 3x RO <code>r2r-reader</code> replicas.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-013"><strong>EXP-2026-013</strong>: Autonomous Mission &amp; R2R GraphRAG</a></td>
                 <td>2026-11-26</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Mission #476 merged PR #477; Hatchet orchestrated R2R ingestion, graph sync, and Leiden clustering (180 entities, 232 relationships, 17 communities) with live MCP <code>retrieve_context</code> verification.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-011-adr008"><strong>ADR-008</strong>: AgentWorkspace CRD &amp; Sandboxing</a></td>
                 <td>2026-10-31</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Declarative CRD AgentWorkspace enforces strict 512Mi RAM / 500m CPU limits at admission via ValidatingAdmissionPolicies.</td>
               </tr>
               <tr>
                 <td><a href="#screencast-demo"><strong>Screencast</strong>: 5-Minute Technical Demonstration</a></td>
                 <td>2026-10-31</td>
-                <td><span class="status-tag status-deployed">Deployed</span></td>
+                <td><span class="status-tag status-demonstration">Demonstration</span></td>
                 <td>Scripted walkthrough demonstrating gVisor isolation, Ed25519 signing, and automated merge-block shields.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-012"><strong>EXP-2026-012</strong>: Supply Chain Upgrade Paradox</a></td>
                 <td>2026-10-25</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Automated virtualenv bump introduced a secondary command injection flaw; resolved via synchronized lock exports and pinned transitives.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-011"><strong>EXP-2026-011</strong>: Autonomous Security Remediation</a></td>
                 <td>2026-10-20</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Automated Review Guidance loop saved 85% LLM tokens across fleet vulnerability patching with Jules.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-001"><strong>EXP-2026-001</strong>: FluxCD CI Kubeconform Trap</a></td>
                 <td>2026-09-18</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-ci-tested">CI tested</span></td>
                 <td>Filtered raw Helm values and unrendered templates to prevent false-positive CI schema validation blockers.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-002"><strong>EXP-2026-002</strong>: Cargo Audit vs. Transitive Crates</a></td>
                 <td>2026-10-13</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-ci-tested">CI tested</span></td>
                 <td>Established an explicit risk-acceptance register (.cargo/audit.toml) for unexploitable transitive warnings.</td>
               </tr>
               <tr>
@@ -163,43 +164,43 @@
               <tr>
                 <td><a href="#exp-2026-004"><strong>EXP-2026-004</strong>: Control Plane CIS Hardening</a></td>
                 <td>2026-05-14</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Executed CIS Kubernetes benchmark audit, eliminating privileged service accounts and hardening kube-bench posture.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-005"><strong>EXP-2026-005</strong>: SealedSecrets Key Governance</a></td>
                 <td>2026-06-22</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Tested sealed secret rotation and disaster recovery with private keys isolated from Git.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-006"><strong>EXP-2026-006</strong>: Hatchet Crash Resilience</a></td>
                 <td>2026-07-09</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Confirmed durable execution resumed within 8.4s without state corruption when worker pods were terminated.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-007"><strong>EXP-2026-007</strong>: Zero-Trust Syscall &amp; Calico Boundary</a></td>
                 <td>2026-08-11</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Intercepted raw socket creation and exfiltration attempts using gVisor user-space kernel and Calico network policies.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-008"><strong>EXP-2026-008</strong>: Pytest vs. LLM-as-a-Judge</a></td>
                 <td>2026-08-29</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Discovered 44% false negative rate in LLM judges for subtle logic bugs, making deterministic unit tests mandatory.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-009"><strong>EXP-2026-009</strong>: AST Subgraphs vs. Raw Grep</a></td>
                 <td>2026-09-04</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>2-hop AST neighborhood extraction achieved 91.8% token reduction and 94% first-pass code generation accuracy.</td>
               </tr>
               <tr>
                 <td><a href="#exp-2026-010"><strong>EXP-2026-010</strong>: Strict 512Mi Memory Clamping</a></td>
                 <td>2026-09-27</td>
-                <td><span class="status-tag status-verified">Verified</span></td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
                 <td>Established cgroup memory limits to guarantee safe OOM termination without host node memory pressure.</td>
               </tr>
             </tbody>
@@ -211,7 +212,7 @@
 <article class="entry" id="feature-009-verification">
 <header class="entry-head">
 <div>
-<span class="font-mono">009-AGENT-KNOWLEDGE · VERIFIED</span>
+<span class="font-mono">009-AGENT-KNOWLEDGE · CI TESTED</span>
 <span class="font-mono">Nov 27, 2026</span>
 </div>
 <span class="chip font-mono">SC-001–SC-004 · Knowledge Graph &amp; Rust MCP</span>
@@ -238,7 +239,7 @@
 <article class="entry" id="exp-2026-014">
 <header class="entry-head">
 <div>
-<span class="font-mono">EXP-2026-014 · VERIFIED</span>
+<span class="font-mono">EXP-2026-014 · LIVE OBSERVED</span>
 <span class="font-mono">Nov 26, 2026</span>
 </div>
 <span class="chip font-mono">Mission #478 · PR #479 · Swarm Mode</span>
@@ -257,7 +258,7 @@
 </div>
 <div>
 <h3 class="font-mono">2. Architecture &amp; Setup</h3>
-<p>Production Kubernetes cluster running <code>dark-gravity-factory:450948886fc55b68f009f43cd143d34a080868da</code> (<code>factory-poller</code>, <code>factory-mcp-server</code> exposing 18 skills on <code>/mcp/skills-manifest</code>, 2x <code>factory-worker</code>, <code>factory-operator</code>), 6-partition Kafka <code>agent-thought</code> + 3-partition <code>budget-exceeded</code>, LiteLLM with Redis priority queueing &amp; A2A PEP, CloudNativePG <code>mlflow-db</code> scaled to 4 instances (1 primary RW + 3 streaming RO replicas), KEDA-autoscaled <code>r2r-reader</code> (3–6 replicas), and hardened <code>semantica</code> with MinIO cold archival (<code>semantica-provenance</code> &amp; <code>dg-factory-checkpoints</code>).</p>
+<p>Owner-operated Kubernetes lab cluster (single-node 31 GiB) running <code>dark-gravity-factory:450948886fc55b68f009f43cd143d34a080868da</code> (<code>factory-poller</code>, <code>factory-mcp-server</code> exposing 18 skills on <code>/mcp/skills-manifest</code>, 2x <code>factory-worker</code>, <code>factory-operator</code>), 6-partition Kafka <code>agent-thought</code> + 3-partition <code>budget-exceeded</code>, LiteLLM with Redis priority queueing &amp; A2A PEP, CloudNativePG <code>mlflow-db</code> scaled to 4 instances (1 primary RW + 3 streaming RO replicas), KEDA-autoscaled <code>r2r-reader</code> (3–6 replicas), and hardened <code>semantica</code> with MinIO cold archival (<code>semantica-provenance</code> &amp; <code>dg-factory-checkpoints</code>).</p>
 </div>
 <div>
 <h3 class="font-mono">3. What actually happened</h3>
@@ -280,7 +281,7 @@
 <article class="entry" id="exp-2026-013">
 <header class="entry-head">
 <div>
-<span class="font-mono">EXP-2026-013 · VERIFIED</span>
+<span class="font-mono">EXP-2026-013 · LIVE OBSERVED</span>
 <span class="font-mono">Nov 26, 2026</span>
 </div>
 <span class="chip font-mono">Mission #476 · PR #477 · R2R GraphRAG</span>
@@ -299,7 +300,7 @@
 </div>
 <div>
 <h3 class="font-mono">2. Architecture &amp; Setup</h3>
-<p>Production Kubernetes cluster running <code>dark-gravity-factory:a1d61aeaa20b6522c415b071a02218cfdce01744</code> (<code>factory-poller</code>, <code>factory-mcp-server</code>, 2x <code>factory-worker</code>) alongside patched R2R (<code>r2r_r2r-worker</code>, <code>r2r-graph-clustering</code>, Ollama <code>qwen2.5:7b</code> + <code>nomic-embed-text</code>, Postgres/pgvector). R2R's Hatchet workflow patch (<code>r2r-patches-cm.yaml</code>) assigns documents to per-repository collections via <code>metadata["collection_id"]</code>, syncs extracted entities into collection graphs, and spawns Leiden clustering and community summarization.</p>
+<p>Owner-operated Kubernetes lab cluster (single-node 31 GiB) running <code>dark-gravity-factory:a1d61aeaa20b6522c415b071a02218cfdce01744</code> (<code>factory-poller</code>, <code>factory-mcp-server</code>, 2x <code>factory-worker</code>) alongside patched R2R (<code>r2r_r2r-worker</code>, <code>r2r-graph-clustering</code>, Ollama <code>qwen2.5:7b</code> + <code>nomic-embed-text</code>, Postgres/pgvector). R2R's Hatchet workflow patch (<code>r2r-patches-cm.yaml</code>) assigns documents to per-repository collections via <code>metadata["collection_id"]</code>, syncs extracted entities into collection graphs, and spawns Leiden clustering and community summarization.</p>
 </div>
 <div>
 <h3 class="font-mono">3. What actually happened</h3>
@@ -322,7 +323,7 @@
 <article class="entry" id="exp-2026-011-adr008">
 <header class="entry-head">
 <div>
-<span class="font-mono">ADR-008 · VERIFIED</span>
+<span class="font-mono">ADR-008 · LIVE OBSERVED</span>
 <span class="font-mono">EXP-2026-011 · Oct 31, 2026</span>
 </div>
 <span class="chip font-mono">Standard: AgentWorkspace CRD v3.1 (PR #547)</span>
@@ -1362,6 +1363,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="start-here/index.html">Start Here</a></li>
             <li><a href="ai-agents/index.html">AI Agents</a></li>
+            <li><a href="evidence.html">Evidence &amp; Audit</a></li>
             <li><a href="architecture.html">Architecture</a></li>
             <li><a href="reference-architecture/index.html">Reference Architecture</a></li>
             <li><a href="lifecycle.html">Lifecycle</a></li>

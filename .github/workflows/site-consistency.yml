@@ -37,11 +37,13 @@ jobs:
 
       - name: Run Deterministic Canonical Claims & Knowledge Checks
         run: |
+          python3 tools/build_evidence_manifest.py --check
+          python3 tools/sync_portal_from_canonical.py --check
           python3 scripts/check_public_claims.py
           python3 scripts/verify_ecosystem_knowledge.py --public-only
 
       - name: Run HTML Validation
-        run: npx --yes html-validate index.html architecture.html lifecycle.html fork-policy.html notebooks.html start-here.html start-here/index.html ai-agents/index.html metrics.html
+        run: npx --yes html-validate index.html evidence.html architecture.html reference-architecture/index.html lifecycle.html fork-policy.html notebooks.html start-here.html start-here/index.html ai-agents/index.html metrics.html
 
       - name: Run Pytest Verification Suite
         run: pytest -q
