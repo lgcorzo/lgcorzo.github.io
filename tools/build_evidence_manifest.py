@@ -8,6 +8,7 @@ explicit limitations.
 """
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import hashlib
 import json
 import pathlib
@@ -22,6 +23,7 @@ FACTORY_ROOT = (REPO_ROOT.parent / "rust_CACD_autonomous_factory").resolve()
 
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA64_RE = re.compile(r"^[0-9a-f]{64}$")
+ISO_UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 ASSURANCE_LEVELS = (
     "designed",
@@ -62,8 +64,8 @@ def load_as_of_date() -> str:
 
 
 def build_manifest() -> dict:
-    as_of_date = load_as_of_date()
-    checked_ts = f"{as_of_date}T00:00:00Z"
+    load_as_of_date()
+    checked_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     portal_canonical_sha = sha256_file(CANONICAL_PATH)
     portal_registry_sha = sha256_file(REPO_ROOT / "data" / "ecosystem-registry.json")
@@ -198,6 +200,9 @@ def build_manifest() -> dict:
 
 def validate_manifest(existing: dict, as_of_date: str) -> list[str]:
     errors: list[str] = []
+    gen_at = existing.get("generated_at", "")
+    if not ISO_UTC_RE.match(gen_at) or gen_at.endswith("T00:00:00Z"):
+        errors.append(f"Manifest generated_at '{gen_at}' must be a real UTC ISO-8601 timestamp (not T00:00:00Z)")
     records = existing.get("records", [])
     if not records:
         return ["Manifest contains no records"]
@@ -258,7 +263,11 @@ def validate_manifest(existing: dict, as_of_date: str) -> list[str]:
                 )
 
         last_checked = rec.get("last_checked", "")
-        if not last_checked.startswith(as_of_date):
+        if not ISO_UTC_RE.match(last_checked) or last_checked.endswith("T00:00:00Z"):
+            errors.append(
+                f"Record {rid} last_checked '{last_checked}' must be a real UTC ISO-8601 timestamp (not T00:00:00Z)"
+            )
+        elif not last_checked.startswith(as_of_date):
             errors.append(
                 f"Record {rid} last_checked '{last_checked}' does not match canonical as_of_date '{as_of_date}'"
             )

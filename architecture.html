@@ -196,8 +196,7 @@
       <section id="where-things-run">
         <h2>Where does each part run?</h2>
         <p>
-          The lab cluster runs on MicroK8s. This table lists what was seen
-          running on 2026-11-09 (reconciled via Flux CD from the internal GitOps control plane repository at revision <code>2716e548</code>). Names come from the cluster, not from the
+          The lab cluster runs on MicroK8s. Historical cluster inventory snapshot from 2026-11-09 (reconciled via Flux CD from the internal GitOps control plane repository at revision <code>2716e548</code>; re-verified 2026-12-01 for release <code>v0.3.4</code> / <code>main</code> <code>f62fa922</code> — see <a href="evidence.html">Evidence &amp; Audit</a>). Names come from the cluster, not from the
           design documents.
         </p>
         <div class="table-container">
@@ -258,7 +257,7 @@
           <table>
             <thead><tr><th scope="col">File</th><th scope="col">What it covers</th><th scope="col">Limit</th></tr></thead>
             <tbody>
-              <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md"><code>PROVENANCE_DG_RVP_016.md</code></a></td><td>Format, lint, adversarial, unit-test, live gVisor, and Hatchet EE mission gates passed.</td><td>Live observed for release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a> (<code>0a191808</code>) / <code>main</code> (<code>f62fa922</code>), re-checked 2026-12-01 (see <a href="evidence.html#DG-EXEC-001"><code>DG-EXEC-001</code></a>).</td></tr>
+              <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md"><code>PROVENANCE_DG_RVP_016.md</code></a></td><td>Format, lint, adversarial, unit-test, live gVisor, and Hatchet E2E mission gates passed.</td><td>Live observed for release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a> (<code>0a191808</code>) / <code>main</code> (<code>f62fa922</code>), re-checked 2026-12-01 (see <a href="evidence.html#DG-EXEC-001"><code>DG-EXEC-001</code></a>).</td></tr>
               <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/evidence/security/live-gvisor-isolation.json"><code>live-gvisor-isolation.json</code></a></td><td>Live MicroK8s gVisor (<code>runsc</code>) positive/negative isolation probes and end-to-end Hatchet mission attestation (<code>sandbox-job-a68ab421-mmzwz</code>).</td><td>Live observed on the owner's single-node lab cluster (2026-11-09; re-checked 2026-12-01; see <a href="evidence.html#DG-SEC-001"><code>DG-SEC-001</code></a>).</td></tr>
               <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/REMEDIATION_REPORT_013.md"><code>REMEDIATION_REPORT_013.md</code></a></td><td>Full DG-RVP-013 closure report: fail-closed execution policy, gVisor runtime verification, and 5-step Hatchet run <code>e32a4202-2a30-44a4-b1dd-ef23f620e481</code>.</td><td>Single-cluster verification on 2026-11-09.</td></tr>
               <tr><td><a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/baseline.md"><code>baseline.md</code></a></td><td>Workloads, custom resources and permissions in the cluster.</td><td>Historical snapshot of 2026-10-01; superseded by <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/docs/audit/GITOPS_RUNTIME_VERIFICATION.md"><code>GITOPS_RUNTIME_VERIFICATION.md</code></a> (2026-11-09).</td></tr>

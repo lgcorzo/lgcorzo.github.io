@@ -34,6 +34,9 @@ def test_sync_portal_from_canonical_check() -> None:
 
 def test_evidence_manifest_immutable_links_and_fields() -> None:
     manifest = json.loads((REPO_ROOT / "data" / "evidence-manifest.json").read_text(encoding="utf-8"))
+    iso_utc_re = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+    gen_at = manifest.get("generated_at", "")
+    assert iso_utc_re.match(gen_at) and not gen_at.endswith("T00:00:00Z"), f"Invalid generated_at: {gen_at}"
     records = manifest.get("records", [])
     assert len(records) == 6
     sha64_re = re.compile(r"^[0-9a-f]{64}$")
@@ -42,6 +45,7 @@ def test_evidence_manifest_immutable_links_and_fields() -> None:
         assert sha64_re.match(rec["sha256"]), f"Invalid sha256 on {rec['id']}"
         assert sha64_re.match(rec["local_sha256"]), f"Invalid local_sha256 on {rec['id']}"
         assert rec["sha256"] != rec["local_sha256"], f"Distinct artifacts must have distinct hashes on {rec['id']}"
+        assert iso_utc_re.match(rec["last_checked"]) and not rec["last_checked"].endswith("T00:00:00Z")
         assert "/blob/main/" not in rec["evidence_artifact"]
         assert "/tree/main/" not in rec["evidence_artifact"]
         assert rec["reproduce_command"].strip()
@@ -105,4 +109,14 @@ def test_architecture_and_notebooks_use_5_level_tags_and_lab_wording() -> None:
     assert "Production Kubernetes cluster" not in nb
     assert "status-verified" not in nb
     assert "status-deployed" not in nb
+    assert "· VERIFIED" not in nb
+    assert '<span class="status-tag status-demonstration">Demonstration</span>' in nb
+    assert '<span class="status-tag status-ci-tested">CI tested</span>' in nb
     assert "Owner-operated Kubernetes lab cluster" in nb
+
+    ref = (REPO_ROOT / "reference-architecture" / "index.html").read_text(encoding="utf-8")
+    assert "status-verified" not in ref
+    assert "status-deployed" not in ref
+
+    for doc_name in ("DARK_GRAVITY_MANIFEST.md", "AGENTS.md"):
+        assert "mission-ingestion" not in (REPO_ROOT / doc_name).read_text(encoding="utf-8")

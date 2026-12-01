@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -76,11 +76,11 @@
         <table>
           <thead><tr><th>Component</th><th>Status</th><th>Responsibility</th></tr></thead>
           <tbody>
-            <tr><td>Hatchet</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Durable workflow orchestration</td></tr>
-            <tr><td>LiteLLM</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Multi-provider LLM routing and cost governance</td></tr>
-            <tr><td>R2R</td><td><span class="status-tag status-deployed">Deployed</span></td><td>GraphRAG context and semantic retrieval</td></tr>
-            <tr><td>MCP tool server</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Consolidated read/write boundaries for agent tools</td></tr>
-            <tr><td>gVisor sandbox</td><td><span class="status-tag status-deployed">Deployed</span></td><td>Kernel-isolated execution for untrusted code</td></tr>
+            <tr><td>Hatchet</td><td><span class="status-tag status-live-observed">Live observed</span></td><td>Durable workflow orchestration</td></tr>
+            <tr><td>LiteLLM</td><td><span class="status-tag status-live-observed">Live observed</span></td><td>Multi-provider LLM routing and cost governance</td></tr>
+            <tr><td>R2R</td><td><span class="status-tag status-live-observed">Live observed</span></td><td>GraphRAG context and semantic retrieval</td></tr>
+            <tr><td>MCP tool server</td><td><span class="status-tag status-live-observed">Live observed</span></td><td>Consolidated read/write boundaries for agent tools</td></tr>
+            <tr><td>gVisor sandbox</td><td><span class="status-tag status-live-observed">Live observed</span></td><td>Kernel-isolated execution for untrusted code</td></tr>
           </tbody>
         </table>
       </div>
@@ -152,10 +152,10 @@ flux bootstrap github \
         <table>
           <thead><tr><th>Area</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>NetworkPolicies</td><td><span class="status-tag status-verified">Complete</span></td></tr>
-            <tr><td>RBAC hardening</td><td><span class="status-tag status-verified">Verified</span></td></tr>
-            <tr><td>Container scanning and remediation</td><td><span class="status-tag status-verified">720+ remediated</span></td></tr>
-            <tr><td>Workload security contexts</td><td><span class="status-tag status-verified">NSA-compliant</span></td></tr>
+            <tr><td>NetworkPolicies</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+            <tr><td>RBAC hardening</td><td><span class="status-tag status-live-observed">Live observed</span></td></tr>
+            <tr><td>Container scanning and remediation</td><td><span class="status-tag status-ci-tested">CI tested (720+ remediated)</span></td></tr>
+            <tr><td>Workload security contexts</td><td><span class="status-tag status-live-observed">Live observed (NSA baseline)</span></td></tr>
             <tr><td>OpenZiti ABAC transition</td><td><span class="status-tag status-designed">In progress</span></td></tr>
             <tr><td>Loki long-term S3 storage</td><td><span class="status-tag status-designed">In progress</span></td></tr>
           </tbody>

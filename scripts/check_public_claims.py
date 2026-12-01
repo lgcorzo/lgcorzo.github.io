@@ -28,6 +28,8 @@ REQUIRED_PAGES = [
     "notebooks.html",
     "fork-policy.html",
     "sovereignty.html",
+    "evidence.html",
+    "reference-architecture/index.html",
 ]
 
 
@@ -79,6 +81,18 @@ def main() -> int:
             ev_url = rec.get("evidence_artifact", "")
             if "/blob/main/" in ev_url or "/tree/main/" in ev_url:
                 errors.append(f"Manifest {rid} uses mutable main link: {ev_url}")
+            if "mission-ingestion" in rec.get("claim", ""):
+                errors.append(f"Manifest {rid} claim uses stale 'mission-ingestion' instead of 'mission-input'")
+            last_checked = rec.get("last_checked", "")
+            if last_checked.endswith("T00:00:00Z"):
+                errors.append(f"Manifest {rid} uses hardcoded midnight timestamp: {last_checked}")
+        if manifest.get("generated_at", "").endswith("T00:00:00Z"):
+            errors.append(f"Manifest generated_at uses hardcoded midnight timestamp: {manifest.get('generated_at')}")
+
+    for page_name, content in pages.items():
+        for stale in ("status-verified", "status-deployed", "Production Kubernetes cluster", "281223f1", "7ce46c2d"):
+            if stale in content:
+                errors.append(f"{page_name} contains stale vocabulary/reference '{stale}'")
 
     as_of_date = canonical.get("as_of_date", "")
     for name in ("executive-summary", "architecture", "research", "metrics", "ecosystem"):
@@ -208,6 +222,18 @@ def main() -> int:
             ev_url = rec.get("evidence_artifact", "")
             if "/blob/main/" in ev_url or "/tree/main/" in ev_url:
                 errors.append(f"Manifest {rid} uses mutable main link: {ev_url}")
+            if "mission-ingestion" in rec.get("claim", ""):
+                errors.append(f"Manifest {rid} claim uses stale 'mission-ingestion' instead of 'mission-input'")
+            last_checked = rec.get("last_checked", "")
+            if last_checked.endswith("T00:00:00Z"):
+                errors.append(f"Manifest {rid} uses hardcoded midnight timestamp: {last_checked}")
+        if manifest.get("generated_at", "").endswith("T00:00:00Z"):
+            errors.append(f"Manifest generated_at uses hardcoded midnight timestamp: {manifest.get('generated_at')}")
+
+    for page_name, content in pages.items():
+        for stale in ("status-verified", "status-deployed", "Production Kubernetes cluster", "281223f1", "7ce46c2d"):
+            if stale in content:
+                errors.append(f"{page_name} contains stale vocabulary/reference '{stale}'")
 
     as_of_date = canonical.get("as_of_date", "")
     for name in ("executive-summary", "architecture", "research", "metrics", "ecosystem"):
