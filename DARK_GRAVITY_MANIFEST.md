@@ -23,7 +23,7 @@ Dark Gravity is a Kubernetes-native **Autonomous Software Factory (CA/CD)** buil
 ## Global Architecture Spine
 1. **WHAT (SDD Contract)**: `spec-kit` (`constitution.md` -> `spec.md` -> `plan.md` -> `tasks.md`).
 2. **Bridge**: `speckit-superpowers-bridge` enforces boundary guards and `.specify/superpowers-handoff.json`.
-3. **HOW (Execution)**: `RustantAgent` & `ZeroClawAgent` execute **5 Hatchet durable steps** (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) post-Kafka `mission-ingestion`.
+3. **HOW (Execution)**: `RustantAgent` & `ZeroClawAgent` execute **5 Hatchet durable steps** (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) post-Kafka `mission-input`.
 4. **Governance**: `FR-008`/`CTRL-02` gVisor live exit remains `TESTED` pending host CRI shim closure (`AUD-010`); **Vertex 4 HITL** prohibits autonomous merges into `main`; **no third-party compliance certification (EU AI Act, SOC 2 Type II, or ISO/IEC 25059) is claimed**.
 
 ## Active Research Questions

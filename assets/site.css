@@ -855,6 +855,13 @@ abbr[title] {
 }
 .status-independently-verified::before { background: #c084fc; }
 
+.status-demonstration {
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+.status-demonstration::before { background: #94a3b8; }
+
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
