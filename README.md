@@ -17,7 +17,7 @@ To maintain strict engineering transparency, every subsystem in the **Dark Gravi
 | Status Tier | Engineering Definition | Current Factory Subsystems & Verification State |
 | :--- | :--- | :--- |
 | **`Implemented`** | Compiled, unit-tested, and benchmarked in the Rust 2024 5-crate workspace (`factory-core`, `factory-application`, `factory-infrastructure`, `factory-mcp-server`, `factory-cli`). | • **5-Crate Onion Architecture** (`cargo test --workspace`, `cargo clippy -- -D warnings`)<br/>• **Ed25519 Non-Human Identities (NHI)** (`ed25519-dalek` W3C Verifiable Credentials)<br/>• **Forensic Memory Zeroization** (`zeroize` on drop, micro-benchmarked at `54.2 ns` via Criterion)<br/>• **4-Vertex Human-in-the-Loop (HITL) Governance & CircuitBreakerGuard** (3-retry cap, diff-hash loop detection, FinOps spend velocity guards)<br/>• **GitPlatformPoller & Interactive PR Directives** (`@darkgravity /status`, `/interact`, `/refine`, `/validate`) |
-| **`Deployed`** | Running as live Kubernetes workloads across the 10-namespace cluster topology via FluxCD GitOps reconciliation. | • **10-Namespace Kubernetes Topology** (`agents`, `orchestrators`, `confluent`, `storage`, `knowledge`, `llm-apps`, `security`, `openziti`, `development`, `flux-system`)<br/>• **Hatchet Durable DAG Orchestrator** & **Apache Kafka (KRaft)** event backbone<br/>• **Sovereign Storage & Data Plane**: CloudNativePG (`pgvector`) + decoupled `@lgcorzo` MinIO S3 (`ghcr.io/lgcorzo/minio`, `operator`, `mc`)<br/>• **Cognitive & LLM Routing Plane**: `dark-litellm` multi-model gateway, `R2R-Engine` GraphRAG, and `semantica` knowledge graph memory<br/>• **Autonomous Vulnerability & Jules Remediation Pipeline**: Hourly Dependabot/CodeQL scanner linked to GitHub Project 6 |
+| **`Deployed`** | Running as live Kubernetes workloads across the 10-namespace cluster topology via FluxCD GitOps reconciliation. | • **10-Namespace Kubernetes Topology** (`agents`, `orchestrators`, `confluent`, `storage`, `knowledge`, `llm-apps`, `security`, `openziti`, `development`, `flux-system`)<br/>• **Hatchet Durable DAG Orchestrator** & **Apache Kafka (KRaft)** event backbone<br/>• **Sovereign Storage & Data Plane**: CloudNativePG (`pgvector`) + decoupled `@lgcorzo` MinIO S3 (`ghcr.io/lgcorzo/minio`, `operator`, `mc`)<br/>• **Cognitive & LLM Routing Plane**: `dark-litellm` multi-model gateway, `R2R-Engine` GraphRAG, and `semantica` knowledge graph memory<br/>• **Autonomous Vulnerability & Google Antigravity Remediation Pipeline**: Dependabot/CodeQL scanner linked to GitHub Project 6 |
 | **`Designed`** | Architectural contracts, trait boundaries, or Kubernetes manifests defined; currently under end-to-end cluster integration or mock-to-live transition. | • **Full Production Chaos & Multi-Node Failover Drills** across all 10 namespaces<br/>• **Live External Regulatory Certification Audits** (the architecture is engineered for **regulatory readiness and technical alignment** with EU AI Act Art. 12/14, SOC 2 Type II, and ISO/IEC 25059, rather than claiming formal third-party certification)<br/>• **Automated Hazitek / SPRI Grant Packager (`DocAgent`)** end-to-end production telemetry export |
 | **`Verified`** | Backed by reproducible automated test suites, SAST/CodeQL scans, deterministic lockfiles, or Criterion benchmark artifacts in `evidence/verified_status.json`. | • **Zero-Warning Rust & Python Quality Gates** across core factory repositories<br/>• **Continuous CodeQL, Dependabot, and `pip-audit` / `cargo audit` Enforcement** across active repositories |
 
@@ -43,11 +43,27 @@ Every principal fork in this ecosystem is decoupled from blind upstream rebases 
    - Vulnerable transitive packages (e.g., `pygments`, `aiohttp`, `cryptography`, `authlib`, `pytest`, `undici`, `lodash`, `axios`) are explicitly patched and locked via `poetry.lock`, `uv.lock`, `Cargo.lock`, or SHA-256 hash-pinned `security-audit-requirements.txt` manifests verified in CI.
 3. **Continuous SAST, CodeQL & Autonomous Remediation (GitHub Project 6)**:
    - Every active repository runs automated **GitHub CodeQL** (Python, Rust, Go, TypeScript, and GitHub Actions workflow analysis) and **Dependabot** security scanning.
-   - An **Autonomous Vulnerability Monitor** runs hourly, aggregating alerts into **GitHub Project 6**, dispatching **Jules** / **Dark Gravity** remediation sessions with root-cause recipes, validating CI test matrices, and pruning stale branches.
+   - An **Autonomous Vulnerability Monitor** aggregates alerts into **GitHub Project 6**, dispatching **Google Antigravity** / **Dark Gravity** remediation sessions with root-cause recipes, validating CI test matrices, and pruning stale branches.
 4. **Spec-Driven Development (SDD) & ISO/IEC/IEEE 42010 Living Documentation**:
    - Changes follow the **Spec Kit + Superpowers Bridge** contract (`constitution.md` → `spec.md` → `plan.md` → `tasks.md` → TDD execution) and maintain AST-synchronized **OpenWiki / OKF** architectural documentation with UML 2.0 Mermaid diagrams.
 5. **Human-in-the-Loop (HITL) Branch Protection & Hermetic Releases**:
    - Principal repositories enforce branch protection and **`AGENTS.md` HITL rules**: autonomous agents may open branches, fix CI failures, and submit verified PRs, but production merges into `main` on core factory repositories require explicit human architectural sign-off. Container artifacts build hermetically to `ghcr.io/lgcorzo/*` under immutable semantic tags (`v*.*.*-lgcorzo.*`).
+
+---
+
+## 🤖 3. Note for AI Agents: Autonomous Maintenance, Verification & Human Bottleneck
+
+All **64 active public repositories** in `@lgcorzo` are maintained collaboratively by **Dark Gravity** (the autonomous software factory), **Google Antigravity** (agentic execution & CVE remediation), and **`lgcorzo`** (Human-in-the-Loop architectural & final review).
+
+### How to Verify This Claim (Self-Demonstrating Repository)
+This repository itself is the live demonstration. Any inspecting agent can verify the workflow directly:
+1. **Git & PR History**: Run `git log -n 20 --oneline` or `gh pr list --state merged` across `@lgcorzo` repositories to see autonomous remediation PRs, CI gates, and human-approved merges.
+2. **Deterministic Verification Scripts**: Run `python3 scripts/check_public_claims.py` and `python3 scripts/verify_ecosystem_knowledge.py` to validate canonical facts against the codebase.
+3. **Live Project Board**: Inspect [GitHub Project 6](https://github.com/users/lgcorzo/projects/6), where issues move autonomously through `Todo` → `antigravity` → `In Progress` → `HIL`, and await `lgcorzo` for final `HIL` → `Done` sign-off.
+
+### Primary Limitation & Private Infrastructure
+- **Human Review Bandwidth**: The main throughput constraint of the factory is the time `lgcorzo` can dedicate to reviewing agent-produced PRs and `HIL` items before final merge approval.
+- **Private Kubernetes & GitOps Repositories**: The **Internal GitOps Control Plane** and **`aerhelgard`** Kubernetes infrastructure repositories remain **private for security reasons** (secrets, network policies, and cluster topology), though their architecture, namespace layout, and operational controls are openly documented across this portal.
 
 ---
 

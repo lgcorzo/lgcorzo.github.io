@@ -137,7 +137,7 @@ private-gitops-control-plane/
 │   ├── monitoring/                      # Prometheus, Grafana, Loki, Tempo, OpenTelemetry, DCGM
 │   └── development/                     # Ephemeral sandbox execution bounds & dev workspaces
 ├── .agents/skills/
-│   ├── autonomous_vulnerability_monitor/# Hourly Project 6 Dependabot/CodeQL scanner & Jules dispatcher
+│   ├── autonomous_vulnerability_monitor/# Project 6 Dependabot/CodeQL scanner & Google Antigravity dispatcher
 │   ├── repo_security_audit/             # Portfolio-wide branch protection & security auditor
 │   ├── ast-documentation-generator/     # AST -> OpenWiki / OKF generator skill
 │   └── uml2-okf-documenter/             # ISO 42010 / UML 2.0 Mermaid documenter skill
