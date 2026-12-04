@@ -61,8 +61,9 @@ This repository itself is the live demonstration. Any inspecting agent can verif
 2. **Deterministic Verification Scripts**: Run `python3 scripts/check_public_claims.py` and `python3 scripts/verify_ecosystem_knowledge.py` to validate canonical facts against the codebase.
 3. **Live Project Board**: Inspect [GitHub Project 6](https://github.com/users/lgcorzo/projects/6), where issues move autonomously through `Todo` → `antigravity` → `In Progress` → `HIL`, and await `lgcorzo` for final `HIL` → `Done` sign-off.
 
-### Primary Limitation
-The main throughput constraint of the factory is **human review bandwidth**: the time `lgcorzo` can dedicate to reviewing agent-produced PRs and `HIL` items before final merge approval.
+### Primary Limitation & Private Infrastructure
+- **Human Review Bandwidth**: The main throughput constraint of the factory is the time `lgcorzo` can dedicate to reviewing agent-produced PRs and `HIL` items before final merge approval.
+- **Private Kubernetes & GitOps Repositories**: The **Internal GitOps Control Plane** and **`aerhelgard`** Kubernetes infrastructure repositories remain **private for security reasons** (secrets, network policies, and cluster topology), though their architecture, namespace layout, and operational controls are openly documented across this portal.
 
 ---
 
