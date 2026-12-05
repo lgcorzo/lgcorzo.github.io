@@ -16,9 +16,18 @@
     "adrs"
   ],
   "properties": {
-    "schema_version": { "type": "string", "const": "1.0" },
-    "as_of_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
-    "statistics_ref": { "type": "string", "minLength": 1 },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "as_of_date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "statistics_ref": {
+      "type": "string",
+      "minLength": 1
+    },
     "repository_statistics": {
       "type": "object",
       "additionalProperties": false,
@@ -32,13 +41,34 @@
         "spec_004_private"
       ],
       "properties": {
-        "public_repositories_total": { "type": "integer", "minimum": 1 },
-        "original_repositories": { "type": "integer", "minimum": 1 },
-        "maintained_forks": { "type": "integer", "minimum": 0 },
-        "historical_portfolio_total_with_private_and_archived": { "type": "integer", "minimum": 1 },
-        "spec_004_total": { "type": "integer", "minimum": 1 },
-        "spec_004_public": { "type": "integer", "minimum": 1 },
-        "spec_004_private": { "type": "integer", "minimum": 0 }
+        "public_repositories_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "original_repositories": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maintained_forks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_portfolio_total_with_private_and_archived": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec_004_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec_004_public": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spec_004_private": {
+          "type": "integer",
+          "minimum": 0
+        }
       }
     },
     "portal_urls": {
@@ -51,11 +81,26 @@
         "knowledge_graph_json"
       ],
       "properties": {
-        "start_here": { "type": "string", "pattern": "^https://" },
-        "ai_agents": { "type": "string", "pattern": "^https://" },
-        "auditor_pack": { "type": "string", "pattern": "^https://" },
-        "metrics": { "type": "string", "pattern": "^https://" },
-        "knowledge_graph_json": { "type": "string", "pattern": "^https://" }
+        "start_here": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "ai_agents": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "auditor_pack": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "metrics": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "knowledge_graph_json": {
+          "type": "string",
+          "pattern": "^https://"
+        }
       }
     },
     "repositories": {
@@ -83,9 +128,18 @@
           "dependencies"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^repo:[a-zA-Z0-9._-]+$" },
-          "name": { "type": "string", "minLength": 1 },
-          "owner": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^repo:[a-zA-Z0-9._-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
           "tier": {
             "type": "string",
             "enum": [
@@ -97,25 +151,76 @@
               "private_gitops"
             ]
           },
-          "visibility": { "type": "string", "enum": ["public", "private"] },
-          "is_fork": { "type": "boolean" },
-          "archived": { "type": "boolean" },
-          "fork_profile": {
-            "type": ["string", "null"],
-            "enum": ["MAINTAINED_FORK_PROFILE", "FROZEN_READONLY", null]
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ]
           },
-          "upstream_repo": { "type": ["string", "null"] },
-          "primary_language": { "type": "string", "minLength": 1 },
-          "role": { "type": "string", "minLength": 1 },
-          "canonical_url": { "type": ["string", "null"] },
-          "has_agents_md": { "type": "boolean" },
-          "has_architecture_md": { "type": "boolean" },
-          "has_repositories_md": { "type": "boolean" },
-          "has_manifest_md": { "type": "boolean" },
-          "direct_injection_target": { "type": "boolean" },
+          "is_fork": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "fork_profile": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "MAINTAINED_FORK_PROFILE",
+              "FROZEN_READONLY",
+              null
+            ]
+          },
+          "upstream_repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "primary_language": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "canonical_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_agents_md": {
+            "type": "boolean"
+          },
+          "has_architecture_md": {
+            "type": "boolean"
+          },
+          "has_repositories_md": {
+            "type": "boolean"
+          },
+          "has_manifest_md": {
+            "type": "boolean"
+          },
+          "direct_injection_target": {
+            "type": "boolean"
+          },
           "dependencies": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": {
+              "type": "string"
+            }
+          },
+          "derived_from": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }
@@ -137,8 +242,14 @@
           "home_repo"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^agent:[a-z0-9-]+$" },
-          "name": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^agent:[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
           "role": {
             "type": "string",
             "enum": [
@@ -154,15 +265,33 @@
               "poller"
             ]
           },
-          "is_core_trait_impl": { "type": "boolean" },
-          "execution_phases": { "type": "array", "items": { "type": "string" } },
+          "is_core_trait_impl": {
+            "type": "boolean"
+          },
+          "execution_phases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "sandbox_profile": {
             "type": "string",
-            "enum": ["gvisor_runsc", "hardened_k8s_pod", "host_control_plane_readonly"]
+            "enum": [
+              "gvisor_runsc",
+              "hardened_k8s_pod",
+              "host_control_plane_readonly"
+            ]
           },
-          "hitl_constrained": { "type": "boolean" },
-          "nhi_auth_method": { "type": "string" },
-          "home_repo": { "type": "string", "pattern": "^repo:[a-zA-Z0-9._-]+$" }
+          "hitl_constrained": {
+            "type": "boolean"
+          },
+          "nhi_auth_method": {
+            "type": "string"
+          },
+          "home_repo": {
+            "type": "string",
+            "pattern": "^repo:[a-zA-Z0-9._-]+$"
+          }
         }
       }
     },
@@ -181,8 +310,14 @@
           "security_boundary"
         ],
         "properties": {
-          "id": { "type": "string", "pattern": "^svc:[a-z0-9-]+$" },
-          "name": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^svc:[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
           "category": {
             "type": "string",
             "enum": [
@@ -201,9 +336,20 @@
               "mcp_knowledge"
             ]
           },
-          "cluster_namespace": { "type": "string", "minLength": 1 },
-          "upstream_repo": { "type": ["string", "null"] },
-          "security_boundary": { "type": "string", "minLength": 1 }
+          "cluster_namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "upstream_repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "security_boundary": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -213,17 +359,49 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "title", "status", "date", "source_path", "governs"],
+        "required": [
+          "id",
+          "title",
+          "status",
+          "date",
+          "source_path",
+          "governs"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^ADR-\\d{3,}$" },
-          "title": { "type": "string", "minLength": 1 },
+          "id": {
+            "type": "string",
+            "pattern": "^ADR-\\d{3,}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
           "status": {
             "type": "string",
-            "enum": ["proposed", "accepted", "superseded", "deprecated"]
+            "enum": [
+              "proposed",
+              "accepted",
+              "superseded",
+              "deprecated"
+            ]
           },
-          "date": { "type": ["string", "null"] },
-          "source_path": { "type": "string", "minLength": 1 },
-          "governs": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "governs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
         }
       }
     }

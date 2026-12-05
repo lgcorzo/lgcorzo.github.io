@@ -194,7 +194,8 @@
         "repo:rust_CACD_autonomous_factory",
         "svc:mlflow",
         "svc:r2r"
-      ]
+      ],
+      "derived_from": "fmind/mlops-python-package"
     },
     {
       "id": "repo:llmops-python-package",
@@ -334,7 +335,8 @@
       "dependencies": [
         "svc:r2r",
         "svc:hatchet"
-      ]
+      ],
+      "derived_from": "SciPhi-AI/R2R"
     },
     {
       "id": "repo:spec-kit",
@@ -396,7 +398,8 @@
       "direct_injection_target": false,
       "dependencies": [
         "svc:minio"
-      ]
+      ],
+      "derived_from": "minio/minio"
     },
     {
       "id": "repo:kes",
@@ -425,7 +428,10 @@
       "name": "RustantAgent",
       "role": "planner",
       "is_core_trait_impl": true,
-      "execution_phases": ["rustant-plan", "rustant-review"],
+      "execution_phases": [
+        "rustant-plan",
+        "rustant-review"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "Ed25519 W3C-VC + Vault JIT (54.2 ns ZeroizeOnDrop)",
@@ -436,7 +442,10 @@
       "name": "ZeroClawAgent",
       "role": "developer",
       "is_core_trait_impl": true,
-      "execution_phases": ["zeroclaw-execute", "zeroclaw-validate"],
+      "execution_phases": [
+        "zeroclaw-execute",
+        "zeroclaw-validate"
+      ],
       "sandbox_profile": "gvisor_runsc",
       "hitl_constrained": true,
       "nhi_auth_method": "Ed25519 W3C-VC + Vault JIT (54.2 ns ZeroizeOnDrop)",
@@ -447,7 +456,10 @@
       "name": "AuditorAgent",
       "role": "security_auditor",
       "is_core_trait_impl": true,
-      "execution_phases": ["rustant-review", "post-mortem"],
+      "execution_phases": [
+        "rustant-review",
+        "post-mortem"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "Ed25519 W3C-VC + X-Vtag-Team",
@@ -458,7 +470,9 @@
       "name": "FinOpsAgent",
       "role": "finops",
       "is_core_trait_impl": true,
-      "execution_phases": ["cross-cutting-budget-guard"],
+      "execution_phases": [
+        "cross-cutting-budget-guard"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "LiteLLM X-Vtag-* + FinOpsStopStore",
@@ -469,7 +483,10 @@
       "name": "QAObserverAgent",
       "role": "qa_observer",
       "is_core_trait_impl": true,
-      "execution_phases": ["zeroclaw-validate", "sentry-closed-loop-15m"],
+      "execution_phases": [
+        "zeroclaw-validate",
+        "sentry-closed-loop-15m"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "Ed25519 W3C-VC + Sentry Token",
@@ -480,7 +497,10 @@
       "name": "DocumentationAgent",
       "role": "documenter",
       "is_core_trait_impl": true,
-      "execution_phases": ["factory-deliver", "stage-4-okf-wiki"],
+      "execution_phases": [
+        "factory-deliver",
+        "stage-4-okf-wiki"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "Ed25519 W3C-VC",
@@ -491,7 +511,10 @@
       "name": "GitPlatformPoller",
       "role": "poller",
       "is_core_trait_impl": false,
-      "execution_phases": ["outbound-30s-poll", "stage-5-index-code"],
+      "execution_phases": [
+        "outbound-30s-poll",
+        "stage-5-index-code"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "Ed25519 Signed Mission Payload",
@@ -502,7 +525,9 @@
       "name": "Aethelgard",
       "role": "reviewer",
       "is_core_trait_impl": false,
-      "execution_phases": ["sast-llm-judge-gate"],
+      "execution_phases": [
+        "sast-llm-judge-gate"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "LiteLLM Frontier Route",
@@ -513,7 +538,9 @@
       "name": "Internal Incident Remediation Service",
       "role": "remediator",
       "is_core_trait_impl": false,
-      "execution_phases": ["fluxcd-alert-remediation"],
+      "execution_phases": [
+        "fluxcd-alert-remediation"
+      ],
       "sandbox_profile": "hardened_k8s_pod",
       "hitl_constrained": true,
       "nhi_auth_method": "Kubernetes RBAC + SealedSecrets",
