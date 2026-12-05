@@ -54,3 +54,11 @@ Snapshot timestamp: `2026-11-27T11:17:47Z` (`rolling_30d_and_cumulative_evidence
 - **Autonomous factory (`darkgravitymission-dev-lgcorzo`)**: `115` runs (`42 COMPLETED`, `72 FAILED`, `1` stale `RUNNING` → `36.8%` terminal completion).
 - **5-step funnel**: `rustant-plan` (`101` completed, `13` failed) → `zeroclaw-execute` (`62` completed, `40` failed, `13` cancelled) → `zeroclaw-validate` (`44` completed, `18` failed, `53` cancelled) → `rustant-review` (`43` completed, `1` failed, `71` cancelled) → `factory-deliver` (`43` completed, `72` cancelled → `37.4%` delivery reach).
 - **Cluster Hatchet totals (including R2R ingestion/graph workflows)**: `523` runs (`265 COMPLETED`, `248 FAILED`, `9 RUNNING`, `1 QUEUED`), `395` DAGs, `1,437` tasks.
+
+## 30-Day Public GitHub API Snapshot (`2026-11-05` to `2026-12-05`, `Live observed`)
+
+- **`development.lead_time_hours`**: `0.3 h` median (`N = 505` merged PRs across 64 active public repos).
+- **`development.deployment_frequency_per_week`**: `117.8 / week` (`505` merged PRs over 30 days).
+- **`quality.pr_acceptance_rate_pct`**: `96.4%` (`505` merged / `524` closed PRs; `19` closed-unmerged).
+- **`agents.hitl_approval_rate_pct`**: `96.8%` (`391` merged / `404` closed automated/agent PRs under Vertex 4 HITL).
+- **`security.mean_remediation_time_hours`**: `337.9 h` mean (`N = 260` fixed Dependabot alerts).
