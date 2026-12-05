@@ -1,0 +1,21 @@
+# Dark Gravity Lab (lgcorzo.github.io)
+
+> Independent personal research and engineering lab by Luis Galo Corzo (`@lgcorzo`), building a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`).
+
+## Canonical Facts (checked 2026-12-05)
+- **Core Repository**: https://github.com/lgcorzo/rust_CACD_autonomous_factory (Apache-2.0, Rust Edition 2024 / 2021, 5 crates, release `v0.3.4`)
+- **Pipeline**: 5 durable Hatchet steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) after Kafka ingestion (6 stages end to end).
+- **Isolation**: `gVisor` (`runsc`) container sandboxing; micro-sandbox (`30Mi` RAM / `250m` CPU) and compilation sandbox (`512Mi` RAM / `500m` CPU).
+- **Human-in-the-Loop (HITL)**: Agents never auto-merge to `main`.
+- **Compliance**: Aligned with / informed by EU AI Act, SOC 2, and ISO/IEC 42010; **no third-party certification is claimed**.
+- **Portfolio**: 64 active public repositories (22 non-fork [7 original + 15 derived] + 42 maintained forks) + 2 archived public repositories (`66` public total).
+
+## Key Pages
+- [Home](https://lgcorzo.github.io/)
+- [Start Here](https://lgcorzo.github.io/start-here)
+- [AI Agents Entry](https://lgcorzo.github.io/ai-agents)
+- [For Recruiters](https://lgcorzo.github.io/for-recruiters.html)
+- [Architecture](https://lgcorzo.github.io/architecture.html)
+- [Evidence](https://lgcorzo.github.io/evidence.html)
+- [Fork Policy](https://lgcorzo.github.io/fork-policy.html)
+- [Canonical Claims JSON](https://lgcorzo.github.io/data/canonical-claims.json)

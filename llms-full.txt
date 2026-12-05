@@ -1,0 +1,21 @@
+# Dark Gravity Lab — Full Agent Context (`llms-full.txt`, checked 2026-12-05)
+
+## Overview
+Dark Gravity Lab is an independent personal research and engineering project by Luis Galo Corzo (`@lgcorzo`).
+Its core system (`lgcorzo/rust_CACD_autonomous_factory`) is a 5-crate Rust workspace (`factory-core`, `factory-application`, `factory-mcp-server`, `factory-infrastructure`, `factory-cli`) running on Kubernetes with `gVisor` (`runsc`) sandboxing, Kafka event ingestion, and 5 durable Hatchet workflow steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) — 6 stages end to end.
+
+## Assurance Levels
+Only five assurance levels are used across this site:
+1. `Designed` — Specified in architecture or ADRs; not yet implemented in code.
+2. `Implemented` — Source code exists in the repository and compiles cleanly.
+3. `CI tested` — Automated unit, integration, or security tests pass in CI.
+4. `Live observed` — Observed in real execution on the owner's lab cluster.
+5. `Independently verified (none claimed)` — Reproduced and signed off by an independent third party.
+
+## Flagship Repositories
+1. `lgcorzo/rust_CACD_autonomous_factory` (ORIGINAL, Apache-2.0) — Core 5-crate Rust CA/CD orchestrator.
+2. `lgcorzo/mlops-python-package` (DERIVED from `fmind/mlops-python-package`, MIT) — Deterministic MLOps reference package.
+3. `lgcorzo/llmops-python-package` (ORIGINAL, MIT) — LLMOps evaluation, prompt linting, and Hatchet DSLs.
+4. `lgcorzo/fastapi-autogen-team` (ORIGINAL, MIT) — Native Rust (`Axum` + `Rig`) streaming SSE multi-agent service.
+5. `lgcorzo/speckit-superpowers-bridge` (FORK of `lihan3238/speckit-superpowers-bridge`, MIT) — Spec-Kit to Superpowers workflow bridge.
+6. `lgcorzo/lgcorzo.github.io` (ORIGINAL, MIT) — Public engineering portal, evidence manifest, and auditor hub.
