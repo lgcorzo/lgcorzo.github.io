@@ -16,41 +16,51 @@
 </head>
 <body>
   <h1>Audit Dark Gravity — Independent Technical Verification</h1>
-  <p>This page provides external reviewers with reproducible verification commands, assurance levels, and explicit limitations for <strong>Dark Gravity</strong> (<code>lgcorzo/rust_CACD_autonomous_factory</code>).</p>
+  <p>This page provides external reviewers with reproducible verification commands, assurance levels, and explicit limitations for <strong>Dark Gravity</strong> (<a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/9289489df6addaaf2b3318357781b9671f69f1d4"><code>lgcorzo/rust_CACD_autonomous_factory@9289489</code></a>).</p>
+  <p><strong>Independent Third-Party Verification Status:</strong> Independent third-party verification has <strong>not yet occurred</strong>. Dark Gravity is not certified as production-ready.</p>
 
-  <h2>Assurance Vocabulary</h2>
+  <h2>Assurance &amp; Provenance Vocabulary</h2>
   <table>
     <thead>
       <tr><th>Level</th><th>Meaning</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>DESIGNED</code></td><td>Documented in architecture specs/ADRs; not yet implemented or partially wired.</td></tr>
-      <tr><td><code>IMPLEMENTED</code></td><td>Present in source code on the referenced commit.</td></tr>
-      <tr><td><code>CI-VERIFIED</code></td><td>Verified by automated unit/integration tests, linters, or CI checks.</td></tr>
-      <tr><td><code>RUNTIME-OBSERVED</code></td><td>Observed in a live cluster or runtime environment.</td></tr>
+      <tr><td><code>HISTORICAL</code></td><td>Preserved historical artifact; not necessarily reproducible against current <code>main</code>.</td></tr>
+      <tr><td><code>CURRENT-CI-VERIFIED</code></td><td>Verified by automated unit/integration tests, linters, or CI checks on current code.</td></tr>
+      <tr><td><code>CURRENT-RUNTIME-OBSERVED</code></td><td>Observed in a live cluster or runtime environment.</td></tr>
+      <tr><td><code>NOT-REPRODUCIBLE</code></td><td>Historical claim that does not reproduce against current <code>main</code>.</td></tr>
       <tr><td><code>INDEPENDENTLY-VERIFIED</code></td><td>Reproduced by an independent third party (none claimed).</td></tr>
     </tbody>
   </table>
 
   <h2>Reproducible Verification (Tests A–E)</h2>
-  <pre><code># Test A — Workspace Build & Formatting
+  <p>Prerequisites: Rust toolchain <code>1.97.1</code>, Python 3, and GitHub CLI (<code>gh</code>) for read-only ruleset inspection.</p>
+  <pre><code># Test A — Workspace Build &amp; Formatting
 cargo fmt --check
 cargo check --workspace
 
-# Test B — mission_id Security & Adversarial Tests
+# Test B — mission_id Security &amp; Auditor Tests
 cargo test -p factory-core --lib security::mission_id
 cargo test -p factory-mcp-server --lib tools::update_mission_status
+cargo test -p factory-application --lib agents::auditor
 
-# Test C — Full Workspace Test Suite & Linting
+# Test C — Full Workspace Test Suite &amp; Linting
 cargo test --workspace
 cargo clippy --workspace --all-targets
 
 # Test D — Documentation Consistency
 python3 scripts/check_docs_consistency.py
 
-# Test E — Governance & Security Configuration (Read-Only)
+# Test E — Governance &amp; Security Configuration (Read-Only)
 gh api repos/lgcorzo/rust_CACD_autonomous_factory/private-vulnerability-reporting
 gh api repos/lgcorzo/rust_CACD_autonomous_factory/rulesets/14971179</code></pre>
+
+  <h2>Reporting &amp; Reviewer Recognition</h2>
+  <ul>
+    <li><strong>Private Security Vulnerabilities:</strong> Report privately via <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/security/advisories/new">GitHub Security Advisories</a> (do not open public issues for security vulnerabilities).</li>
+    <li><strong>Non-Sensitive Technical Findings:</strong> Submit via <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/issues">GitHub Issues</a>.</li>
+    <li><strong>Reviewer Recognition:</strong> External reviewers who submit reproducible findings or verification reports are credited in the repository's audit-readiness/hardening evidence logs upon consent.</li>
+  </ul>
 
   <h2>Explicit Limitations</h2>
   <ul>
@@ -59,6 +69,6 @@ gh api repos/lgcorzo/rust_CACD_autonomous_factory/rulesets/14971179</code></pre>
     <li>No third-party compliance certification (EU AI Act, SOC 2 Type II, ISO/IEC 25059) is claimed.</li>
   </ul>
 
-  <p><a href="/start-here">Start Here</a> · <a href="/ai-agents">AI Agents</a> · <a href="/docs/auditor/">AI Auditor Pack</a></p>
+  <p><a href="../start-here">Start Here</a> · <a href="../ai-agents/">AI Agents</a> · <a href="../docs/auditor/">AI Auditor Pack</a></p>
 </body>
 </html>
