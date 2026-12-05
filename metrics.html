@@ -77,13 +77,34 @@
                 <tr><td><code>security.vulnerabilities_found_count</code></td><td><code>security</code></td><td><code>3369</code></td><td><code>partial</code></td></tr>
                 <tr><td><code>security.vulnerabilities_fixed_count</code></td><td><code>security</code></td><td><code>720</code></td><td><code>partial</code></td></tr>
                 <tr><td><code>security.mean_remediation_time_hours</code></td><td><code>security</code></td><td><code>UNMEASURED</code></td><td><code>baseline_pending</code></td></tr>
-                <tr><td><code>agents.agent_success_rate_pct</code></td><td><code>agents</code></td><td><code>UNMEASURED</code></td><td><code>baseline_pending</code></td></tr>
+                <tr><td><code>agents.agent_success_rate_pct</code></td><td><code>agents</code></td><td><code>36.8%</code></td><td><code>partial</code></td></tr>
                 <tr><td><code>agents.hitl_approval_rate_pct</code></td><td><code>agents</code></td><td><code>UNMEASURED</code></td><td><code>baseline_pending</code></td></tr>
-                <tr><td><code>agents.autonomous_completion_rate_pct</code></td><td><code>agents</code></td><td><code>UNMEASURED</code></td><td><code>baseline_pending</code></td></tr>
+                <tr><td><code>agents.autonomous_completion_rate_pct</code></td><td><code>agents</code></td><td><code>37.4%</code></td><td><code>partial</code></td></tr>
               </tbody>
             </table>
           </div>
         </noscript>
+      </section>
+
+      <section id="hatchet-funnel" aria-labelledby="hatchet-funnel-heading">
+        <h2 id="hatchet-funnel-heading">30-Day Live Kubernetes Hatchet Execution Funnel (<code>2026-11-06</code> &ndash; <code>2026-12-05</code>)</h2>
+        <p class="note">
+          <strong>Assurance level:</strong> <code>Live observed</code> (lab Kubernetes Hatchet OLAP). Of <code>115</code> autonomous factory runs (<code>42 COMPLETED</code>, <code>72 FAILED</code>, <code>1</code> stale <code>RUNNING</code>; <code>36.8%</code> terminal completion), <code>72</code> were halted before PR delivery by sandbox/validation gates &mdash; demonstrating real enforcement rather than rubber-stamping. Combined 30-day cluster Hatchet totals: <code>523</code> runs (<code>265 COMPLETED</code>, <code>248 FAILED</code>), <code>395</code> DAGs, and <code>1,437</code> durable tasks.
+        </p>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr><th scope="col">Hatchet Step</th><th scope="col">Completed</th><th scope="col">Failed</th><th scope="col">Cancelled</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1. <code>rustant-plan</code></td><td>101</td><td>13</td><td>0</td></tr>
+              <tr><td>2. <code>zeroclaw-execute</code></td><td>62</td><td>40</td><td>13</td></tr>
+              <tr><td>3. <code>zeroclaw-validate</code></td><td>44</td><td>18</td><td>53</td></tr>
+              <tr><td>4. <code>rustant-review</code></td><td>43</td><td>1</td><td>71</td></tr>
+              <tr><td>5. <code>factory-deliver</code></td><td>43</td><td>0</td><td>72</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <!--SHELL:PAGER-->

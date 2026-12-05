@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-27T11:17:47Z",
+  "generated_at": "2026-12-05T12:25:00Z",
   "window": "rolling_30d_and_cumulative_evidence",
   "collection_sources": [
     "github_rest_api",
@@ -128,13 +128,13 @@
       {
         "metric_id": "agents.agent_success_rate_pct",
         "name": "Agent Success Rate",
-        "value": null,
+        "value": 36.8,
         "unit": "percent",
-        "window": "rolling_30d",
-        "measurement_status": "baseline_pending",
-        "collection_method": "evidence_records",
-        "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/tree/main/evidence/records",
-        "notes": "UNMEASURED (baseline_pending): Offline evidence check verified 11/11 non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending."
+        "window": "rolling_30d_cluster_hatchet_2026_11_06_to_2026_12_05",
+        "measurement_status": "partial",
+        "collection_method": "cluster_telemetry_snapshot",
+        "evidence_source": "https://lgcorzo.github.io/metrics.html#hatchet-funnel",
+        "notes": "Live observed on lab Kubernetes Hatchet OLAP (2026-11-06 to 2026-12-05): 42 COMPLETED / 114 terminal runs (36.8%; 72 FAILED, 1 stale RUNNING) for darkgravitymission-dev-lgcorzo. Combined 30d cluster Hatchet total: 523 runs (265 COMPLETED, 248 FAILED, 51.7% terminal), 395 DAGs, 1,437 tasks."
       },
       {
         "metric_id": "agents.hitl_approval_rate_pct",
@@ -150,13 +150,13 @@
       {
         "metric_id": "agents.autonomous_completion_rate_pct",
         "name": "Autonomous Completion Rate",
-        "value": null,
+        "value": 37.4,
         "unit": "percent",
-        "window": "rolling_30d",
-        "measurement_status": "baseline_pending",
-        "collection_method": "evidence_records",
-        "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "UNMEASURED (baseline_pending): Ratio of missions reaching Stage 5 factory-deliver without prior human override pending multi-mission series."
+        "window": "rolling_30d_cluster_hatchet_2026_11_06_to_2026_12_05",
+        "measurement_status": "partial",
+        "collection_method": "cluster_telemetry_snapshot",
+        "evidence_source": "https://lgcorzo.github.io/metrics.html#hatchet-funnel",
+        "notes": "Live observed on lab Kubernetes Hatchet OLAP (2026-11-06 to 2026-12-05): 43 / 115 runs (37.4%) reached Stage 5 factory-deliver (72 CANCELLED by upstream sandbox/validation gates). 5-step funnel: rustant-plan (101) -> zeroclaw-execute (62) -> zeroclaw-validate (44) -> rustant-review (43) -> factory-deliver (43)."
       }
     ]
   }

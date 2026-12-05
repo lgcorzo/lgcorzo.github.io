@@ -48,3 +48,9 @@ Snapshot timestamp: `2026-11-27T11:17:47Z` (`rolling_30d_and_cumulative_evidence
 | `agents.agent_success_rate_pct` | Agent Success Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Offline evidence check verified 11/11 non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending. |
 | `agents.hitl_approval_rate_pct` | HITL Approval Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Vertex 4 human approval rate across agent-authored PRs pending multi-mission series. |
 | `agents.autonomous_completion_rate_pct` | Autonomous Completion Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Ratio of missions reaching Stage 5 factory-deliver without prior human override pending multi-mission series. |
+
+## Live Kubernetes Hatchet Snapshot (`2026-11-06` to `2026-12-05`, `Live observed`)
+
+- **Autonomous factory (`darkgravitymission-dev-lgcorzo`)**: `115` runs (`42 COMPLETED`, `72 FAILED`, `1` stale `RUNNING` → `36.8%` terminal completion).
+- **5-step funnel**: `rustant-plan` (`101` completed, `13` failed) → `zeroclaw-execute` (`62` completed, `40` failed, `13` cancelled) → `zeroclaw-validate` (`44` completed, `18` failed, `53` cancelled) → `rustant-review` (`43` completed, `1` failed, `71` cancelled) → `factory-deliver` (`43` completed, `72` cancelled → `37.4%` delivery reach).
+- **Cluster Hatchet totals (including R2R ingestion/graph workflows)**: `523` runs (`265 COMPLETED`, `248 FAILED`, `9 RUNNING`, `1 QUEUED`), `395` DAGs, `1,437` tasks.
