@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Dark Gravity — Independent Technical Verification</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1f2328; }
+    h1, h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 0.3rem; }
+    code, pre { background: #f6f8fa; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: ui-monospace, monospace; }
+    pre { padding: 1rem; overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+    th, td { border: 1px solid #d0d7de; padding: 0.5rem 0.75rem; text-align: left; }
+    th { background: #f6f8fa; }
+  </style>
+</head>
+<body>
+  <h1>Audit Dark Gravity — Independent Technical Verification</h1>
+  <p>This page provides external reviewers with reproducible verification commands, assurance levels, and explicit limitations for <strong>Dark Gravity</strong> (<code>lgcorzo/rust_CACD_autonomous_factory</code>).</p>
+
+  <h2>Assurance Vocabulary</h2>
+  <table>
+    <thead>
+      <tr><th>Level</th><th>Meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DESIGNED</code></td><td>Documented in architecture specs/ADRs; not yet implemented or partially wired.</td></tr>
+      <tr><td><code>IMPLEMENTED</code></td><td>Present in source code on the referenced commit.</td></tr>
+      <tr><td><code>CI-VERIFIED</code></td><td>Verified by automated unit/integration tests, linters, or CI checks.</td></tr>
+      <tr><td><code>RUNTIME-OBSERVED</code></td><td>Observed in a live cluster or runtime environment.</td></tr>
+      <tr><td><code>INDEPENDENTLY-VERIFIED</code></td><td>Reproduced by an independent third party (none claimed).</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Reproducible Verification (Tests A–E)</h2>
+  <pre><code># Test A — Workspace Build & Formatting
+cargo fmt --check
+cargo check --workspace
+
+# Test B — mission_id Security & Adversarial Tests
+cargo test -p factory-core --lib security::mission_id
+cargo test -p factory-mcp-server --lib tools::update_mission_status
+
+# Test C — Full Workspace Test Suite & Linting
+cargo test --workspace
+cargo clippy --workspace --all-targets
+
+# Test D — Documentation Consistency
+python3 scripts/check_docs_consistency.py
+
+# Test E — Governance & Security Configuration (Read-Only)
+gh api repos/lgcorzo/rust_CACD_autonomous_factory/private-vulnerability-reporting
+gh api repos/lgcorzo/rust_CACD_autonomous_factory/rulesets/14971179</code></pre>
+
+  <h2>Explicit Limitations</h2>
+  <ul>
+    <li><code>required_approving_review_count</code> on <code>main</code> ruleset <code>14971179</code> is <code>0</code> (solo-owner repository).</li>
+    <li><code>gVisor</code> (<code>runsc</code>) isolation (<code>FR-008</code>/<code>CTRL-02</code>) remains <code>TESTED</code> until <code>AUD-010</code> closes.</li>
+    <li>No third-party compliance certification (EU AI Act, SOC 2 Type II, ISO/IEC 25059) is claimed.</li>
+  </ul>
+
+  <p><a href="/start-here">Start Here</a> · <a href="/ai-agents">AI Agents</a> · <a href="/docs/auditor/">AI Auditor Pack</a></p>
+</body>
+</html>
