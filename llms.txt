@@ -14,7 +14,6 @@
 - [Home](https://lgcorzo.github.io/)
 - [Start Here](https://lgcorzo.github.io/start-here)
 - [AI Agents Entry](https://lgcorzo.github.io/ai-agents)
-- [For Recruiters](https://lgcorzo.github.io/for-recruiters.html)
 - [Architecture](https://lgcorzo.github.io/architecture.html)
 - [Evidence](https://lgcorzo.github.io/evidence.html)
 - [Fork Policy](https://lgcorzo.github.io/fork-policy.html)
