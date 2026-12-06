@@ -27,8 +27,8 @@ def test_canonical_claims_file_exists_and_has_required_schema() -> None:
     assert "repository_statistics" in data
     assert "canonical_facts" in data
     stats = data["repository_statistics"]
-    assert stats["public_repositories_total"] == 64
-    assert stats["original_repositories"] == 22
+    assert stats["public_repositories_total"] == 66
+    assert stats["original_repositories"] == 24
     assert stats["maintained_forks"] == 42
     assert stats["historical_portfolio_total_with_private_and_archived"] == 69
 
@@ -36,11 +36,11 @@ def test_canonical_claims_file_exists_and_has_required_schema() -> None:
 def test_no_contradictory_unqualified_69_repositories_claim() -> None:
     """Any mention of '69 repositories' or '69 Repos' must be explicitly qualified as the
     historical/total portfolio including private and archived repos, never contradicting
-    the 64 public repositories (22 original + 42 forks) count."""
+    the 66 public repositories (24 original + 42 independently maintained forks & hardened mirrors) count."""
     notebooks_html = (REPO_ROOT / "notebooks.html").read_text(encoding="utf-8")
-    assert "64 public" in notebooks_html, (
-        "notebooks.html mentions 69 repositories without clarifying the 64 public repositories "
-        "(22 original + 42 forks) vs 5 private/archived repositories distinction"
+    assert "66 public" in notebooks_html, (
+        "notebooks.html mentions 69 repositories without clarifying the 66 public repositories "
+        "(24 original + 42 independently maintained forks & hardened mirrors) distinction"
     )
 
 

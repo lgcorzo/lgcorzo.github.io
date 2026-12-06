@@ -19,7 +19,7 @@ PAGES = [  # (file, nav label, one-line description used by the pager, title too
     ("architecture.html", "Architecture", "How the system is built and where it runs", None),
     ("reference-architecture/index.html", "Reference Architecture", "Sanitized Zero Trust and FluxCD control-plane reference", None),
     ("lifecycle.html", "Lifecycle", "How one mission goes from issue to pull request", "Mission flow: from issue to human-reviewed PR"),
-    ("fork-policy.html", "Fork policy", "Why the lab forks open-source projects", "Dependency governance: 42 maintained open-source forks"),
+    ("fork-policy.html", "Fork policy", "Why the lab forks open-source projects", "Dependency governance: 42 independently maintained forks & hardened mirrors"),
     ("metrics.html", "Metrics", "Permanent 13-KPI dashboard across 4 factory domains", "Development, Quality, Security &amp; Agents KPIs"),
     ("notebooks.html", "Lab notebook", "Experiments, failures and lessons", None),
 ]

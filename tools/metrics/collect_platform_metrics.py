@@ -144,7 +144,7 @@ def build_metrics_snapshot(
                     "measurement_status": "baseline_pending",
                     "collection_method": "manual_audit",
                     "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-                    "notes": "UNMEASURED (baseline_pending): Requires normalized KLOC counters paired with CodeQL/linters across all 64 public repositories.",
+                    "notes": "UNMEASURED (baseline_pending): Requires normalized KLOC counters paired with CodeQL/linters across all 66 public repositories.",
                 },
                 {
                     "metric_id": "quality.escaped_defects_count",

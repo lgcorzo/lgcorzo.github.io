@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fork Policy: Open Source Governance</title>
-  <meta name="description" content="Engineering rationale, quality standards, and the 42 maintained open-source forks supporting the Dark Gravity autonomous factory.">
+  <meta name="description" content="Engineering rationale, quality standards, and the 42 independently maintained forks &amp; hardened mirrors supporting the Dark Gravity autonomous factory.">
   <link rel="canonical" href="https://lgcorzo.github.io/fork-policy.html">
   <meta property="og:site_name" content="Dark Gravity Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fork Policy: Open Source Governance">
-  <meta property="og:description" content="Engineering rationale, quality standards, and the 42 maintained open-source forks supporting the Dark Gravity autonomous factory.">
+  <meta property="og:description" content="Engineering rationale, quality standards, and the 42 independently maintained forks &amp; hardened mirrors supporting the Dark Gravity autonomous factory.">
   <meta property="og:url" content="https://lgcorzo.github.io/fork-policy.html">
   <meta property="og:image" content="https://lgcorzo.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Fork Policy: Open Source Governance">
-  <meta name="twitter:description" content="Engineering rationale, quality standards, and the 42 maintained open-source forks supporting the Dark Gravity autonomous factory.">
+  <meta name="twitter:description" content="Engineering rationale, quality standards, and the 42 independently maintained forks &amp; hardened mirrors supporting the Dark Gravity autonomous factory.">
   <meta name="twitter:image" content="https://lgcorzo.github.io/assets/og-image.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2300f0ff' d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
@@ -36,7 +36,7 @@
           <li><a href="architecture.html" class="nav-link">Architecture</a></li>
           <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
-          <li><a href="fork-policy.html" class="nav-link" aria-current="page" title="Dependency governance: 42 maintained open-source forks">Fork policy</a></li>
+          <li><a href="fork-policy.html" class="nav-link" aria-current="page" title="Dependency governance: 42 independently maintained forks & hardened mirrors">Fork policy</a></li>
           <li><a href="metrics.html" class="nav-link" title="Development, Quality, Security &amp; Agents KPIs">Metrics</a></li>
           <li><a href="notebooks.html" class="nav-link">Lab notebook</a></li>
           <li><a href="https://github.com/lgcorzo" class="nav-link" title="GitHub profile and ecosystem overview (@lgcorzo)">GitHub Overview</a></li>
@@ -53,7 +53,7 @@
       <section class="hero">
         <h1>Fork policy: why the lab forks open-source projects</h1>
         <p class="lede">
-          Out of 64 public repositories across the lab, 42 are maintained as independent open-source forks. Here is why I fork them, the five rules that govern them, and the complete catalog grouped by purpose.
+          Out of 66 public repositories across the lab (24 original + 42 independently maintained forks &amp; hardened mirrors, reconciled 2026-12-06), 42 are maintained as independent open-source forks or hardened mirrors. A <strong>hardened mirror</strong> is an upstream-derived repository detached from GitHub's fork graph (<code>isFork: false</code>, e.g., MinIO storage components) to enforce independent branch protection, security patching, and supply-chain pinning. Here is why I maintain them, the five rules that govern them, and the complete catalog grouped by purpose.
         </p>
         <div class="minute">
           <h2>In one minute</h2>
