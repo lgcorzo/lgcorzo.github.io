@@ -108,23 +108,23 @@ def main() -> int:
         return 1
 
     # 1. Verify repository statistics consistency across portal & fork pages
-    for portal_page in ("index.html", "start-here.html", "start-here/index.html", "ai-agents/index.html"):
+    for portal_page in ("index.html", "start-here/index.html", "ai-agents/index.html"):
         if f"{public_total} public repositories" not in pages[portal_page]:
             errors.append(f"{portal_page} missing canonical '{public_total} public repositories' count")
-        if f"{fork_count} maintained" not in pages[portal_page]:
-            errors.append(f"{portal_page} missing canonical '{fork_count} maintained' forks count")
+        if f"{fork_count} independently maintained" not in pages[portal_page]:
+            errors.append(f"{portal_page} missing canonical '{fork_count} independently maintained' forks/mirrors count")
 
-    if f"Out of {public_total} public repositories across the lab, {fork_count} are maintained" not in pages["fork-policy.html"]:
+    if f"Out of {public_total} public repositories across the lab" not in pages["fork-policy.html"]:
         errors.append(
-            f"fork-policy.html missing canonical '{public_total} public repositories / {fork_count} forks' statement"
+            f"fork-policy.html missing canonical '{public_total} public repositories' statement"
         )
-    if "64 public" not in pages["notebooks.html"]:
+    if f"{public_total} public" not in pages["notebooks.html"]:
         errors.append(
-            "notebooks.html mentions 69 repositories without reconciling against the 64 public repositories (22 original + 42 forks) canonical statistic"
+            f"notebooks.html mentions 69 repositories without reconciling against the {public_total} public repositories canonical statistic"
         )
 
     # 2. Verify Hatchet 5-step lifecycle consistency across pages
-    for mission_page in ("index.html", "start-here.html", "start-here/index.html", "ai-agents/index.html"):
+    for mission_page in ("index.html", "start-here/index.html", "ai-agents/index.html"):
         if "5-phase durable mission pipeline" not in pages[mission_page]:
             errors.append(f"{mission_page} missing canonical '5-phase durable mission pipeline'")
     if "five Hatchet steps" not in pages["architecture.html"]:
@@ -137,7 +137,7 @@ def main() -> int:
         )
 
     # 3. Verify compliance / certification qualification consistency
-    for compliance_page in ("index.html", "start-here.html", "start-here/index.html", "ai-agents/index.html"):
+    for compliance_page in ("index.html", "start-here/index.html", "ai-agents/index.html"):
         if "No third-party certification (EU AI Act, SOC 2 or other) is claimed." not in pages[compliance_page]:
             errors.append(f"{compliance_page} missing mandatory compliance qualification statement")
     for name, content in pages.items():

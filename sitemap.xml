@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lgcorzo.github.io/</loc></url>
-  <url><loc>https://lgcorzo.github.io/start-here.html</loc></url>
+  <url><loc>https://lgcorzo.github.io/start-here/</loc></url>
   <url><loc>https://lgcorzo.github.io/ai-agents/</loc></url>
   <url><loc>https://lgcorzo.github.io/architecture.html</loc></url>
   <url><loc>https://lgcorzo.github.io/lifecycle.html</loc></url>
   <url><loc>https://lgcorzo.github.io/evidence.html</loc></url>
   <url><loc>https://lgcorzo.github.io/fork-policy.html</loc></url>
   <url><loc>https://lgcorzo.github.io/metrics.html</loc></url>
+  <url><loc>https://lgcorzo.github.io/notebooks.html</loc></url>
+  <url><loc>https://lgcorzo.github.io/reference-architecture/</loc></url>
   <url><loc>https://lgcorzo.github.io/audit/</loc></url>
 </urlset>

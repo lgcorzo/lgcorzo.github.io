@@ -16,8 +16,8 @@ This fact list serves as the canonical source of truth for the `lgcorzo.github.i
   - Rust Edition 2024, `rust-version = "1.85"`.
   - *Source Path*: `rust_CACD_autonomous_factory/Cargo.toml:4`.
 - **Release Version**:
-  - Tagged `v0.2.8` (latest release tag).
-  - *Source Path*: `git describe --tags` -> `v0.2.8`, `git tag --list`.
+  - Tagged `v0.3.4` (latest release tag, commit `0a191808`, `main` `f62fa922`).
+  - *Source Path*: `gh release list -R lgcorzo/rust_CACD_autonomous_factory --limit 1` -> `v0.3.4`.
 
 ---
 

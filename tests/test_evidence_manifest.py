@@ -58,7 +58,7 @@ def test_evidence_manifest_immutable_links_and_fields() -> None:
 def test_auditor_pack_dates_synchronized() -> None:
     for name in ("executive-summary", "architecture", "research", "metrics", "ecosystem"):
         text = (REPO_ROOT / "docs" / "auditor" / f"{name}.md").read_text(encoding="utf-8")
-        assert 'as_of_date: "2026-12-05"' in text
+        assert 'as_of_date: "2026-12-06"' in text
         assert 'verified: "false"' in text
 
 
@@ -80,7 +80,7 @@ def test_index_reconciles_credibility_items() -> None:
     assert "281223f1" not in text
     assert "2026-11-10" not in text
     assert "10 original source repositories + 54 maintained forks" not in text
-    assert "2026-12-05" in text
+    assert "2026-12-06" in text
     assert "0a191808" in text
     assert "f62fa922" in text
     assert "Resource-Constrained Autonomous Engineering" in text

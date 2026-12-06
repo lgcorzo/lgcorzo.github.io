@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-12-05",
+  "as_of_date": "2026-12-06",
   "source_repository": {
     "repository": "lgcorzo/rust_CACD_autonomous_factory",
     "branch": "main",
@@ -29,8 +29,8 @@
     "independently_verified": "Reproduced and signed off by an independent third party (none currently claimed)."
   },
   "repository_statistics": {
-    "public_repositories_total": 64,
-    "original_repositories": 22,
+    "public_repositories_total": 66,
+    "original_repositories": 24,
     "maintained_forks": 42,
     "fork_category_counts": {
       "agent_and_spec_tooling": 4,
@@ -40,8 +40,8 @@
       "experiments_and_learning": 6
     },
     "historical_portfolio_total_with_private_and_archived": 69,
-    "definition": "64 public GitHub repositories (22 original source repositories + 42 maintained open-source forks). Historical EXP-2026-011/012 audits also included 5 private/archived repositories (69 total).",
-    "source_command": "gh repo list lgcorzo --limit 200 --json name,isFork,isArchived,isPrivate,description,licenseInfo,pushedAt,repositoryTopics",
+    "definition": "66 public GitHub repositories (24 original source repositories + 42 independently maintained forks & hardened mirrors), reconciled 2026-12-06. Historical EXP-2026-011/012 audits also included 5 private/archived repositories (69 total).",
+    "source_command": "gh repo list lgcorzo --limit 100 --json name,isFork,visibility",
     "derived_repositories": 15,
     "archived_public_repositories": 2,
     "public_repositories_including_archived": 66

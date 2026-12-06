@@ -71,7 +71,7 @@ def test_experiments_covers_exp_001_through_014() -> None:
 
 
 def test_unified_portal_sections_and_internal_links() -> None:
-    start_pages = [REPO_ROOT / "start-here" / "index.html", REPO_ROOT / "start-here.html"]
+    start_pages = [REPO_ROOT / "start-here" / "index.html"]
     required_ids = [
         "executive-summary",
         "architecture-overview",

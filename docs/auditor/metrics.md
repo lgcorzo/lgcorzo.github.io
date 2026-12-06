@@ -2,7 +2,7 @@
 title: "Dark Gravity AI Auditor Pack — Platform Metrics & Epistemic Status"
 doc_role: "metrics"
 schema_version: "1.0"
-as_of_date: "2026-12-05"
+as_of_date: "2026-12-06"
 verification_status: "mixed"
 verified: "false"
 visibility: "public"
@@ -29,7 +29,7 @@ Snapshot timestamp: `2026-11-27T11:17:47Z` (`rolling_30d_and_cumulative_evidence
 
 | Metric ID | KPI | Value | Unit | Status | Evidence & Notes |
 |---|---|---|---|---|---|
-| `quality.defect_density_per_kloc` | Defect Density | `UNMEASURED` (`null`) | `per_kloc` | `baseline_pending` | UNMEASURED (baseline_pending): Requires normalized KLOC counters paired with CodeQL/linters across all 64 public repositories. |
+| `quality.defect_density_per_kloc` | Defect Density | `UNMEASURED` (`null`) | `per_kloc` | `baseline_pending` | UNMEASURED (baseline_pending): Requires normalized KLOC counters paired with CodeQL/linters across all 66 public repositories. |
 | `quality.escaped_defects_count` | Escaped Defects | `UNMEASURED` (`null`) | `count` | `baseline_pending` | UNMEASURED (baseline_pending): Post-release regression/hotfix issue classification across factory targets pending multi-release tracking. |
 | `quality.pr_acceptance_rate_pct` | PR Acceptance Rate | `UNMEASURED` (`null`) | `percent` | `baseline_pending` | UNMEASURED (baseline_pending): Fleet-wide merged vs. closed-unmerged autonomous PR ratio pending authenticated GitHub telemetry. |
 
