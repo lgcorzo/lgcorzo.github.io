@@ -16,8 +16,12 @@
 </head>
 <body>
   <h1>Audit Dark Gravity — Independent Technical Verification</h1>
-  <p>This page provides external reviewers with reproducible verification commands, assurance levels, and explicit limitations for <strong>Dark Gravity</strong> (<a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/9289489df6addaaf2b3318357781b9671f69f1d4"><code>lgcorzo/rust_CACD_autonomous_factory@9289489</code></a>).</p>
-  <p><strong>Independent Third-Party Verification Status:</strong> Independent third-party verification has <strong>not yet occurred</strong>. Dark Gravity is not certified as production-ready.</p>
+  <p>This page provides external reviewers with reproducible verification commands, assurance levels, historical vs. current evidence provenance, and explicit residual limitations for <strong>Dark Gravity</strong>:</p>
+  <ul>
+    <li><strong>Current <code>main</code> Commit SHA:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/9b3c59b7a6d6fcde9c4121e620cd7c0c3d50aff3"><code>9b3c59b7a6d6fcde9c4121e620cd7c0c3d50aff3</code></a></li>
+    <li><strong>Mission 3 Adversarial Bypass Assessment (PR #891):</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/891"><code>0a970155a1724af0dee022a31efb3dc40c9e1216</code></a> (<code>evidence/adversarial-audit/</code>)</li>
+  </ul>
+  <p><strong>Independent Third-Party Verification Status:</strong> Independent third-party verification has <strong>not yet occurred</strong>. Dark Gravity is not certified as production-ready, and a passing test suite does not prove that all bypasses are impossible.</p>
 
   <h2>Assurance &amp; Provenance Vocabulary</h2>
   <table>
@@ -25,33 +29,42 @@
       <tr><th>Level</th><th>Meaning</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>HISTORICAL</code></td><td>Preserved historical artifact; not necessarily reproducible against current <code>main</code>.</td></tr>
-      <tr><td><code>CURRENT-CI-VERIFIED</code></td><td>Verified by automated unit/integration tests, linters, or CI checks on current code.</td></tr>
-      <tr><td><code>CURRENT-RUNTIME-OBSERVED</code></td><td>Observed in a live cluster or runtime environment.</td></tr>
-      <tr><td><code>NOT-REPRODUCIBLE</code></td><td>Historical claim that does not reproduce against current <code>main</code>.</td></tr>
+      <tr><td><code>HISTORICAL</code></td><td>Preserved historical artifact (e.g., <code>docs/audit/DG-RVP-018_REPORT.md</code>, <code>evidence/baseline.md</code>); not claimed as current verification.</td></tr>
+      <tr><td><code>CURRENT-CI-VERIFIED</code></td><td>Verified by deterministic unit/integration tests, linters, or CI gates on the referenced commit.</td></tr>
+      <tr><td><code>CURRENT-RUNTIME-OBSERVED</code></td><td>Observed via read-only API/cluster inspection with recorded provenance.</td></tr>
+      <tr><td><code>NOT-REPRODUCIBLE</code></td><td>Historical claim (e.g., <code>evidence/security-tests.md</code> Scenario 3.2 <code>[REDACTED]</code>) preserved unmodified and marked non-reproducible on <code>main</code>.</td></tr>
       <tr><td><code>INDEPENDENTLY-VERIFIED</code></td><td>Reproduced by an independent third party (none claimed).</td></tr>
     </tbody>
   </table>
 
-  <h2>Reproducible Verification (Tests A–E)</h2>
+  <h2>Reproducible Verification &amp; Adversarial Regression Suite (Tests A–F)</h2>
   <p>Prerequisites: Rust toolchain <code>1.97.1</code>, Python 3, and GitHub CLI (<code>gh</code>) for read-only ruleset inspection.</p>
   <pre><code># Test A — Workspace Build &amp; Formatting
-cargo fmt --check
+cargo fmt --all -- --check
 cargo check --workspace
 
-# Test B — mission_id Security &amp; Auditor Tests
+# Test B — mission_id, Bridge, SAST, Webhook &amp; Auditor Adversarial Suite
 cargo test -p factory-core --lib security::mission_id
 cargo test -p factory-mcp-server --lib tools::update_mission_status
+cargo test -p factory-mcp-server --lib tools::bridge
+cargo test -p factory-mcp-server --lib tools::security_review
+cargo test -p factory-mcp-server --test webhook_security_tests
 cargo test -p factory-application --lib agents::auditor
+cargo test -p factory-application --lib workflows::comment_control
+cargo test -p factory-application --test zeroclaw_sast_integration
 
-# Test C — Full Workspace Test Suite &amp; Linting
-cargo test --workspace
-cargo clippy --workspace --all-targets
+# Test C — Evidence Contract &amp; Provenance Validator
+cargo test -p factory-cli --test evidence_contract_tests
+cargo run -p factory-cli -- validate-evidence --evidence-dir evidence
 
-# Test D — Documentation Consistency
+# Test D — Full Workspace Test Suite &amp; Linting
+cargo clippy --workspace -- -D warnings
+cargo test --workspace -- --skip smoke
+
+# Test E — Documentation Consistency
 python3 scripts/check_docs_consistency.py
 
-# Test E — Governance &amp; Security Configuration (Read-Only)
+# Test F — Governance &amp; Security Configuration (Read-Only)
 gh api repos/lgcorzo/rust_CACD_autonomous_factory/private-vulnerability-reporting
 gh api repos/lgcorzo/rust_CACD_autonomous_factory/rulesets/14971179</code></pre>
 
@@ -59,14 +72,14 @@ gh api repos/lgcorzo/rust_CACD_autonomous_factory/rulesets/14971179</code></pre>
   <ul>
     <li><strong>Private Security Vulnerabilities:</strong> Report privately via <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/security/advisories/new">GitHub Security Advisories</a> (do not open public issues for security vulnerabilities).</li>
     <li><strong>Non-Sensitive Technical Findings:</strong> Submit via <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/issues">GitHub Issues</a>.</li>
-    <li><strong>Reviewer Recognition:</strong> External reviewers who submit reproducible findings or verification reports are credited in the repository's audit-readiness/hardening evidence logs upon consent.</li>
+    <li><strong>Reviewer Recognition:</strong> External reviewers who submit reproducible findings or verification reports are credited in the repository's audit evidence logs upon consent.</li>
   </ul>
 
-  <h2>Explicit Limitations</h2>
+  <h2>Explicit Residual Limitations</h2>
   <ul>
-    <li><code>required_approving_review_count</code> on <code>main</code> ruleset <code>14971179</code> is <code>0</code> (solo-owner repository).</li>
-    <li><code>gVisor</code> (<code>runsc</code>) isolation (<code>FR-008</code>/<code>CTRL-02</code>) remains <code>TESTED</code> until <code>AUD-010</code> closes.</li>
-    <li>No third-party compliance certification (EU AI Act, SOC 2 Type II, ISO/IEC 25059) is claimed.</li>
+    <li><strong>Solo-Owner HITL Governance:</strong> Ruleset <code>14971179</code> blocks direct pushes/force-pushes to <code>main</code> (<code>bypass_actors: []</code>), but <code>required_approving_review_count</code> is <code>0</code>; an agent holding an owner <code>repo</code>-scoped token is prohibited from merging by policy rather than technical credential separation until a dedicated bot App + second human reviewer are configured.</li>
+    <li><strong>MCP &amp; Poller Residual Scope:</strong> <code>McpServer</code> uses a shared static <code>MCP_API_BEARER_TOKEN</code> with caller-asserted <code>x-mcp-client-id</code>; <code>GitPlatformPoller</code> PR comment directives do not yet enforce GitHub <code>author_association</code>; four MCP status/inspection tools return stubbed telemetry; and 4 tests in <code>security_tests.rs</code> are marked <code>#[ignore]</code> pending a live LiteLLM gateway.</li>
+    <li><strong>Sandbox &amp; Compliance Qualification:</strong> <code>gVisor</code> (<code>runsc</code>) isolation (<code>FR-008</code>/<code>CTRL-02</code>) remains <code>TESTED</code> until <code>AUD-010</code> closes. No third-party compliance certification (EU AI Act, SOC 2 Type II, ISO/IEC 25059) is claimed.</li>
   </ul>
 
   <p><a href="../start-here">Start Here</a> · <a href="../ai-agents/">AI Agents</a> · <a href="../docs/auditor/">AI Auditor Pack</a></p>
