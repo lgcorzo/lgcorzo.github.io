@@ -52,6 +52,6 @@ Dark Gravity Autonomous Software Factory
 
 ## Portfolio Statistics & Fork Policy (`data/canonical-claims.json`)
 
-- **Canonical Public Portfolio**: `64` public GitHub repositories = `22` original + `42` maintained forks (`5` fork categories: `4` agent/spec tooling, `5` memory/docs/gateway, `10` storage platform, `17` Go libraries, `6` experiments/learning).
+- **Canonical Public Portfolio**: `66` total public GitHub repositories (`23` original + `43` forks) = **`64` active public** (`22` active original + `42` active maintained forks across `5` fork categories: `4` agent/spec tooling, `5` memory/docs/gateway, `10` storage platform, `17` Go libraries, `6` experiments/learning) + **`2` archived public** (`lgcorzo/kes` [fork, `FROZEN_READONLY`] and `lgcorzo/devops_job_shop_scheduling` [original]).
 - **Portfolio Baselines**: `69` historical baseline (with `5` private/archived repos); `72` Spec `004` inventory (`66` public + `6` private).
 - **Fork Governance**: Active maintained forks follow `MAINTAINED_FORK_PROFILE` (preserve upstream paths and `LICENSE`, no `upstream` remote, Fork Notice preamble, Private Security Advisories, `[agent]` commit prefix); `lgcorzo/kes` stays permanently `FROZEN_READONLY`.

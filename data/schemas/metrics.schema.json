@@ -46,7 +46,7 @@
           "metric_id": { "type": "string", "pattern": "^(development|quality|security|agents)\\.[a-z0-9_]+$" },
           "name": { "type": "string", "minLength": 1 },
           "value": { "type": ["number", "string", "null"] },
-          "unit": { "type": "string", "enum": ["hours", "minutes", "per_week", "percent", "count", "ratio", "per_kloc"] },
+          "unit": { "type": "string", "enum": ["hours", "minutes", "per_week", "merges_per_week", "percent", "count", "ratio", "per_kloc"] },
           "window": { "type": "string" },
           "measurement_status": { "type": "string", "enum": ["verified", "partial", "baseline_pending"] },
           "collection_method": {

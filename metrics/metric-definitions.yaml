@@ -1,60 +1,44 @@
-version: "1.3"
+version: "1.4"
 snapshot_timestamp: "2026-12-05T13:35:00Z"
 observation_window: "rolling_30d_and_cumulative_evidence"
 methodology_notes: >
-  Two measurement versions coexist in the portal: (1) the 2026-11-27 baseline_pending
-  snapshot in data/metrics.json (where rolling fleet-wide series are marked UNMEASURED),
-  and (2) the 2026-11-05 to 2026-12-05 live-observed GitHub API & Kubernetes Hatchet
-  snapshots. Differences reflect distinct observation windows and scopes, not fabricated data.
+  Canonical 13-KPI registry synchronized 1-to-1 with data/metrics.json, docs/auditor/metrics.md,
+  and metrics.html (snapshot 2026-12-05T13:35:00Z): 10 scoped partial observations and 3
+  UNMEASURED (baseline_pending) KPIs. Production deployment frequency remains UNMEASURED;
+  117.8 merges/week is explicitly labeled as PR Merge / Delivery Rate.
 metrics:
-  # --- Development / Delivery KPIs (4) ---
+  # --- Development KPIs (4) ---
   - id: development.lead_time_hours
-    name: "PR Merge Lead Time (Median)"
-    definition: "Median time from PR creation to merge across 64 active public repositories."
+    name: "Lead Time for Changes"
+    definition: "Median PR creation-to-merge time across 64 active public repositories (not idea-to-production lead time)."
     mathematical_formula: "median(merged_at - created_at)"
     numerator: "N = 505 merged PRs"
     denominator: "N/A (median)"
     unit: "hours"
     value: 0.3
-    measurement_status: "observed"
+    measurement_status: "partial"
     observation_period: "2026-11-05 to 2026-12-05 (30d GitHub API snapshot)"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
     collection_method: "tools/metrics/collect_platform_metrics.py"
-    last_update: "2026-12-05T00:00:00Z"
+    last_update: "2026-12-05T13:35:00Z"
     limitations: "Measures PR open-to-merge duration, not idea-to-production lead time."
     confidence_level: "OBSERVED"
 
-  - id: development.pr_merge_delivery_rate_per_week
-    name: "PR Merge / Delivery Rate"
-    definition: "Weekly rate of GitHub PR merge / delivery events across active repositories; NOT production Kubernetes cluster deployments."
-    mathematical_formula: "merged_prs / (observation_days / 7)"
-    numerator: "505 merged PRs (30-day GitHub API window)"
-    denominator: "4.2857 weeks (30 days / 7)"
-    unit: "merges/week"
-    value: 117.8
-    measurement_status: "observed"
-    observation_period: "2026-11-05 to 2026-12-05"
-    data_source: "data/metrics.json (GitHub API merged PRs)"
-    collection_method: "tools/metrics/collect_platform_metrics.py"
-    last_update: "2026-12-05T00:00:00Z"
-    limitations: "Renamed from 'deployments per week': measures GitHub PR merges, not Kubernetes production rollouts."
-    confidence_level: "OBSERVED"
-
-  - id: development.change_failure_rate_pct
-    name: "Change Failure Rate"
-    definition: "Percentage of production deployments or releases requiring hotfix/rollback."
-    mathematical_formula: "(failed_deployments / total_deployments) * 100"
-    numerator: "null (baseline_pending)"
-    denominator: "null (baseline_pending)"
-    unit: "percent"
-    value: null
-    measurement_status: "unmeasured"
-    observation_period: "baseline_pending"
-    data_source: "data/metrics.json"
-    collection_method: "Pending production release-incident correlation"
-    last_update: "2026-11-27T11:17:47Z"
-    limitations: "Marked UNMEASURED (baseline_pending) until multi-release incident tracking is active."
-    confidence_level: "UNMEASURED"
+  - id: development.cycle_time_hours
+    name: "Cycle Time"
+    definition: "End-to-end 5-step Hatchet DAG run duration observed in Mission #476 (EXP-2026-013)."
+    mathematical_formula: "workflow_completed_at - workflow_started_at"
+    numerator: "2m57s (0.049 h)"
+    denominator: "N = 1 single verified mission"
+    unit: "hours"
+    value: 0.049
+    measurement_status: "partial"
+    observation_period: "Single verified mission (EXP-2026-013)"
+    data_source: "data/metrics.json & notebooks.html#exp-2026-013"
+    collection_method: "cluster_telemetry_snapshot"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "Scope N=1 single run; fleet rolling average pending."
+    confidence_level: "PARTIAL"
 
   - id: development.mttr_hours
     name: "Mean Time to Recovery (MTTR)"
@@ -64,13 +48,29 @@ metrics:
     denominator: "null (baseline_pending)"
     unit: "hours"
     value: null
-    measurement_status: "unmeasured"
+    measurement_status: "baseline_pending"
     observation_period: "baseline_pending"
     data_source: "data/metrics.json"
-    collection_method: "Pending incident telemetry"
-    last_update: "2026-11-27T11:17:47Z"
-    limitations: "Marked UNMEASURED (baseline_pending)."
+    collection_method: "evidence_records"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "UNMEASURED (baseline_pending); Hatchet crash resume measured 8.4 s in EXP-2026-006, multi-incident MTTR pending."
     confidence_level: "UNMEASURED"
+
+  - id: development.pr_merge_delivery_rate_per_week
+    name: "PR Merge / Delivery Rate"
+    definition: "Weekly rate of GitHub PR merge / delivery events across 64 active public repositories; NOT Kubernetes production deployments."
+    mathematical_formula: "merged_prs / (observation_days / 7)"
+    numerator: "505 merged PRs (30-day GitHub API window)"
+    denominator: "4.2857 weeks (30 days / 7)"
+    unit: "merges_per_week"
+    value: 117.8
+    measurement_status: "partial"
+    observation_period: "2026-11-05 to 2026-12-05"
+    data_source: "data/metrics.json (GitHub API merged PRs)"
+    collection_method: "tools/metrics/collect_platform_metrics.py"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "Renamed from development.deployment_frequency_per_week: measures GitHub PR merges, not Kubernetes production deployments (production deployment frequency remains UNMEASURED)."
+    confidence_level: "OBSERVED"
 
   # --- Quality KPIs (3) ---
   - id: quality.defect_density_per_kloc
@@ -81,12 +81,12 @@ metrics:
     denominator: "null (baseline_pending)"
     unit: "per_kloc"
     value: null
-    measurement_status: "unmeasured"
+    measurement_status: "baseline_pending"
     observation_period: "baseline_pending"
-    data_source: "docs/auditor/metrics.md"
-    collection_method: "Pending normalized KLOC counters paired with CodeQL/linters"
-    last_update: "2026-11-27T11:17:47Z"
-    limitations: "Marked UNMEASURED (baseline_pending)."
+    data_source: "data/metrics.json & docs/auditor/metrics.md"
+    collection_method: "manual_audit"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "UNMEASURED (baseline_pending)."
     confidence_level: "UNMEASURED"
 
   - id: quality.escaped_defects_count
@@ -97,33 +97,33 @@ metrics:
     denominator: "N/A (count)"
     unit: "count"
     value: null
-    measurement_status: "unmeasured"
+    measurement_status: "baseline_pending"
     observation_period: "baseline_pending"
-    data_source: "docs/auditor/metrics.md"
-    collection_method: "Pending multi-release regression classification"
-    last_update: "2026-11-27T11:17:47Z"
-    limitations: "Marked UNMEASURED (baseline_pending)."
+    data_source: "data/metrics.json & docs/auditor/metrics.md"
+    collection_method: "github_api"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "UNMEASURED (baseline_pending)."
     confidence_level: "UNMEASURED"
 
   - id: quality.pr_acceptance_rate_pct
     name: "PR Acceptance Rate"
     definition: "Percentage of closed PRs that were merged rather than closed without merge."
     mathematical_formula: "(merged_prs / (merged_prs + closed_unmerged_prs)) * 100"
-    numerator: "Merged PRs (96.4% in 30d GitHub API snapshot; null in 2026-11-27 baseline_pending)"
-    denominator: "All closed PRs (merged + closed without merge; excludes open, draft, and duplicate PRs)"
+    numerator: "505 merged PRs"
+    denominator: "524 closed PRs (505 merged + 19 closed without merge)"
     unit: "percent"
     value: 96.4
-    measurement_status: "observed"
-    observation_period: "2026-11-05 to 2026-12-05 (GitHub API); 2026-11-27 (baseline_pending)"
+    measurement_status: "partial"
+    observation_period: "2026-11-05 to 2026-12-05 (30d GitHub API snapshot)"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
     collection_method: "tools/metrics/collect_platform_metrics.py"
-    last_update: "2026-12-05T00:00:00Z"
-    limitations: "Includes human-assisted and Dependabot PRs; autonomous-only fleet ratio is baseline_pending."
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "Includes human-assisted and Dependabot PRs; excludes open and draft PRs."
     confidence_level: "OBSERVED"
 
   # --- Security KPIs (3) ---
   - id: security.vulnerabilities_found_count
-    name: "Vulnerabilities Detected (Post-Remediation Trivy Snapshot)"
+    name: "Vulnerabilities Found"
     definition: "Active CRITICAL and HIGH Trivy findings across cluster images post-remediation. Distinct window/scope from vulnerabilities_fixed_count; do not divide 720 by 3369."
     mathematical_formula: "critical_findings + high_findings"
     numerator: "396 CRITICAL + 2973 HIGH"
@@ -133,14 +133,14 @@ metrics:
     measurement_status: "partial"
     observation_period: "Point-in-time snapshot (post EXP-2026-012)"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
-    collection_method: "Trivy cluster image scan"
-    last_update: "2026-11-27T11:17:47Z"
+    collection_method: "cluster_telemetry_snapshot"
+    last_update: "2026-12-05T13:35:00Z"
     limitations: "Includes repeated base-image findings across pods; different window from remediated count (720)."
     confidence_level: "PARTIAL"
 
   - id: security.vulnerabilities_fixed_count
-    name: "Vulnerabilities Remediated (EXP-2026-012)"
-    definition: "Verified Trivy CRITICAL+HIGH vulnerabilities remediated during EXP-2026-012 (from 4,089 pre-remediation to 3,369 post-remediation). Distinct from ongoing active findings."
+    name: "Vulnerabilities Fixed"
+    definition: "Verified Trivy CRITICAL+HIGH vulnerabilities remediated during EXP-2026-012 (from 4,089 pre-remediation to 3,369 post-remediation)."
     mathematical_formula: "pre_remediation_findings - post_remediation_findings"
     numerator: "720 remediated findings"
     denominator: "4089 pre-remediation baseline findings (429 CRITICAL + 3660 HIGH)"
@@ -149,72 +149,72 @@ metrics:
     measurement_status: "partial"
     observation_period: "EXP-2026-012 remediation window"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
-    collection_method: "Trivy pre/post scan diff"
-    last_update: "2026-11-27T11:17:47Z"
+    collection_method: "cluster_telemetry_snapshot"
+    last_update: "2026-12-05T13:35:00Z"
     limitations: "Reflects EXP-2026-012 campaign; must not be presented as a simple fraction of post-remediation 3,369."
     confidence_level: "PARTIAL"
 
   - id: security.mean_remediation_time_hours
     name: "Mean Remediation Time"
-    definition: "Mean duration from security alert creation to verified fix across GitHub Project 6."
+    definition: "Mean duration from Dependabot alert creation to fix across 64 active public repositories."
     mathematical_formula: "mean(fixed_at - created_at)"
-    numerator: "null (baseline_pending)"
-    denominator: "null (baseline_pending)"
+    numerator: "N = 260 fixed Dependabot alerts"
+    denominator: "260"
     unit: "hours"
-    value: null
-    measurement_status: "unmeasured"
-    observation_period: "baseline_pending"
-    data_source: "docs/auditor/metrics.md"
-    collection_method: "Pending continuous Project 6 sweep"
-    last_update: "2026-11-27T11:17:47Z"
-    limitations: "Marked UNMEASURED (baseline_pending)."
-    confidence_level: "UNMEASURED"
+    value: 337.9
+    measurement_status: "partial"
+    observation_period: "2026-11-05 to 2026-12-05 (30d GitHub API snapshot)"
+    data_source: "data/metrics.json & docs/auditor/metrics.md"
+    collection_method: "github_api"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "Scoped to 260 fixed Dependabot alerts; CodeQL alert durations tracked separately."
+    confidence_level: "OBSERVED"
 
   # --- Agents KPIs (3) ---
   - id: agents.agent_success_rate_pct
     name: "Agent Success Rate"
-    definition: "Percentage of terminal autonomous missions completing all 5 Hatchet steps without failure (42 completed / 114 terminal = 36.8% in historical funnel; 1 stale RUNNING)."
+    definition: "Percentage of terminal autonomous missions completing all 5 Hatchet steps without failure (42 completed / 114 terminal = 36.8%; 1 stale RUNNING out of 115 total)."
     mathematical_formula: "(completed_missions / (completed_missions + failed_missions)) * 100"
-    numerator: "42 completed missions (2026-11-06 to 2026-12-05 Hatchet snapshot); null in 2026-11-27 baseline_pending"
-    denominator: "114 terminal missions (42 completed + 72 failed; 1 stale RUNNING out of 115 total)"
+    numerator: "42 completed missions"
+    denominator: "114 terminal missions (42 completed + 72 failed; 1 stale RUNNING)"
     unit: "percent"
     value: 36.8
-    measurement_status: "historical"
-    observation_period: "2026-11-06 to 2026-12-05 (Hatchet); 2026-11-27 (baseline_pending)"
-    data_source: "data/metrics.json & docs/auditor/metrics.md"
-    collection_method: "Hatchet workflow telemetry"
-    last_update: "2026-12-05T00:00:00Z"
-    limitations: "36.8% reflects Hatchet workflow completion, not PR merge rate."
-    confidence_level: "HISTORICAL"
+    measurement_status: "partial"
+    observation_period: "2026-11-06 to 2026-12-05 (Hatchet OLAP snapshot)"
+    data_source: "data/metrics.json & metrics.html#hatchet-funnel"
+    collection_method: "cluster_telemetry_snapshot"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "36.8% reflects Hatchet workflow terminal completion, not PR merge rate."
+    confidence_level: "OBSERVED"
 
   - id: agents.hitl_approval_rate_pct
     name: "HITL Approval Rate"
-    definition: "Percentage of agent-authored PRs approved by human reviewers at Vertex 4."
-    mathematical_formula: "(human_approved_prs / total_agent_prs_reviewed) * 100"
-    numerator: "null (baseline_pending)"
-    denominator: "null (baseline_pending)"
+    definition: "Percentage of closed automated/agent PRs merged under Vertex 4 HITL across 64 active public repositories."
+    mathematical_formula: "(merged_agent_prs / closed_agent_prs) * 100"
+    numerator: "391 merged automated/agent PRs"
+    denominator: "404 closed automated/agent PRs (391 merged + 13 closed without merge)"
     unit: "percent"
-    value: null
-    measurement_status: "unmeasured"
-    observation_period: "baseline_pending"
-    data_source: "docs/auditor/metrics.md"
-    collection_method: "Pending multi-mission Vertex 4 series"
-    last_update: "2026-11-27T11:17:47Z"
-    limitations: "Marked UNMEASURED (baseline_pending)."
-    confidence_level: "UNMEASURED"
+    value: 96.8
+    measurement_status: "partial"
+    observation_period: "2026-11-05 to 2026-12-05 (30d GitHub API snapshot)"
+    data_source: "data/metrics.json & docs/auditor/metrics.md"
+    collection_method: "github_api"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "Includes Dependabot and autonomous remediation PRs; see F005 for token-sharing governance caveat."
+    confidence_level: "OBSERVED"
 
   - id: agents.autonomous_completion_rate_pct
     name: "Autonomous Completion Rate"
     definition: "Ratio of missions reaching Stage 5 factory-deliver without prior human override (43 / 115 = 37.4% in Hatchet funnel)."
     mathematical_formula: "(stage5_delivered_missions / total_missions) * 100"
-    numerator: "43 factory-deliver completed (Hatchet snapshot); null in 2026-11-27 baseline_pending"
-    denominator: "115 total missions (Hatchet snapshot)"
+    numerator: "43 factory-deliver completed"
+    denominator: "115 total missions"
     unit: "percent"
     value: 37.4
-    measurement_status: "historical"
-    observation_period: "2026-11-06 to 2026-12-05 (Hatchet); 2026-11-27 (baseline_pending)"
-    data_source: "docs/auditor/metrics.md"
-    collection_method: "Hatchet 5-step funnel telemetry"
-    last_update: "2026-12-05T00:00:00Z"
-    limitations: "Rolling multi-mission series marked baseline_pending in 2026-11-27 snapshot."
-    confidence_level: "HISTORICAL"
+    measurement_status: "partial"
+    observation_period: "2026-11-06 to 2026-12-05 (Hatchet OLAP snapshot)"
+    data_source: "data/metrics.json & metrics.html#hatchet-funnel"
+    collection_method: "cluster_telemetry_snapshot"
+    last_update: "2026-12-05T13:35:00Z"
+    limitations: "Stage 5 delivery reach (43/115) is distinct from terminal workflow completion (42/114)."
+    confidence_level: "OBSERVED"

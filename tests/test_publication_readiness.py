@@ -67,22 +67,46 @@ class TestPublicationReadiness(unittest.TestCase):
         self.assertIn("42/114 = 36.8%", audit_doc)
         self.assertIn("43/115 = 37.4%", audit_doc)
         self.assertIn("505` merged / `524` closed", audit_doc)
-        self.assertIn("66` (`64` active public + `2` archived public)", inv_doc)
+        self.assertIn("66` = `64` active public + `2` archived public", inv_doc)
         metrics_yaml = (ROOT / "metrics" / "metric-definitions.yaml").read_text(encoding="utf-8")
         self.assertEqual(metrics_yaml.count("    value: "), 13)
         self.assertEqual(metrics_yaml.count("    measurement_status: "), 13)
 
     def test_cross_file_semantic_consistency(self):
-        import json
+        import json, re
         metrics_json_txt = (ROOT / "data" / "metrics.json").read_text(encoding="utf-8")
         metrics_html_txt = (ROOT / "metrics.html").read_text(encoding="utf-8")
         metrics_md_txt = (ROOT / "docs" / "auditor" / "metrics.md").read_text(encoding="utf-8")
-        self.assertNotIn("development.deployment_frequency_per_week", metrics_json_txt)
-        self.assertNotIn("development.deployment_frequency_per_week", metrics_html_txt)
-        self.assertIn("development.pr_merge_delivery_rate_per_week", metrics_json_txt)
-        self.assertIn("development.pr_merge_delivery_rate_per_week", metrics_html_txt)
-        ts = json.loads(metrics_json_txt).get("generated_at")
+        metrics_yaml_txt = (ROOT / "metrics" / "metric-definitions.yaml").read_text(encoding="utf-8")
+        canonical = json.loads((ROOT / "data" / "canonical-claims.json").read_text(encoding="utf-8"))
+
+        # No stale deployment_frequency_per_week in JSON, HTML, or Auditor Pack
+        for name, txt in (("json", metrics_json_txt), ("html", metrics_html_txt), ("md", metrics_md_txt)):
+            self.assertNotIn("development.deployment_frequency_per_week", txt, f"stale ID in {name}")
+            self.assertIn("development.pr_merge_delivery_rate_per_week", txt, f"missing new ID in {name}")
+
+        # Visible name and noscript fallback accuracy
+        self.assertNotIn('"name": "Deployment Frequency"', metrics_json_txt)
+        self.assertNotIn("remaining 10 multi-run aggregate KPIs are", metrics_html_txt)
+
+        # 1-to-1 KPI ID parity between JSON and YAML
+        metrics_data = json.loads(metrics_json_txt)
+        json_ids = {m["metric_id"] for items in metrics_data["domains"].values() for m in items}
+        yaml_ids = set(re.findall(r"^  - id: (\S+)$", metrics_yaml_txt, re.M))
+        self.assertEqual(json_ids, yaml_ids)
+        self.assertEqual(len(json_ids), 13)
+
+        # Timestamp alignment
+        ts = metrics_data.get("generated_at")
         self.assertIn(ts, metrics_md_txt)
+        self.assertIn(f'snapshot_timestamp: "{ts}"', metrics_yaml_txt)
+
+        # Inventory arithmetic alignment
+        stats = canonical["repository_statistics"]
+        self.assertEqual(stats["public_repositories_total"], 66)
+        self.assertEqual(stats["active_public_repositories"] + stats["archived_public_repositories"], 66)
+        self.assertEqual(stats["original_repositories"] + stats["total_public_forks"], 66)
+        self.assertEqual(stats["active_original_repositories"] + stats["maintained_forks"], 64)
 
 
 if __name__ == "__main__":
