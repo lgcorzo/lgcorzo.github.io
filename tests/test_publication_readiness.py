@@ -31,6 +31,9 @@ class TestPublicationReadiness(unittest.TestCase):
             "confidence_level:",
         ):
             self.assertIn(field, metrics_yaml)
+        self.assertEqual(metrics_yaml.count("  - id: "), 13)
+        self.assertIn("delivery.pr_merge_delivery_rate_per_week", metrics_yaml)
+        self.assertNotIn("delivery.deployments_per_week", metrics_yaml)
 
     def test_publication_readiness_document_sections(self):
         doc = (ROOT / "PUBLICATION_READINESS.md").read_text(encoding="utf-8")
