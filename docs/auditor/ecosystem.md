@@ -2,7 +2,7 @@
 title: "Dark Gravity AI Auditor Pack — Ecosystem Topology & Fork Policy"
 doc_role: "ecosystem"
 schema_version: "1.0"
-as_of_date: "2026-12-06"
+as_of_date: "2026-12-07"
 verification_status: "verified"
 verified: "false"
 visibility: "public"
