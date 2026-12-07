@@ -1,7 +1,8 @@
 # Publication Readiness Report — DG-PRE-PUBLICATION-001
 
-**Mission ID:** `DG-PRE-PUBLICATION-001`  
+**Mission ID:** `DG-PRE-PUBLICATION-002`  
 **Date:** `2026-12-07`  
+**Snapshot Timestamp:** `2026-12-05T13:35:00Z`  
 **Target:** `https://lgcorzo.github.io` (`lgcorzo/lgcorzo.github.io`)  
 **Decision:** **CONDITIONAL GO**
 
@@ -22,8 +23,8 @@ Dark Gravity is ready for public LinkedIn promotion as an **open engineering res
 ## C. Issues Identified & Root Cause
 
 1. **Mission Duration Discrepancy (`e07c7bc1-3164-4460-99c1-3473cd842150`)**: `index.html` reported `10.1 s` (the `zeroclaw-validate` gVisor sandbox job `sandbox-job-544c1af1-q6k2k`) while `architecture.html` reported `3m 03s` (the full 5-step Hatchet workflow). Both are valid measurements of different scopes, but were not explicitly labeled.
-2. **Repository Inventory**: Canonical active public count is `64` (`22` original + `42` maintained forks); `69` and `72` are historical baselines.
-3. **KPI Provenance**: Audited KPIs (`117.8` delivery events/week, `96.4%` PR acceptance, `36.8%` historical agent success rate, `720/3,369` Trivy findings, `115 = 42 + 72 + 1` funnel, `523` Hatchet executions) lacked a machine-readable metric dictionary.
+2. **Repository Inventory**: Live GitHub API (`2026-12-07`) confirms `66` total public repositories (`64` active public + `2` archived public; `6` private repositories; `69` historical baseline).
+3. **KPI Provenance**: Audited all 13 canonical KPIs in `metrics/metric-definitions.yaml` aligned to `data/metrics.json` (`2026-12-05T13:35:00Z`), renaming `deployments_per_week` to `pr_merge_delivery_rate_per_week` and separating `720` remediated (`EXP-2026-012`) from `3,369` active post-remediation Trivy findings.
 4. **Security Assurance (`AUD-010`)**: `FR-008`/`CTRL-02` (`gVisor` `runsc`) remains `TESTED` while `AUD-010` is `OPEN` (`host_runtime_handler_observed: null`).
 5. **GitHub Metadata**: `lgcorzo/lgcorzo.github.io` lacked the research lab description, homepage URL, and 11 domain topics.
 
