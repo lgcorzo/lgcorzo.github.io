@@ -2,7 +2,7 @@
 title: "Dark Gravity AI Auditor Pack — Platform Metrics & Epistemic Status"
 doc_role: "metrics"
 schema_version: "1.0"
-as_of_date: "2026-12-06"
+as_of_date: "2026-12-07"
 verification_status: "mixed"
 verified: "false"
 visibility: "public"
@@ -14,7 +14,7 @@ canonical_sources:
 
 # Platform KPIs & Verified Baselines
 
-Snapshot timestamp: `2026-11-27T11:17:47Z` (`rolling_30d_and_cumulative_evidence`). All unmeasured aggregates are strictly marked **`UNMEASURED` (`baseline_pending`)** with `value: null`. **`FR-008` / `CTRL-02` remains labeled `TESTED` while `AUD-010` is open.**
+Snapshot timestamp: `2026-12-05T13:35:00Z` (`rolling_30d_and_cumulative_evidence`). All unmeasured aggregates are strictly marked **`UNMEASURED` (`baseline_pending`)** with `value: null`. **`FR-008` / `CTRL-02` remains labeled `TESTED` while `AUD-010` is open.**
 
 ## Development KPIs (`development`)
 

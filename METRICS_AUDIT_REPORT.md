@@ -9,7 +9,7 @@
 | Metric ID | KPI Name | Value | Status / Confidence | Scope & Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | `development.lead_time_hours` | PR Merge Lead Time (Median) | `0.3 h` | `OBSERVED` (30d GitHub API) | Median open-to-merge (`N = 505` PRs, `2026-11-05`–`2026-12-05`); fleet-wide idea-to-prod `baseline_pending` |
-| `delivery.pr_merge_delivery_rate_per_week` | PR Merge / Delivery Rate | `117.8 merges/week` | `OBSERVED` (30d GitHub API) | Renamed from `deployments_per_week`; measures GitHub PR merges, not k8s deployments |
+| `development.pr_merge_delivery_rate_per_week` | PR Merge / Delivery Rate | `117.8 merges/week` | `OBSERVED` (30d GitHub API) | Renamed from `deployments_per_week`; measures GitHub PR merges, not k8s deployments |
 | `development.change_failure_rate_pct` | Change Failure Rate | `UNMEASURED` (`null`) | `UNMEASURED` | Pending production release-incident correlation |
 | `development.mttr_hours` | Mean Time to Recovery (MTTR) | `UNMEASURED` (`null`) | `UNMEASURED` | Pending incident telemetry |
 | `quality.defect_density_per_kloc` | Defect Density | `UNMEASURED` (`null`) | `UNMEASURED` | Pending normalized KLOC counters |

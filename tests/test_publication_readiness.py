@@ -40,7 +40,7 @@ class TestPublicationReadiness(unittest.TestCase):
         ):
             self.assertIn(field, metrics_yaml)
         self.assertEqual(metrics_yaml.count("  - id: "), 13)
-        self.assertIn("delivery.pr_merge_delivery_rate_per_week", metrics_yaml)
+        self.assertIn("development.pr_merge_delivery_rate_per_week", metrics_yaml)
         self.assertNotIn("delivery.deployments_per_week", metrics_yaml)
 
     def test_publication_readiness_document_sections(self):
@@ -63,7 +63,7 @@ class TestPublicationReadiness(unittest.TestCase):
         schema_doc = (ROOT / "METRICS_SCHEMA.md").read_text(encoding="utf-8")
         audit_doc = (ROOT / "METRICS_AUDIT_REPORT.md").read_text(encoding="utf-8")
         inv_doc = (ROOT / "REPOSITORY_INVENTORY_AUDIT.md").read_text(encoding="utf-8")
-        self.assertIn("delivery.pr_merge_delivery_rate_per_week", schema_doc)
+        self.assertIn("development.pr_merge_delivery_rate_per_week", schema_doc)
         self.assertIn("42/114 = 36.8%", audit_doc)
         self.assertIn("43/115 = 37.4%", audit_doc)
         self.assertIn("505` merged / `524` closed", audit_doc)
@@ -71,6 +71,18 @@ class TestPublicationReadiness(unittest.TestCase):
         metrics_yaml = (ROOT / "metrics" / "metric-definitions.yaml").read_text(encoding="utf-8")
         self.assertEqual(metrics_yaml.count("    value: "), 13)
         self.assertEqual(metrics_yaml.count("    measurement_status: "), 13)
+
+    def test_cross_file_semantic_consistency(self):
+        import json
+        metrics_json_txt = (ROOT / "data" / "metrics.json").read_text(encoding="utf-8")
+        metrics_html_txt = (ROOT / "metrics.html").read_text(encoding="utf-8")
+        metrics_md_txt = (ROOT / "docs" / "auditor" / "metrics.md").read_text(encoding="utf-8")
+        self.assertNotIn("development.deployment_frequency_per_week", metrics_json_txt)
+        self.assertNotIn("development.deployment_frequency_per_week", metrics_html_txt)
+        self.assertIn("development.pr_merge_delivery_rate_per_week", metrics_json_txt)
+        self.assertIn("development.pr_merge_delivery_rate_per_week", metrics_html_txt)
+        ts = json.loads(metrics_json_txt).get("generated_at")
+        self.assertIn(ts, metrics_md_txt)
 
 
 if __name__ == "__main__":
