@@ -1,4 +1,4 @@
-version: "1.2"
+version: "1.3"
 snapshot_timestamp: "2026-12-05T13:35:00Z"
 observation_window: "rolling_30d_and_cumulative_evidence"
 methodology_notes: >
@@ -15,6 +15,8 @@ metrics:
     numerator: "N = 505 merged PRs"
     denominator: "N/A (median)"
     unit: "hours"
+    value: 0.3
+    measurement_status: "observed"
     observation_period: "2026-11-05 to 2026-12-05 (30d GitHub API snapshot)"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
     collection_method: "tools/metrics/collect_platform_metrics.py"
@@ -29,6 +31,8 @@ metrics:
     numerator: "505 merged PRs (30-day GitHub API window)"
     denominator: "4.2857 weeks (30 days / 7)"
     unit: "merges/week"
+    value: 117.8
+    measurement_status: "observed"
     observation_period: "2026-11-05 to 2026-12-05"
     data_source: "data/metrics.json (GitHub API merged PRs)"
     collection_method: "tools/metrics/collect_platform_metrics.py"
@@ -43,6 +47,8 @@ metrics:
     numerator: "null (baseline_pending)"
     denominator: "null (baseline_pending)"
     unit: "percent"
+    value: null
+    measurement_status: "unmeasured"
     observation_period: "baseline_pending"
     data_source: "data/metrics.json"
     collection_method: "Pending production release-incident correlation"
@@ -57,6 +63,8 @@ metrics:
     numerator: "null (baseline_pending)"
     denominator: "null (baseline_pending)"
     unit: "hours"
+    value: null
+    measurement_status: "unmeasured"
     observation_period: "baseline_pending"
     data_source: "data/metrics.json"
     collection_method: "Pending incident telemetry"
@@ -72,6 +80,8 @@ metrics:
     numerator: "null (baseline_pending)"
     denominator: "null (baseline_pending)"
     unit: "per_kloc"
+    value: null
+    measurement_status: "unmeasured"
     observation_period: "baseline_pending"
     data_source: "docs/auditor/metrics.md"
     collection_method: "Pending normalized KLOC counters paired with CodeQL/linters"
@@ -86,6 +96,8 @@ metrics:
     numerator: "null (baseline_pending)"
     denominator: "N/A (count)"
     unit: "count"
+    value: null
+    measurement_status: "unmeasured"
     observation_period: "baseline_pending"
     data_source: "docs/auditor/metrics.md"
     collection_method: "Pending multi-release regression classification"
@@ -100,6 +112,8 @@ metrics:
     numerator: "Merged PRs (96.4% in 30d GitHub API snapshot; null in 2026-11-27 baseline_pending)"
     denominator: "All closed PRs (merged + closed without merge; excludes open, draft, and duplicate PRs)"
     unit: "percent"
+    value: 96.4
+    measurement_status: "observed"
     observation_period: "2026-11-05 to 2026-12-05 (GitHub API); 2026-11-27 (baseline_pending)"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
     collection_method: "tools/metrics/collect_platform_metrics.py"
@@ -115,6 +129,8 @@ metrics:
     numerator: "396 CRITICAL + 2973 HIGH"
     denominator: "N/A (point-in-time count)"
     unit: "count"
+    value: 3369
+    measurement_status: "partial"
     observation_period: "Point-in-time snapshot (post EXP-2026-012)"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
     collection_method: "Trivy cluster image scan"
@@ -129,6 +145,8 @@ metrics:
     numerator: "720 remediated findings"
     denominator: "4089 pre-remediation baseline findings (429 CRITICAL + 3660 HIGH)"
     unit: "count"
+    value: 720
+    measurement_status: "partial"
     observation_period: "EXP-2026-012 remediation window"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
     collection_method: "Trivy pre/post scan diff"
@@ -143,6 +161,8 @@ metrics:
     numerator: "null (baseline_pending)"
     denominator: "null (baseline_pending)"
     unit: "hours"
+    value: null
+    measurement_status: "unmeasured"
     observation_period: "baseline_pending"
     data_source: "docs/auditor/metrics.md"
     collection_method: "Pending continuous Project 6 sweep"
@@ -158,6 +178,8 @@ metrics:
     numerator: "42 completed missions (2026-11-06 to 2026-12-05 Hatchet snapshot); null in 2026-11-27 baseline_pending"
     denominator: "114 terminal missions (42 completed + 72 failed; 1 stale RUNNING out of 115 total)"
     unit: "percent"
+    value: 36.8
+    measurement_status: "historical"
     observation_period: "2026-11-06 to 2026-12-05 (Hatchet); 2026-11-27 (baseline_pending)"
     data_source: "data/metrics.json & docs/auditor/metrics.md"
     collection_method: "Hatchet workflow telemetry"
@@ -172,6 +194,8 @@ metrics:
     numerator: "null (baseline_pending)"
     denominator: "null (baseline_pending)"
     unit: "percent"
+    value: null
+    measurement_status: "unmeasured"
     observation_period: "baseline_pending"
     data_source: "docs/auditor/metrics.md"
     collection_method: "Pending multi-mission Vertex 4 series"
@@ -186,6 +210,8 @@ metrics:
     numerator: "43 factory-deliver completed (Hatchet snapshot); null in 2026-11-27 baseline_pending"
     denominator: "115 total missions (Hatchet snapshot)"
     unit: "percent"
+    value: 37.4
+    measurement_status: "historical"
     observation_period: "2026-11-06 to 2026-12-05 (Hatchet); 2026-11-27 (baseline_pending)"
     data_source: "docs/auditor/metrics.md"
     collection_method: "Hatchet 5-step funnel telemetry"
