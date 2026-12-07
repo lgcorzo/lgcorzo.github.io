@@ -43,13 +43,25 @@ def main() -> int:
     canonical = json.loads(CANONICAL_PATH.read_text(encoding="utf-8"))
     stats = canonical.get("repository_statistics", {})
     public_total = stats.get("public_repositories_total")
+    active_total = stats.get("active_public_repositories", public_total)
+    archived_total = stats.get("archived_public_repositories", 0)
     original_count = stats.get("original_repositories")
+    active_original_count = stats.get("active_original_repositories", original_count)
     fork_count = stats.get("maintained_forks")
+    total_forks = stats.get("total_public_forks", fork_count)
     cat_counts = stats.get("fork_category_counts", {})
 
-    if original_count + fork_count != public_total:
+    if original_count + total_forks != public_total:
         errors.append(
-            f"Canonical math mismatch: original ({original_count}) + forks ({fork_count}) != total ({public_total})"
+            f"Canonical math mismatch: original ({original_count}) + total_public_forks ({total_forks}) != total ({public_total})"
+        )
+    if active_original_count + fork_count != active_total:
+        errors.append(
+            f"Canonical active math mismatch: active_original ({active_original_count}) + maintained_forks ({fork_count}) != active_total ({active_total})"
+        )
+    if active_total + archived_total != public_total:
+        errors.append(
+            f"Canonical archive math mismatch: active ({active_total}) + archived ({archived_total}) != total ({public_total})"
         )
     if sum(cat_counts.values()) != fork_count:
         errors.append(

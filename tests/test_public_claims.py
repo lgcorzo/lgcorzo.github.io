@@ -28,8 +28,11 @@ def test_canonical_claims_file_exists_and_has_required_schema() -> None:
     assert "canonical_facts" in data
     stats = data["repository_statistics"]
     assert stats["public_repositories_total"] == 66
-    assert stats["original_repositories"] == 24
+    assert stats["active_public_repositories"] == 64
+    assert stats["original_repositories"] == 23
+    assert stats["active_original_repositories"] == 22
     assert stats["maintained_forks"] == 42
+    assert stats["total_public_forks"] == 43
     assert stats["historical_portfolio_total_with_private_and_archived"] == 69
 
 

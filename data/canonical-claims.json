@@ -30,8 +30,11 @@
   },
   "repository_statistics": {
     "public_repositories_total": 66,
-    "original_repositories": 24,
+    "active_public_repositories": 64,
+    "original_repositories": 23,
+    "active_original_repositories": 22,
     "maintained_forks": 42,
+    "total_public_forks": 43,
     "fork_category_counts": {
       "agent_and_spec_tooling": 4,
       "memory_documentation_and_gateway": 5,
@@ -40,8 +43,8 @@
       "experiments_and_learning": 6
     },
     "historical_portfolio_total_with_private_and_archived": 69,
-    "definition": "66 public GitHub repositories (24 original source repositories + 42 independently maintained forks & hardened mirrors), reconciled 2026-12-06. Historical EXP-2026-011/012 audits also included 5 private/archived repositories (69 total).",
-    "source_command": "gh repo list lgcorzo --limit 100 --json name,isFork,visibility",
+    "definition": "66 total public GitHub repositories (23 original + 43 forks) = 64 active public (22 active original + 42 active maintained forks) + 2 archived public (lgcorzo/kes [fork, FROZEN_READONLY] and lgcorzo/devops_job_shop_scheduling [original]), verified via GitHub API on 2026-12-07. Historical EXP-2026-011/012 audits also referenced 69 total.",
+    "source_command": "gh repo list lgcorzo --limit 100 --json name,isFork,isArchived,isPrivate",
     "derived_repositories": 15,
     "archived_public_repositories": 2,
     "public_repositories_including_archived": 66

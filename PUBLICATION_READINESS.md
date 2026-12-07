@@ -3,9 +3,9 @@
 **Mission ID:** `DG-FINAL-CLOSURE-004`  
 **Baseline Commit:** `57e4c264b4cd2be7accd9a67125636034a30bcdb`  
 **Date:** `2026-12-07T20:38:00Z`  
-**Metrics Registry Version:** `1.3` (`13` canonical KPIs: `3` observed, `2` partial, `2` historical, `6` unmeasured)  
+**Metrics Registry Version:** `1.4` (`13` canonical KPIs synchronized across JSON/YAML/HTML/Auditor Pack: `10` scoped `partial`, `3` `baseline_pending` / `UNMEASURED`)  
 **Snapshot Timestamp:** `2026-12-05T13:35:00Z`  
-**Repository Inventory Timestamp:** `2026-12-07T19:34:00Z` (`66` total public = `64` active + `2` archived; `23` original + `43` forks; `6` private)  
+**Repository Inventory Timestamp:** `2026-12-07T21:30:00Z` (`66` total public = `64` active [`22` original + `42` maintained forks] + `2` archived [`lgcorzo/kes` fork + `lgcorzo/devops_job_shop_scheduling` original]; `23` total original + `43` total forks; `6` private)  
 **Target:** `https://lgcorzo.github.io` (`lgcorzo/lgcorzo.github.io`)  
 **Decision:** **CONDITIONAL GO**
 

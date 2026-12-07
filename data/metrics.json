@@ -44,14 +44,14 @@
       },
       {
         "metric_id": "development.pr_merge_delivery_rate_per_week",
-        "name": "Deployment Frequency",
+        "name": "PR Merge / Delivery Rate",
         "value": 117.8,
-        "unit": "per_week",
+        "unit": "merges_per_week",
         "window": "rolling_30d_github_2026_11_05_to_2026_12_05",
         "measurement_status": "partial",
         "collection_method": "github_api",
         "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "Measured across 64 active public repositories via GitHub REST API (2026-11-05 to 2026-12-05): 505 merged PRs over 30 days (117.8 merges/week)."
+        "notes": "Measured across 64 active public repositories via GitHub REST API (2026-11-05 to 2026-12-05): 505 merged PRs over 30 days (117.8 merges/week). Measures GitHub PR merges, not Kubernetes production deployments (production deployment frequency remains UNMEASURED)."
       }
     ],
     "quality": [

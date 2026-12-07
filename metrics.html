@@ -56,10 +56,9 @@
         <noscript>
           <h2>Static Fallback Snapshot (JavaScript Disabled)</h2>
           <p class="note">
-            Showing canonical schema baseline from <code>docs/auditor/metrics.md</code> and <code>data/metrics.json</code>:
-            <code>development.cycle_time_hours = 0.049</code> (2m57s single-run Mission #476),
-            <code>security.vulnerabilities_found_count = 3369</code>,
-            <code>security.vulnerabilities_fixed_count = 720</code>; remaining 10 multi-run aggregate KPIs are <code>UNMEASURED (baseline_pending)</code>.
+            Showing canonical snapshot from <code>data/metrics.json</code> and <code>docs/auditor/metrics.md</code> (<code>2026-12-05T13:35:00Z</code>):
+            10 KPIs have scoped <code>partial</code> observations and 3 remain <code>UNMEASURED (baseline_pending)</code>
+            (<code>development.mttr_hours</code>, <code>quality.defect_density_per_kloc</code>, <code>quality.escaped_defects_count</code>).
           </p>
           <div class="table-container">
             <table>
@@ -70,7 +69,7 @@
                 <tr><td><code>development.lead_time_hours</code></td><td><code>development</code></td><td><code>0.3 h</code></td><td><code>partial</code></td></tr>
                 <tr><td><code>development.cycle_time_hours</code></td><td><code>development</code></td><td><code>0.049 h</code></td><td><code>partial</code></td></tr>
                 <tr><td><code>development.mttr_hours</code></td><td><code>development</code></td><td><code>UNMEASURED</code></td><td><code>baseline_pending</code></td></tr>
-                <tr><td><code>development.pr_merge_delivery_rate_per_week</code></td><td><code>development</code></td><td><code>117.8 / wk</code></td><td><code>partial</code></td></tr>
+                <tr><td><code>development.pr_merge_delivery_rate_per_week</code></td><td><code>development</code></td><td><code>117.8 merges/wk</code></td><td><code>partial</code></td></tr>
                 <tr><td><code>quality.defect_density_per_kloc</code></td><td><code>quality</code></td><td><code>UNMEASURED</code></td><td><code>baseline_pending</code></td></tr>
                 <tr><td><code>quality.escaped_defects_count</code></td><td><code>quality</code></td><td><code>UNMEASURED</code></td><td><code>baseline_pending</code></td></tr>
                 <tr><td><code>quality.pr_acceptance_rate_pct</code></td><td><code>quality</code></td><td><code>96.4%</code></td><td><code>partial</code></td></tr>
