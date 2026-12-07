@@ -59,6 +59,16 @@ class TestPublicationReadiness(unittest.TestCase):
         ):
             self.assertIn(section, doc)
 
+    def test_third_audit_deliverables_and_denominators(self):
+        schema_doc = (ROOT / "METRICS_SCHEMA.md").read_text(encoding="utf-8")
+        audit_doc = (ROOT / "METRICS_AUDIT_REPORT.md").read_text(encoding="utf-8")
+        inv_doc = (ROOT / "REPOSITORY_INVENTORY_AUDIT.md").read_text(encoding="utf-8")
+        self.assertIn("delivery.pr_merge_delivery_rate_per_week", schema_doc)
+        self.assertIn("42/114 = 36.8%", audit_doc)
+        self.assertIn("43/115 = 37.4%", audit_doc)
+        self.assertIn("505` merged / `524` closed", audit_doc)
+        self.assertIn("66` (`64` active public + `2` archived public)", inv_doc)
+
 
 if __name__ == "__main__":
     unittest.main()
