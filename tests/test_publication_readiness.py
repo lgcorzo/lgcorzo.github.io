@@ -68,6 +68,9 @@ class TestPublicationReadiness(unittest.TestCase):
         self.assertIn("43/115 = 37.4%", audit_doc)
         self.assertIn("505` merged / `524` closed", audit_doc)
         self.assertIn("66` (`64` active public + `2` archived public)", inv_doc)
+        metrics_yaml = (ROOT / "metrics" / "metric-definitions.yaml").read_text(encoding="utf-8")
+        self.assertEqual(metrics_yaml.count("    value: "), 13)
+        self.assertEqual(metrics_yaml.count("    measurement_status: "), 13)
 
 
 if __name__ == "__main__":
