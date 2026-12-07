@@ -20,7 +20,7 @@ Every KPI in `metrics/metric-definitions.yaml` must define:
 
 ## 2. Canonical Naming & Identifier Mapping
 
-- **Renamed Identifier**: `development.deployment_frequency_per_week` → `delivery.pr_merge_delivery_rate_per_week` (*PR Merge / Delivery Rate*).
+- **Renamed Identifier**: `development.deployment_frequency_per_week` → `development.pr_merge_delivery_rate_per_week` (*PR Merge / Delivery Rate*).
   - **Reason**: `117.8/week` (`505` merged PRs / `4.2857` weeks) measures GitHub PR merges, not production Kubernetes deployments.
   - **Production Deployment Frequency**: Remains `UNMEASURED` until verified release/FluxCD rollout events are collected.
 - **Null Handling**: Missing or unmeasured values must remain `null` / `UNMEASURED` and never be rendered as `0`.

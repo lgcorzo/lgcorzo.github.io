@@ -24,7 +24,7 @@ metrics:
     limitations: "Measures PR open-to-merge duration, not idea-to-production lead time."
     confidence_level: "OBSERVED"
 
-  - id: delivery.pr_merge_delivery_rate_per_week
+  - id: development.pr_merge_delivery_rate_per_week
     name: "PR Merge / Delivery Rate"
     definition: "Weekly rate of GitHub PR merge / delivery events across active repositories; NOT production Kubernetes cluster deployments."
     mathematical_formula: "merged_prs / (observation_days / 7)"

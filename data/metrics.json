@@ -43,7 +43,7 @@
         "notes": "UNMEASURED (baseline_pending): Architecture target is < 45 s and Hatchet crash resume measured 8.4 s (EXP-2026-006); multi-incident rolling remediation MTTR pending."
       },
       {
-        "metric_id": "delivery.pr_merge_delivery_rate_per_week",
+        "metric_id": "development.pr_merge_delivery_rate_per_week",
         "name": "Deployment Frequency",
         "value": 117.8,
         "unit": "per_week",
