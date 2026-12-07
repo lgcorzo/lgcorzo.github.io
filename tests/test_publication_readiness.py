@@ -72,6 +72,18 @@ class TestPublicationReadiness(unittest.TestCase):
         self.assertEqual(metrics_yaml.count("    value: "), 13)
         self.assertEqual(metrics_yaml.count("    measurement_status: "), 13)
 
+    def test_cross_file_semantic_consistency(self):
+        import json
+        metrics_json_txt = (ROOT / "data" / "metrics.json").read_text(encoding="utf-8")
+        metrics_html_txt = (ROOT / "metrics.html").read_text(encoding="utf-8")
+        metrics_md_txt = (ROOT / "docs" / "auditor" / "metrics.md").read_text(encoding="utf-8")
+        self.assertNotIn("development.deployment_frequency_per_week", metrics_json_txt)
+        self.assertNotIn("development.deployment_frequency_per_week", metrics_html_txt)
+        self.assertIn("delivery.pr_merge_delivery_rate_per_week", metrics_json_txt)
+        self.assertIn("delivery.pr_merge_delivery_rate_per_week", metrics_html_txt)
+        ts = json.loads(metrics_json_txt).get("generated_at")
+        self.assertIn(ts, metrics_md_txt)
+
 
 if __name__ == "__main__":
     unittest.main()
