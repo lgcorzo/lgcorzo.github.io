@@ -1,10 +1,12 @@
 # Publication Readiness Report — DG-PRE-PUBLICATION-001
 
-**Mission ID:** `DG-PRE-PUBLICATION-002`  
-**Date:** `2026-12-07`  
+**Mission ID:** `DG-PRE-PUBLICATION-003`  
+**Date:** `2026-12-07T20:10:00Z`  
 **Snapshot Timestamp:** `2026-12-05T13:35:00Z`  
 **Target:** `https://lgcorzo.github.io` (`lgcorzo/lgcorzo.github.io`)  
 **Decision:** **CONDITIONAL GO**
+
+> **Scope Distinction:** Suitable for **public research presentation** and **experimental demonstrations**. **Not** independently audited and **not** production-ready for third parties.
 
 ---
 
