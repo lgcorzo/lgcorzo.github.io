@@ -1,10 +1,11 @@
-# Dark Gravity Lab (lgcorzo.github.io)
+# Dark Gravity — Autonomous Portfolio Engineering (lgcorzo.github.io)
 
-> Independent personal research and engineering lab by Luis Galo Corzo (`@lgcorzo`), building a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`).
+> Independent personal research and engineering lab by Luis Galo Corzo (`@lgcorzo`), operating a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`) across a heterogeneous 66-repository public portfolio. **AI agents operate. Sandboxes contain. Evidence proves. Humans govern.**
 
-## Canonical Facts (checked 2026-12-05)
+## Canonical Facts (checked 2026-12-08)
 - **Core Repository**: https://github.com/lgcorzo/rust_CACD_autonomous_factory (Apache-2.0, Rust Edition 2024 / 2021, 5 crates, release `v0.3.4`)
 - **Pipeline**: 5 durable Hatchet steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) after Kafka ingestion (6 stages end to end).
+- **Portfolio Execution Waves (Spec 004)**: Sequential ("one by one") rollout across **Wave 0 (Canary)**, **Wave 1 (Owned Apps)**, **Wave 2 (Strategic Forks)**, **Wave 3 (Infrastructure)**, and **Wave 4 (Public Portal)** — plus explicit "When NOT to Act" guardrails (`lgcorzo/kes` `FROZEN_READONLY`, self-referential safety guard, and non-intrusive `MAINTAINED_FORK_PROFILE`).
 - **Isolation**: `gVisor` (`runsc`) container sandboxing; micro-sandbox (`30Mi` RAM / `250m` CPU) and compilation sandbox (`512Mi` RAM / `500m` CPU).
 - **Human-in-the-Loop (HITL)**: Agents never auto-merge to `main`.
 - **Compliance**: Aligned with / informed by EU AI Act, SOC 2, and ISO/IEC 42010; **no third-party certification is claimed**.
