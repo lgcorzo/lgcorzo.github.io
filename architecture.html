@@ -59,8 +59,10 @@
         <div class="minute">
           <h2>In one minute</h2>
           <ul>
+            <li><strong>Spec-Driven Orchestration:</strong> <code>spec-kit</code> + <code>speckit-superpowers-bridge</code> replace ad-hoc <em>vibe coding</em> with structured specs, plans, and SDD task waves before code generation.</li>
             <li>The code is five Rust crates. The inner crate does no I/O.</li>
-            <li>A mission is five Hatchet steps. Untrusted code runs only in a gVisor sandbox.</li>
+            <li>A mission is five Hatchet steps. Untrusted code and <strong>deterministic tests</strong> run only in a <code>gVisor</code> sandbox.</li>
+            <li><strong>Strict Human-in-the-Loop (HITL):</strong> Agents open evidence-backed Pull Requests; manual human review is required before a single line is merged (Vertex 4 HITL).</li>
             <li>ADR-008 adds a Kubernetes object, <code>AgentWorkspace</code>, and hard sandbox limits.</li>
             <li>Tags show how much is proven: <a href="index.html#status-tags">Designed, Implemented, CI tested, Live observed, Independently verified</a>.</li>
           </ul>
