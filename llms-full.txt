@@ -1,7 +1,7 @@
 # Dark Gravity Lab — Full Agent Context (`llms-full.txt`, checked 2026-12-05)
 
 ## Overview
-Dark Gravity Lab is an independent personal research and engineering project by Luis Galo Corzo (`@lgcorzo`).
+Dark Gravity Lab is an independent personal research and engineering project by `@lgcorzo`.
 Its core system (`lgcorzo/rust_CACD_autonomous_factory`) is a 5-crate Rust workspace (`factory-core`, `factory-application`, `factory-mcp-server`, `factory-infrastructure`, `factory-cli`) running on Kubernetes with `gVisor` (`runsc`) sandboxing, Kafka event ingestion, and 5 durable Hatchet workflow steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) — 6 stages end to end.
 
 ## Assurance Levels

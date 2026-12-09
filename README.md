@@ -1,6 +1,6 @@
-# Public Repositories & Lab Ecosystem Directory — Dr. Luis Galo Corzo
+# Public Repositories & Lab Ecosystem Directory — @lgcorzo
 
-This repository (`lgcorzo.github.io`) serves as the public engineering lab portal, interactive architecture showcase, and ecosystem index for [Dr. Luis Galo Corzo (`@lgcorzo`)](https://github.com/lgcorzo).
+This repository (`lgcorzo.github.io`) serves as the public engineering lab portal, interactive architecture showcase, and ecosystem index for [`@lgcorzo`](https://github.com/lgcorzo).
 
 Across **66 public repositories**, the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
 

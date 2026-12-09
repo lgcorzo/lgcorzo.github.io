@@ -601,7 +601,7 @@ const GITHUB_REPOS = [
   },
   {
     "name": "lgcorzo",
-    "description": "Dark Gravity Founder Profile: Architectural portfolio, sovereign infrastructure, and autonomous agent factories engineered by Luis Galo Corzo.",
+    "description": "Dark Gravity Founder Profile: Architectural portfolio, sovereign infrastructure, and autonomous agent factories engineered by @lgcorzo.",
     "url": "https://github.com/lgcorzo/lgcorzo",
     "stars": 0,
     "forks": 0,
