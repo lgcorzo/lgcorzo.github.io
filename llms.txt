@@ -1,6 +1,6 @@
 # Dark Gravity — Autonomous Portfolio Engineering (lgcorzo.github.io)
 
-> Independent personal research and engineering lab by Luis Galo Corzo (`@lgcorzo`), operating a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`) across a heterogeneous 66-repository public portfolio. **AI agents operate. Sandboxes contain. Evidence proves. Humans govern.**
+> Independent personal research and engineering lab by `@lgcorzo`, operating a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`) across a heterogeneous 66-repository public portfolio. **AI agents operate. Sandboxes contain. Evidence proves. Humans govern.**
 
 ## Canonical Facts (checked 2026-12-08)
 - **Core Repository**: https://github.com/lgcorzo/rust_CACD_autonomous_factory (Apache-2.0, Rust Edition 2024 / 2021, 5 crates, release `v0.3.4`)
