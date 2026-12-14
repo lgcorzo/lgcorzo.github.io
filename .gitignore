@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .venv/
 .DS_Store
+.code-review-graph/
+graphify-out/
+*.log
+target/
