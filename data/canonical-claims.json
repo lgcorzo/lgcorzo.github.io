@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-12-07",
+  "as_of_date": "2026-12-18",
   "source_repository": {
     "repository": "lgcorzo/rust_CACD_autonomous_factory",
     "branch": "main",
-    "release_tag": "v0.3.4",
+    "release_tag": "v0.3.5",
     "release_commit_sha": "0a1918081ac6307051aee73ffadddb372e032db8",
-    "commit_sha": "f62fa9221f5dd84add5836ec899f6aeb168f29b3",
+    "commit_sha": "6454b2fb",
     "audit_directory": "docs/audit"
   },
   "sandbox_profiles": {
