@@ -1,0 +1,116 @@
+{
+  "timestamp_utc": "2026-12-18T16:43:43.112218+00:00",
+  "tool_version": "0.1.0",
+  "entries": [
+    {
+      "file": "baseline.md",
+      "sha256": "b336d1b1c8ddd0bd78a482b161622fcaa66159eec5030c58559772540a593a64",
+      "bytes": 894
+    },
+    {
+      "file": "baseline.md.metadata.json",
+      "sha256": "49e166b922a6127eb0bdb8d083add39cf1282118fcfa995da24bd7a2ea72d3a4",
+      "bytes": 171
+    },
+    {
+      "file": "classification-report.md",
+      "sha256": "0923fc5f6d453a0d8e447a46d46d741ecda0452e88cf8ecd4c5902beb24c6d3f",
+      "bytes": 1059
+    },
+    {
+      "file": "classification-report.md.metadata.json",
+      "sha256": "6a76723ec215b75d9551277fb5631ed7a8479c9c83d2e53e39cc0ae820efd94a",
+      "bytes": 180
+    },
+    {
+      "file": "fork-audit.md",
+      "sha256": "319a6c7aa2ca8909fb88c6be6ee0cd31b24779e7e0c07d65f4c3b85b9c3d4004",
+      "bytes": 3199
+    },
+    {
+      "file": "fork-comparison.json",
+      "sha256": "c1f90d9e35d5c1e425a3f7e27dff410628ef862af50a8b9a87fa93e233d3e9a0",
+      "bytes": 13689
+    },
+    {
+      "file": "gitops-audit.md",
+      "sha256": "e1591e39ce1496e0740318dc147971136350ff012c71154f8ff088a6878f3698",
+      "bytes": 868
+    },
+    {
+      "file": "gitops-audit.md.metadata.json",
+      "sha256": "db1c7db937058eccc804ecc1117eae1d1862905fbda30ae546405ed22515f38e",
+      "bytes": 147
+    },
+    {
+      "file": "initial-findings.json",
+      "sha256": "e1e402032f7ac5149a9090357c0739ee63f740639ea065463a9ff26802b8bea5",
+      "bytes": 1229
+    },
+    {
+      "file": "initial-findings.json.metadata.json",
+      "sha256": "226502a9ebfde3b691cc7db1144cc77a84112e5e1699763b55a7ff2bc76b464a",
+      "bytes": 132
+    },
+    {
+      "file": "original-repos-audit.json",
+      "sha256": "85129cb2ea8dc42ff0f789bcc918df3c10c7f0213339c8f3c58b4d0400cd05dd",
+      "bytes": 43717
+    },
+    {
+      "file": "original-repos-audit.md",
+      "sha256": "c246394a210186b961d2cf318585b5e60c00b02ccf12299e256016864f22ff55",
+      "bytes": 2006
+    },
+    {
+      "file": "original-repos-findings.json",
+      "sha256": "5156be64ca12164ff9b3a45a782c6189b05de082b02d4af906a9af16be1be593",
+      "bytes": 839
+    },
+    {
+      "file": "phase-1-acceptance-report.md",
+      "sha256": "83d9ba4fcb062b50c656a18a4a55a8fc7a56c5e0403d0d3425f6436c9751c9cc",
+      "bytes": 964
+    },
+    {
+      "file": "phase-1-acceptance-report.md.metadata.json",
+      "sha256": "2ef21a0b18488f1b69d11d8918e6a2ba5832937ec08b8ff7c6d9d88c57a03794",
+      "bytes": 164
+    },
+    {
+      "file": "repositories.json",
+      "sha256": "b608ac7b9f859ba79c001876a2b3c54847fcc609a589690bcf4b6053ad75b3db",
+      "bytes": 57987
+    },
+    {
+      "file": "rust-factory-audit.md",
+      "sha256": "63a77dc1971ed9062c029b8d14cc0fedbf6cfcc0edbad986eb3eca1e8ef4bd69",
+      "bytes": 1223
+    },
+    {
+      "file": "rust-factory-audit.md.metadata.json",
+      "sha256": "ecf412f7f8b195691985c006c4f3f3fbde674880cfcd26460704e46e270387b5",
+      "bytes": 157
+    },
+    {
+      "file": "security-governance-report.md",
+      "sha256": "1df9159c27bc090fe0a464d38c680cc0545ed379639dc72223297ae020baa9e8",
+      "bytes": 1871
+    },
+    {
+      "file": "security-governance-report.md.metadata.json",
+      "sha256": "1da08f4364d010df2b5a1f4df07801eb4c2a85d4e46d0b02a5f445efb1d2011b",
+      "bytes": 197
+    },
+    {
+      "file": "website-sync-report.md",
+      "sha256": "b6872be67640bdc17d52634c427a72ef41c9694c78158efd08dbf77f8e75870f",
+      "bytes": 704
+    },
+    {
+      "file": "website-sync-report.md.metadata.json",
+      "sha256": "b5ddbe161460e6f2b3ec70ed8675bcb0197d80111b867c97e03b9cf8b0028595",
+      "bytes": 167
+    }
+  ]
+}
