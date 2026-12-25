@@ -1,4 +1,4 @@
-# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-014`)
+# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-015`)
 
 **Human Notebook**: <https://lgcorzo.github.io/notebooks.html> · **Research Questions**: [RESEARCH.md](RESEARCH.md) · **Auditor Research Summary**: [docs/auditor/research.md](docs/auditor/research.md)
 
@@ -22,6 +22,7 @@ Every entry below mirrors the verified empirical records published in `notebooks
 | `EXP-2026-012` | `2026-10-25` | Supply Chain Upgrade Paradox: Critical Vulnerability Triage Across Fleet & Cluster | `passed` | `RQ1`, `RQ3` | <https://lgcorzo.github.io/notebooks.html#exp-2026-012> |
 | `EXP-2026-013` | `2026-11-26` | End-to-End Autonomous Mission & Hatchet-Orchestrated R2R GraphRAG Memory (Mission `#476`) | `passed` | `RQ1`, `RQ2`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-013> |
 | `EXP-2026-014` | `2026-11-26` | Parallel Autonomous Swarm Mode Execution & Contention-Free R2R GraphRAG (Mission `#478`) | `passed` | `RQ1`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-014> |
+| `EXP-2026-015` | `2026-12-25` | Dark Gravity Factory v3: Shared MinIO Workspaces, Incremental `deepwiki-rs` AST Chaining & Token Telemetry (Missions `#275` & `#286`) | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-015> |
 
 ---
 
@@ -138,3 +139,11 @@ Every entry below mirrors the verified empirical records published in `notebooks
 - **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-014`
 - **hypothesis**: Parallel `[P]` execution across isolated gVisor lanes with `fan-in-synthesize` and read/write-split `r2r-reader` RO replicas increases throughput without Postgres/pgvector lock contention.
 - **key_metrics**: `{"mission_id": 478, "pr_number": 479, "swarm_mode": true, "peak_parallel_lanes": 3, "r2r_reader_replicas": 3, "mlops_collection_docs": 5}`
+
+### `EXP-2026-015` — Dark Gravity Factory v3: Shared MinIO Workspaces, Incremental `deepwiki-rs` AST Chaining & Token Telemetry (`Missions #275 & #286`)
+- **date**: `2026-12-25`
+- **outcome**: `passed`
+- **related_rqs**: `RQ1, RQ3, RQ4`
+- **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-015`
+- **hypothesis**: Replacing partial file slices with full zstd-compressed repository archives in MinIO (`factory-workspaces`, strict TLS), SHA-256-verified incremental `deepwiki-rs` AST chaining (`parent_sha -> latest_sha`), offline `rustfmt`, and exact `changes.patch` handoff eliminates blind deletions while keeping token consumption compact across Kafka `mission-input` ingestion, `repo-fetch`, and the 5 Hatchet mission phases.
+- **key_metrics**: `{"mission_ids": [275, 286], "pr_numbers": [285, 287], "factory_commit": "916c561b4a490b5267bfe2ccde924c2ec1ed14fb", "mission_275_additions": 65, "mission_275_deletions": 0, "mission_286_additions": 72, "mission_286_deletions": 0, "cycle_time_seconds": 54, "ast_parent_sha": "c50889a7acd4446f3655b168d7a76eb090bfc5c9", "ast_latest_sha": "df6acb15a0000dd5da784eee14f09561d52b33e1", "ast_file_count": 48, "ast_symbol_count": 163, "ast_sha256_verified": true, "ast_slice_tokens_m286": 112, "llm_calls_m286": 3, "prompt_tokens_m286": 12626, "completion_tokens_m286": 2171, "total_tokens_m286": 14797, "spend_usd_m286": 0.0, "llm_duration_ms_m286": 18619, "r2r_indexed": true}`

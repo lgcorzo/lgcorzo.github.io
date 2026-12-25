@@ -138,13 +138,21 @@
       <data key="d_canonical_url">https://lgcorzo.github.io/notebooks.html#exp-2026-014</data>
       <data key="d_properties_json">{"date": "2026-11-26", "key_metrics": {"mission_id": 478, "mlops_collection_docs": 5, "peak_parallel_lanes": 3, "pr_number": 479, "r2r_reader_replicas": 3, "swarm_mode": true}, "outcome": "passed", "related_rqs": ["RQ1", "RQ4"]}</data>
     </node>
+    <node id="EXP-2026-015">
+      <data key="d_entity_type">Experiment</data>
+      <data key="d_label">Dark Gravity Factory v3: Shared MinIO Workspaces, Incremental `deepwiki-rs` AST Chaining &amp; Token Telemetry (`Missions #275 &amp; #286`)</data>
+      <data key="d_summary">Replacing partial file slices with full zstd-compressed repository archives in MinIO (`factory-workspaces`, strict TLS), SHA-256-verified incremental `deepwiki-rs` AST chaining (`parent_sha -&gt; latest_sha`), offline `rustfmt`, and exact `changes.patch` handoff eliminates blind...</data>
+      <data key="d_verification_status">verified</data>
+      <data key="d_canonical_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_properties_json">{"date": "2026-12-25", "key_metrics": {"ast_file_count": 48, "ast_latest_sha": "df6acb15a0000dd5da784eee14f09561d52b33e1", "ast_parent_sha": "c50889a7acd4446f3655b168d7a76eb090bfc5c9", "ast_sha256_verified": true, "ast_slice_tokens_m286": 112, "ast_symbol_count": 163, "completion_tokens_m286": 2171, "cycle_time_seconds": 54, "factory_commit": "916c561b4a490b5267bfe2ccde924c2ec1ed14fb", "llm_calls_m286": 3, "llm_duration_ms_m286": 18619, "mission_275_additions": 65, "mission_275_deletions": 0, "mission_286_additions": 72, "mission_286_deletions": 0, "mission_ids": [275, 286], "pr_numbers": [285, 287], "prompt_tokens_m286": 12626, "r2r_indexed": true, "spend_usd_m286": 0.0, "total_tokens_m286": 14797}, "outcome": "passed", "related_rqs": ["RQ1", "RQ3", "RQ4"]}</data>
+    </node>
     <node id="RQ1">
       <data key="d_entity_type">ResearchHypothesis</data>
       <data key="d_label">RQ1: Can autonomous agents safely reduce Mean Time to Recovery (`MTTR`) under strict HITL gates?</data>
       <data key="d_summary">Contract-driven agent pipelines backed by durable Hatchet checkpoints, R2R GraphRAG context, and Review Guidance loops reduce remediation cycle time and MTTR without sacrificing CI verification or Vertex 4 human approval.</data>
       <data key="d_verification_status">experimental</data>
       <data key="d_canonical_url">https://lgcorzo.github.io/RESEARCH.md#rq1</data>
-      <data key="d_properties_json">{"evaluation_status": "partially_supported", "linked_experiments": ["EXP-2026-003", "EXP-2026-006", "EXP-2026-011", "EXP-2026-012", "EXP-2026-013", "EXP-2026-014"], "question": "Can autonomous agents safely reduce Mean Time to Recovery (`MTTR`) under strict HITL gates?", "target_metrics": ["development.mttr_hours", "development.cycle_time_hours", "security.mean_remediation_time_hours", "agents.agent_success_rate_pct"]}</data>
+      <data key="d_properties_json">{"evaluation_status": "partially_supported", "linked_experiments": ["EXP-2026-003", "EXP-2026-006", "EXP-2026-011", "EXP-2026-012", "EXP-2026-013", "EXP-2026-014", "EXP-2026-015"], "question": "Can autonomous agents safely reduce Mean Time to Recovery (`MTTR`) under strict HITL gates?", "target_metrics": ["development.mttr_hours", "development.cycle_time_hours", "security.mean_remediation_time_hours", "agents.agent_success_rate_pct"]}</data>
     </node>
     <node id="RQ2">
       <data key="d_entity_type">ResearchHypothesis</data>
@@ -160,7 +168,7 @@
       <data key="d_summary">Combining FluxCD v2 declarative reconciliation, OpenZiti mTLS 1.3, default-deny NetworkPolicies, `ValidatingAdmissionPolicy` resource clamps (`&lt;= 30 Mi` / `250m` micro-sandbox, `&lt;= 512 Mi` / `500m` compilation), and `gVisor (runsc)` prevents privilege escalation and fleet reg...</data>
       <data key="d_verification_status">experimental</data>
       <data key="d_canonical_url">https://lgcorzo.github.io/RESEARCH.md#rq3</data>
-      <data key="d_properties_json">{"evaluation_status": "partially_supported", "linked_experiments": ["EXP-2026-001", "EXP-2026-002", "EXP-2026-004", "EXP-2026-005", "EXP-2026-006", "EXP-2026-007", "EXP-2026-010", "EXP-2026-011", "EXP-2026-012"], "question": "Can declarative GitOps, admission policies, and kernel sandboxing act as an enforceable security boundary?", "target_metrics": ["security.vulnerabilities_found_count", "security.vulnerabilities_fixed_count", "quality.escaped_defects_count"]}</data>
+      <data key="d_properties_json">{"evaluation_status": "partially_supported", "linked_experiments": ["EXP-2026-001", "EXP-2026-002", "EXP-2026-004", "EXP-2026-005", "EXP-2026-006", "EXP-2026-007", "EXP-2026-010", "EXP-2026-011", "EXP-2026-012", "EXP-2026-015"], "question": "Can declarative GitOps, admission policies, and kernel sandboxing act as an enforceable security boundary?", "target_metrics": ["security.vulnerabilities_found_count", "security.vulnerabilities_fixed_count", "quality.escaped_defects_count"]}</data>
     </node>
     <node id="RQ4">
       <data key="d_entity_type">ResearchHypothesis</data>
@@ -168,7 +176,7 @@
       <data key="d_summary">Pairing AST neighborhood extraction (`OSR &lt; 5%`), deterministic test verification (replacing pure LLM judges), R2R Leiden GraphRAG with `r2r-reader` RO replicas, and parallel Swarm `[P]` execution yields higher first-pass accuracy and lower token overhead per merged PR.</data>
       <data key="d_verification_status">experimental</data>
       <data key="d_canonical_url">https://lgcorzo.github.io/RESEARCH.md#rq4</data>
-      <data key="d_properties_json">{"evaluation_status": "partially_supported", "linked_experiments": ["EXP-2026-002", "EXP-2026-003", "EXP-2026-008", "EXP-2026-009", "EXP-2026-010", "EXP-2026-013", "EXP-2026-014"], "question": "Can structured, AST- and GraphRAG-grounded agentic workflows outperform ad-hoc workflows on reliability and token efficiency?", "target_metrics": ["agents.autonomous_completion_rate_pct", "quality.pr_acceptance_rate_pct", "quality.defect_density_per_kloc", "development.deployment_frequency_per_week"]}</data>
+      <data key="d_properties_json">{"evaluation_status": "partially_supported", "linked_experiments": ["EXP-2026-002", "EXP-2026-003", "EXP-2026-008", "EXP-2026-009", "EXP-2026-010", "EXP-2026-013", "EXP-2026-014", "EXP-2026-015"], "question": "Can structured, AST- and GraphRAG-grounded agentic workflows outperform ad-hoc workflows on reliability and token efficiency?", "target_metrics": ["agents.autonomous_completion_rate_pct", "quality.pr_acceptance_rate_pct", "quality.defect_density_per_kloc", "development.deployment_frequency_per_week"]}</data>
     </node>
     <node id="agent:aethelgard">
       <data key="d_entity_type">Agent</data>
@@ -780,6 +788,36 @@
       <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-014</data>
       <data key="d_confidence">verified</data>
     </edge>
+    <edge id="edge:EXP-2026-015--MEASURES--RQ1" source="EXP-2026-015" target="RQ1">
+      <data key="d_relation">MEASURES</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
+    </edge>
+    <edge id="edge:EXP-2026-015--MEASURES--RQ3" source="EXP-2026-015" target="RQ3">
+      <data key="d_relation">MEASURES</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
+    </edge>
+    <edge id="edge:EXP-2026-015--MEASURES--RQ4" source="EXP-2026-015" target="RQ4">
+      <data key="d_relation">MEASURES</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
+    </edge>
+    <edge id="edge:EXP-2026-015--VALIDATES_HYPOTHESIS--RQ1" source="EXP-2026-015" target="RQ1">
+      <data key="d_relation">VALIDATES_HYPOTHESIS</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
+    </edge>
+    <edge id="edge:EXP-2026-015--VALIDATES_HYPOTHESIS--RQ3" source="EXP-2026-015" target="RQ3">
+      <data key="d_relation">VALIDATES_HYPOTHESIS</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
+    </edge>
+    <edge id="edge:EXP-2026-015--VALIDATES_HYPOTHESIS--RQ4" source="EXP-2026-015" target="RQ4">
+      <data key="d_relation">VALIDATES_HYPOTHESIS</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
+    </edge>
     <edge id="edge:agent:auditor--AUDITS--EXP-2026-012" source="agent:auditor" target="EXP-2026-012">
       <data key="d_relation">AUDITS</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-012</data>
@@ -803,6 +841,11 @@
     <edge id="edge:agent:zeroclaw--PRODUCES_EVIDENCE--EXP-2026-013" source="agent:zeroclaw" target="EXP-2026-013">
       <data key="d_relation">PRODUCES_EVIDENCE</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-013</data>
+      <data key="d_confidence">verified</data>
+    </edge>
+    <edge id="edge:agent:zeroclaw--PRODUCES_EVIDENCE--EXP-2026-015" source="agent:zeroclaw" target="EXP-2026-015">
+      <data key="d_relation">PRODUCES_EVIDENCE</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
       <data key="d_confidence">verified</data>
     </edge>
     <edge id="edge:repo:R2R-Engine--DEPENDS_ON--svc:hatchet" source="repo:R2R-Engine" target="svc:hatchet">
@@ -874,6 +917,11 @@
       <data key="d_relation">DEPENDS_ON</data>
       <data key="d_evidence_url">https://github.com/lgcorzo/fastapi-autogen-team</data>
       <data key="d_confidence">documented</data>
+    </edge>
+    <edge id="edge:repo:fastapi-autogen-team--PRODUCES_EVIDENCE--EXP-2026-015" source="repo:fastapi-autogen-team" target="EXP-2026-015">
+      <data key="d_relation">PRODUCES_EVIDENCE</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
     </edge>
     <edge id="edge:repo:internal-gitops-control-plane--DEPENDS_ON--repo:rust_CACD_autonomous_factory" source="repo:internal-gitops-control-plane" target="repo:rust_CACD_autonomous_factory">
       <data key="d_relation">DEPENDS_ON</data>
@@ -1300,6 +1348,11 @@
       <data key="d_evidence_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
       <data key="d_confidence">documented</data>
     </edge>
+    <edge id="edge:svc:minio--INDEXES--EXP-2026-015" source="svc:minio" target="EXP-2026-015">
+      <data key="d_relation">INDEXES</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
+      <data key="d_confidence">verified</data>
+    </edge>
     <edge id="edge:svc:mlflow--DEPLOYED_BY--repo:internal-gitops-control-plane" source="svc:mlflow" target="repo:internal-gitops-control-plane">
       <data key="d_relation">DEPLOYED_BY</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
@@ -1318,6 +1371,11 @@
     <edge id="edge:svc:r2r--INDEXES--EXP-2026-013" source="svc:r2r" target="EXP-2026-013">
       <data key="d_relation">INDEXES</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-013</data>
+      <data key="d_confidence">verified</data>
+    </edge>
+    <edge id="edge:svc:r2r--INDEXES--repo:fastapi-autogen-team" source="svc:r2r" target="repo:fastapi-autogen-team">
+      <data key="d_relation">INDEXES</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/notebooks.html#exp-2026-015</data>
       <data key="d_confidence">verified</data>
     </edge>
     <edge id="edge:svc:r2r--INDEXES--repo:mlops-python-package" source="svc:r2r" target="repo:mlops-python-package">

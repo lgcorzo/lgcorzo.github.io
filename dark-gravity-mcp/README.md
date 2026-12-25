@@ -3,7 +3,7 @@
 `dark-gravity-mcp` is Dark Gravity's official **read-only** [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server written in **Rust Edition 2024** (`rmcp`).
 
 ## Isolation & Security Contract
-- **Strictly read-only**: exposes architectural documentation, repository topology, ADRs, research questions (`RQ1`–`RQ4`), experiment logs (`EXP-2026-001`..`014`), and KPI metrics.
+- **Strictly read-only**: exposes architectural documentation, repository topology, ADRs, research questions (`RQ1`–`RQ4`), experiment logs (`EXP-2026-001`..`015`), and KPI metrics.
 - **Zero privileged surface**: never spawns sandbox pods, mutates repositories, triggers Hatchet DAGs, or reads Kubernetes/Vault secrets. Completely decoupled from `rust_CACD_autonomous_factory/crates/factory-mcp-server`.
 - **DOC-011 clean**: reads only public `lgcorzo.github.io` artifacts (via local checkout `DARK_GRAVITY_DATA_DIR` or ETag/SHA-256 cached HTTPS `DARK_GRAVITY_BASE_URL`).
 
