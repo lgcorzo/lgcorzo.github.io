@@ -1,4 +1,4 @@
-# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-015`)
+# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-016`)
 
 **Human Notebook**: <https://lgcorzo.github.io/notebooks.html> · **Research Questions**: [RESEARCH.md](RESEARCH.md) · **Auditor Research Summary**: [docs/auditor/research.md](docs/auditor/research.md)
 
@@ -23,6 +23,7 @@ Every entry below mirrors the verified empirical records published in `notebooks
 | `EXP-2026-013` | `2026-11-26` | End-to-End Autonomous Mission & Hatchet-Orchestrated R2R GraphRAG Memory (Mission `#476`) | `passed` | `RQ1`, `RQ2`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-013> |
 | `EXP-2026-014` | `2026-11-26` | Parallel Autonomous Swarm Mode Execution & Contention-Free R2R GraphRAG (Mission `#478`) | `passed` | `RQ1`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-014> |
 | `EXP-2026-015` | `2026-12-25` | Dark Gravity Factory v3: Shared MinIO Workspaces, Incremental `deepwiki-rs` AST Chaining & Token Telemetry (Missions `#275` & `#286`) | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-015> |
+| `EXP-2026-016` | `2026-12-25` | Incremental Tree-Sitter AST Semantic Equivalence, MinIO Fail-Closed Recovery & Full-Context Token Savings | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-016> |
 
 ---
 
@@ -147,3 +148,11 @@ Every entry below mirrors the verified empirical records published in `notebooks
 - **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-015`
 - **hypothesis**: Replacing partial file slices with full zstd-compressed repository archives in MinIO (`factory-workspaces`, strict TLS), SHA-256-verified incremental `deepwiki-rs` AST chaining (`parent_sha -> latest_sha`), offline `rustfmt`, and exact `changes.patch` handoff eliminates blind deletions while keeping token consumption compact across Kafka `mission-input` ingestion, `repo-fetch`, and the 5 Hatchet mission phases.
 - **key_metrics**: `{"mission_ids": [275, 286], "pr_numbers": [285, 287], "factory_commit": "916c561b4a490b5267bfe2ccde924c2ec1ed14fb", "mission_275_additions": 65, "mission_275_deletions": 0, "mission_286_additions": 72, "mission_286_deletions": 0, "cycle_time_seconds": 54, "ast_parent_sha": "c50889a7acd4446f3655b168d7a76eb090bfc5c9", "ast_latest_sha": "df6acb15a0000dd5da784eee14f09561d52b33e1", "ast_file_count": 48, "ast_symbol_count": 163, "ast_sha256_verified": true, "ast_slice_tokens_m286": 112, "llm_calls_m286": 3, "prompt_tokens_m286": 12626, "completion_tokens_m286": 2171, "total_tokens_m286": 14797, "spend_usd_m286": 0.0, "llm_duration_ms_m286": 18619, "r2r_indexed": true}`
+
+### `EXP-2026-016` — Incremental Tree-Sitter AST Semantic Equivalence, MinIO Fail-Closed Recovery & Full-Context Token Savings
+- **date**: `2026-12-25`
+- **outcome**: `passed`
+- **related_rqs**: `RQ1, RQ3, RQ4`
+- **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-016`
+- **hypothesis**: Upgrading `deepwiki-rs` to schema `v1.1` with real `tree-sitter` CST extraction (Rust, Python, TypeScript/TSX, JavaScript/JSX, Go), SHA-256 content-addressed caching, always-recomputed cross-file relationship edges, atomic writes, and fail-closed MinIO pointer/archive verification ensures incremental updates match clean full rebuilds with zero dangling edges, recover cleanly from interrupted uploads, and drastically cut prompt context size versus full-repository baselines.
+- **key_metrics**: `{"deepwiki_rs_commit": "50fd66be7f4916ad972cd4cda87594c1afe89154", "factory_commit": "6f7197281c2d60e930774f7ceea88b14cdad9018", "schema_version": "1.1", "extractor_version": "tree-sitter-1.1", "synthetic_mutations_passed": "7/7", "real_repo_replays_passed": "2/2", "dangling_edges": 0, "context_slice_parity_pct": 100.0, "fastapi_autogen_team_speedup_incremental": 1.59, "fastapi_autogen_team_speedup_warm": 2.95, "factory_repo_files": 174, "factory_repo_symbols": 1700, "factory_repo_edges": 535, "factory_repo_speedup_incremental": 7.65, "factory_repo_speedup_warm": 10.7, "minio_recovery_unit_passed": "5/5", "minio_recovery_live_cluster_passed": "5/5", "sample_size": 16, "tokenizer": "chars_div_4_deterministic_estimate", "total_full_context_tokens": 3606296, "total_grep_baseline_tokens": 526501, "total_ast_slice_tokens": 9137, "aggregate_savings_vs_full_pct": 99.75, "aggregate_savings_vs_grep_pct": 98.26, "mean_savings_vs_full_pct": 99.54, "median_savings_vs_full_pct": 99.63, "mean_savings_vs_grep_pct": -24.37, "median_savings_vs_grep_pct": 92.78, "evidence_sha256": "335a21686a323d0fd65301cd1c52418e85c90f6cd36af9c0ef1bb813b1480a19"}`
