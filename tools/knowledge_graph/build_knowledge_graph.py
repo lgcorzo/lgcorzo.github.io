@@ -380,6 +380,8 @@ def build_knowledge_graph_model(
     add_edge("repo:mlops-python-package", "PRODUCES_EVIDENCE", "EXP-2026-013", "https://lgcorzo.github.io/notebooks.html#exp-2026-013", "verified")
     add_edge("repo:mlops-python-package", "PRODUCES_EVIDENCE", "EXP-2026-014", "https://lgcorzo.github.io/notebooks.html#exp-2026-014", "verified")
     add_edge("repo:fastapi-autogen-team", "PRODUCES_EVIDENCE", "EXP-2026-015", "https://lgcorzo.github.io/notebooks.html#exp-2026-015", "verified")
+    add_edge("repo:rust_CACD_autonomous_factory", "PRODUCES_EVIDENCE", "EXP-2026-016", "https://lgcorzo.github.io/notebooks.html#exp-2026-016", "verified")
+    add_edge("repo:fastapi-autogen-team", "PRODUCES_EVIDENCE", "EXP-2026-016", "https://lgcorzo.github.io/notebooks.html#exp-2026-016", "verified")
     add_edge("agent:zeroclaw", "PRODUCES_EVIDENCE", "EXP-2026-013", "https://lgcorzo.github.io/notebooks.html#exp-2026-013", "verified")
     add_edge("agent:zeroclaw", "PRODUCES_EVIDENCE", "EXP-2026-015", "https://lgcorzo.github.io/notebooks.html#exp-2026-015", "verified")
     add_edge("agent:auditor", "PRODUCES_EVIDENCE", "EXP-2026-011", "https://lgcorzo.github.io/notebooks.html#exp-2026-011", "verified")
@@ -400,6 +402,7 @@ def build_knowledge_graph_model(
     add_edge("svc:r2r", "INDEXES", "EXP-2026-013", "https://lgcorzo.github.io/notebooks.html#exp-2026-013", "verified")
     add_edge("svc:r2r", "INDEXES", "repo:mlops-python-package", "https://lgcorzo.github.io/notebooks.html#exp-2026-014", "verified")
     add_edge("svc:minio", "INDEXES", "EXP-2026-015", "https://lgcorzo.github.io/notebooks.html#exp-2026-015", "verified")
+    add_edge("svc:minio", "INDEXES", "EXP-2026-016", "https://lgcorzo.github.io/notebooks.html#exp-2026-016", "verified")
     add_edge("svc:r2r", "INDEXES", "repo:fastapi-autogen-team", "https://lgcorzo.github.io/notebooks.html#exp-2026-015", "verified")
 
     # Auditing relations

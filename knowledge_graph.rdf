@@ -200,6 +200,20 @@
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
   </rdf:Description>
+  <rdf:Description rdf:about="https://lgcorzo.github.io/kg/EXP-2026-016">
+    <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Experiment" />
+    <dg:nodeId>EXP-2026-016</dg:nodeId>
+    <rdfs:label>Incremental Tree-Sitter AST Semantic Equivalence, MinIO Fail-Closed Recovery &amp; Full-Context Token Savings</rdfs:label>
+    <dg:verificationStatus>verified</dg:verificationStatus>
+    <dg:canonicalUrl>https://lgcorzo.github.io/notebooks.html#exp-2026-016</dg:canonicalUrl>
+    <dg:summary>Upgrading `deepwiki-rs` to schema `v1.1` with real `tree-sitter` CST extraction (Rust, Python, TypeScript/TSX, JavaScript/JSX, Go), SHA-256 content-addressed caching, always-recomputed cross-file relationship edges, atomic writes, and fail-closed MinIO pointer/archive verific...</dg:summary>
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+  </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/RQ1">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#ResearchHypothesis" />
     <dg:nodeId>RQ1</dg:nodeId>
@@ -356,6 +370,7 @@
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/litellm" />
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/r2r" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-015" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -480,6 +495,7 @@
     <dg:EXECUTES_AGENT rdf:resource="https://lgcorzo.github.io/kg/agent/zeroclaw" />
     <dg:IMPLEMENTS rdf:resource="https://lgcorzo.github.io/kg/ADR-001" />
     <dg:IMPLEMENTS rdf:resource="https://lgcorzo.github.io/kg/ADR-008" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/semantica">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -610,6 +626,7 @@
     <dg:summary>Namespace `storage` (object_storage): SealedSecrets + Calico NetworkPolicy.</dg:summary>
     <dg:DEPLOYED_BY rdf:resource="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane" />
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-015" />
+    <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/svc/mlflow">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Service" />

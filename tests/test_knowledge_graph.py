@@ -40,7 +40,7 @@ def test_knowledge_graph_json_schema_and_entities() -> None:
     counts = kg["summary"]["counts_by_type"]
     for etype in ("Repository", "Agent", "Service", "Experiment", "ArchitectureDecision", "ResearchHypothesis"):
         assert counts[etype] >= 1, f"Missing entity type {etype}"
-    assert counts["Experiment"] == 15
+    assert counts["Experiment"] == 16
     assert counts["ResearchHypothesis"] == 4
 
     node_ids = {n["id"] for n in kg["nodes"]}
