@@ -111,7 +111,7 @@ pub struct GetAdrsRequest {
 
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct GetExperimentsRequest {
-    /// Optional Experiment ID filter (e.g. "EXP-2026-014").
+    /// Optional Experiment ID filter (e.g. "EXP-2026-015").
     pub exp_id: Option<String>,
     /// Optional Research Question filter (e.g. "RQ1").
     pub rq_id: Option<String>,
@@ -524,10 +524,10 @@ impl DarkGravityMcpServer {
         }))
     }
 
-    /// Query structured empirical experiment logs EXP-2026-001..014 (read-only).
+    /// Query structured empirical experiment logs EXP-2026-001..015 (read-only).
     #[tool(
         name = "get_experiments",
-        description = "Read-only filterable index of Dark Gravity empirical experiments (EXP-2026-001 through EXP-2026-014) with hypotheses, outcomes, and evidence anchors.",
+        description = "Read-only filterable index of Dark Gravity empirical experiments (EXP-2026-001 through EXP-2026-015) with hypotheses, outcomes, and evidence anchors.",
         annotations(
             title = "Get Dark Gravity Experiments",
             read_only_hint = true,

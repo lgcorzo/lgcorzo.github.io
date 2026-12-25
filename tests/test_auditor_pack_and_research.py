@@ -59,9 +59,9 @@ def test_research_covers_rq1_through_rq4() -> None:
     assert not vek.detect_doc011_leaks(text, "RESEARCH.md")
 
 
-def test_experiments_covers_exp_001_through_014() -> None:
+def test_experiments_covers_exp_001_through_015() -> None:
     text = (REPO_ROOT / "EXPERIMENTS.md").read_text(encoding="utf-8")
-    for idx in range(1, 15):
+    for idx in range(1, 16):
         exp_id = f"EXP-2026-{idx:03d}"
         assert exp_id in text, f"EXPERIMENTS.md missing {exp_id}"
         anchor = f"#exp-2026-{idx:03d}"

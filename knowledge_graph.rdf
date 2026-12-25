@@ -186,6 +186,20 @@
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
   </rdf:Description>
+  <rdf:Description rdf:about="https://lgcorzo.github.io/kg/EXP-2026-015">
+    <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Experiment" />
+    <dg:nodeId>EXP-2026-015</dg:nodeId>
+    <rdfs:label>Dark Gravity Factory v3: Shared MinIO Workspaces, Incremental `deepwiki-rs` AST Chaining &amp; Token Telemetry (`Missions #275 &amp; #286`)</rdfs:label>
+    <dg:verificationStatus>verified</dg:verificationStatus>
+    <dg:canonicalUrl>https://lgcorzo.github.io/notebooks.html#exp-2026-015</dg:canonicalUrl>
+    <dg:summary>Replacing partial file slices with full zstd-compressed repository archives in MinIO (`factory-workspaces`, strict TLS), SHA-256-verified incremental `deepwiki-rs` AST chaining (`parent_sha -&gt; latest_sha`), offline `rustfmt`, and exact `changes.patch` handoff eliminates blind...</dg:summary>
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+  </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/RQ1">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#ResearchHypothesis" />
     <dg:nodeId>RQ1</dg:nodeId>
@@ -294,6 +308,7 @@
     <dg:canonicalUrl>https://lgcorzo.github.io/docs/auditor/ecosystem.md</dg:canonicalUrl>
     <dg:summary>Role: developer. Phases: zeroclaw-execute, zeroclaw-validate. Auth: Ed25519 W3C-VC + Vault JIT (54.2 ns ZeroizeOnDrop).</dg:summary>
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-013" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-015" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/R2R-Engine">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -340,6 +355,7 @@
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/repo/rust_CACD_autonomous_factory" />
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/litellm" />
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/r2r" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-015" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -593,6 +609,7 @@
     <dg:canonicalUrl>https://lgcorzo.github.io/docs/auditor/architecture.md</dg:canonicalUrl>
     <dg:summary>Namespace `storage` (object_storage): SealedSecrets + Calico NetworkPolicy.</dg:summary>
     <dg:DEPLOYED_BY rdf:resource="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane" />
+    <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-015" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/svc/mlflow">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Service" />
@@ -621,6 +638,7 @@
     <dg:summary>Namespace `llm-apps` (knowledge_rag): OpenZiti mTLS + CloudNativePG pgvector.</dg:summary>
     <dg:DEPLOYED_BY rdf:resource="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane" />
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-013" />
+    <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/repo/fastapi-autogen-team" />
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/repo/mlops-python-package" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/svc/r2r-reader">
