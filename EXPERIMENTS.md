@@ -1,4 +1,4 @@
-# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-016`)
+# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-017`)
 
 **Human Notebook**: <https://lgcorzo.github.io/notebooks.html> · **Research Questions**: [RESEARCH.md](RESEARCH.md) · **Auditor Research Summary**: [docs/auditor/research.md](docs/auditor/research.md)
 
@@ -24,6 +24,7 @@ Every entry below mirrors the verified empirical records published in `notebooks
 | `EXP-2026-014` | `2026-11-26` | Parallel Autonomous Swarm Mode Execution & Contention-Free R2R GraphRAG (Mission `#478`) | `passed` | `RQ1`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-014> |
 | `EXP-2026-015` | `2026-12-25` | Dark Gravity Factory v3: Shared MinIO Workspaces, Incremental `deepwiki-rs` AST Chaining & Token Telemetry (Missions `#275` & `#286`) | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-015> |
 | `EXP-2026-016` | `2026-12-25` | Incremental Tree-Sitter AST Semantic Equivalence, MinIO Fail-Closed Recovery & Full-Context Token Savings | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-016> |
+| `EXP-2026-017` | `2026-12-26` | Coding Factory v3 Hardening, Live Bug-Fix Campaign & Multi-Run Validation (`N = 11`) | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-017> |
 
 ---
 
@@ -156,3 +157,11 @@ Every entry below mirrors the verified empirical records published in `notebooks
 - **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-016`
 - **hypothesis**: Upgrading `deepwiki-rs` to schema `v1.1` with real `tree-sitter` CST extraction (Rust, Python, TypeScript/TSX, JavaScript/JSX, Go), SHA-256 content-addressed caching, always-recomputed cross-file relationship edges, atomic writes, and fail-closed MinIO pointer/archive verification ensures incremental updates match clean full rebuilds with zero dangling edges, recover cleanly from interrupted uploads, and drastically cut prompt context size versus full-repository baselines.
 - **key_metrics**: `{"deepwiki_rs_commit": "50fd66be7f4916ad972cd4cda87594c1afe89154", "factory_commit": "6f7197281c2d60e930774f7ceea88b14cdad9018", "schema_version": "1.1", "extractor_version": "tree-sitter-1.1", "synthetic_mutations_passed": "7/7", "real_repo_replays_passed": "2/2", "dangling_edges": 0, "context_slice_parity_pct": 100.0, "fastapi_autogen_team_speedup_incremental": 1.59, "fastapi_autogen_team_speedup_warm": 2.95, "factory_repo_files": 174, "factory_repo_symbols": 1700, "factory_repo_edges": 535, "factory_repo_speedup_incremental": 7.65, "factory_repo_speedup_warm": 10.7, "minio_recovery_unit_passed": "5/5", "minio_recovery_live_cluster_passed": "5/5", "sample_size": 16, "tokenizer": "chars_div_4_deterministic_estimate", "total_full_context_tokens": 3606296, "total_grep_baseline_tokens": 526501, "total_ast_slice_tokens": 9137, "aggregate_savings_vs_full_pct": 99.75, "aggregate_savings_vs_grep_pct": 98.26, "mean_savings_vs_full_pct": 99.54, "median_savings_vs_full_pct": 99.63, "mean_savings_vs_grep_pct": -24.37, "median_savings_vs_grep_pct": 92.78, "evidence_sha256": "335a21686a323d0fd65301cd1c52418e85c90f6cd36af9c0ef1bb813b1480a19"}`
+
+### `EXP-2026-017` — Coding Factory v3 Hardening, Live Bug-Fix Campaign & Multi-Run Validation (`N = 11`)
+- **date**: `2026-12-26`
+- **outcome**: `passed`
+- **related_rqs**: `RQ1, RQ3, RQ4`
+- **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-017`
+- **hypothesis**: Hardening `factory-poller` with Postgres-backed cursors and circuit breaking, hydrating air-gapped gVisor PVCs from presigned MinIO archives with warmed Rust/Python caches, enabling TDD self-repair, Swarm `[P]` splitting, HITL `/retry` + `/refine` directives, and CI auto-remediation sustains real multi-repo autonomous deliveries (`N >= 10`) while surfacing real operational failure modes honestly.
+- **key_metrics**: `{"factory_image_sha": "de2127cd33be3bb9e39d94fcb605f61a8fdaee46", "evidence_commit": "1134fbd104bc831f3627a79a13b0955384ac3e45", "evidence_sha256": "ce120e848103c2843ce253463b77b79199a1bedfb61c8cdfff2c25a85a83a01b", "delivered_runs_n": 11, "distinct_merged_prs": 9, "follow_up_same_pr_deliveries": 2, "rust_runs": 9, "python_runs": 2, "first_attempt_gvisor_passes": 10, "tdd_self_repair_passes": 1, "python_xdist_speedup_pct": 35.6, "swarm_peak_parallel_lanes": 2, "live_bugs_fixed_prs": [947, 948, 949, 950, 951], "hatchet_factory_completed": 13, "hatchet_factory_failed": 6, "hatchet_factory_completed_avg_sec": 271.1, "poller_events_total": 111, "litellm_shared_proxy_calls": 1592, "litellm_shared_proxy_total_tokens": 19086230, "litellm_shared_proxy_spend_usd": 0.0, "orphaned_pvc_from_chaos_rpc": 1, "keda_burst_scaled": false, "aud010_guest_uname": "4.19.0-gvisor", "host_kernel": "7.0.0-56-generic", "host_runtime_handler_observed": null, "fr008_ctrl02_status": "TESTED"}`

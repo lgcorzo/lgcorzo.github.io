@@ -214,6 +214,20 @@
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
   </rdf:Description>
+  <rdf:Description rdf:about="https://lgcorzo.github.io/kg/EXP-2026-017">
+    <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Experiment" />
+    <dg:nodeId>EXP-2026-017</dg:nodeId>
+    <rdfs:label>Coding Factory v3 Hardening, Live Bug-Fix Campaign &amp; Multi-Run Validation (`N = 11`)</rdfs:label>
+    <dg:verificationStatus>verified</dg:verificationStatus>
+    <dg:canonicalUrl>https://lgcorzo.github.io/notebooks.html#exp-2026-017</dg:canonicalUrl>
+    <dg:summary>Hardening `factory-poller` with Postgres-backed cursors and circuit breaking, hydrating air-gapped gVisor PVCs from presigned MinIO archives with warmed Rust/Python caches, enabling TDD self-repair, Swarm `[P]` splitting, HITL `/retry` + `/refine` directives, and CI auto-reme...</dg:summary>
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+  </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/RQ1">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#ResearchHypothesis" />
     <dg:nodeId>RQ1</dg:nodeId>
@@ -371,6 +385,7 @@
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/r2r" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-015" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-017" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -468,6 +483,7 @@
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/r2r" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-013" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-014" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-017" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/rust_CACD_autonomous_factory">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -496,6 +512,7 @@
     <dg:IMPLEMENTS rdf:resource="https://lgcorzo.github.io/kg/ADR-001" />
     <dg:IMPLEMENTS rdf:resource="https://lgcorzo.github.io/kg/ADR-008" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-017" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/semantica">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -627,6 +644,7 @@
     <dg:DEPLOYED_BY rdf:resource="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane" />
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-015" />
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
+    <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-017" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/svc/mlflow">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Service" />
