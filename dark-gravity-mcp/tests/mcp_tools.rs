@@ -132,7 +132,7 @@ async fn test_all_six_tools_and_read_only_guarantees() {
             .await
             .expect("get_experiments"),
     );
-    assert_eq!(exps["count"], 17);
+    assert_eq!(exps["count"], 18);
 
     // 6. get_metrics
     let metrics = parse_tool_json(
