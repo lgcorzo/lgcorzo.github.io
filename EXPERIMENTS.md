@@ -1,4 +1,4 @@
-# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-018`)
+# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-019`)
 
 **Human Notebook**: <https://lgcorzo.github.io/notebooks.html> · **Research Questions**: [RESEARCH.md](RESEARCH.md) · **Auditor Research Summary**: [docs/auditor/research.md](docs/auditor/research.md)
 
@@ -26,6 +26,7 @@ Every entry below mirrors the verified empirical records published in `notebooks
 | `EXP-2026-016` | `2026-12-25` | Incremental Tree-Sitter AST Semantic Equivalence, MinIO Fail-Closed Recovery & Full-Context Token Savings | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-016> |
 | `EXP-2026-017` | `2026-12-26` | Coding Factory v3 Hardening, Live Bug-Fix Campaign & Multi-Run Validation (`N = 11`) | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-017> |
 | `EXP-2026-018` | `2026-12-27` | Coding Factory v3 Durability, KEDA Multi-Replica Scaling, Live CRI `runsc` Attestation & FinOps Isolation | `passed` | `RQ1`, `RQ2`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-018> |
+| `EXP-2026-019` | `2026-12-27` | Semantica Active Episodic Memory, MinIO-First Durability, Continuous Causal DAG, SpecKit Isolation & Prometheus Observability | `passed` | `RQ1`, `RQ2`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-019> |
 
 ---
 
@@ -174,3 +175,11 @@ Every entry below mirrors the verified empirical records published in `notebooks
 - **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-018`
 - **hypothesis**: Externalizing Hatchet step outputs to MinIO with atomic Job `ownerReference` PVC cascade + hourly GC, adding a read-only Hatchet Postgres KEDA trigger, deploying a non-root read-only CRI attestor DaemonSet (`GET /v1/attest/sandboxes`), isolating LiteLLM spend behind a dedicated `dark-gravity-factory` virtual key with `x-vtags`, and bounding R2R graph search with a 5 s chunk-only fallback eliminates every operational gap documented in `EXP-2026-017`.
 - **key_metrics**: `{"wave1_factory_sha": "764ff9ab838b13a5797dfb4aa462ab5a63d93597", "wave2_3_factory_sha": "3c88ec451655680e0e1a5f3a6f493490c7401ca2", "evidence_commit": "0d20d14910bc9cdae569630b78c54f86060c066f", "evidence_sha256": "558f0647f80f9b591737226d42f9f215aaaccd42ac2d533ea277b7c19f1986bd", "hardening_prs": [953, 954], "test_a_chaos_pr": 305, "test_a_merged_sha": "da9e62681d8ec609334a8990b7e731681fd77e1c", "test_a_offline_tests": "45/45", "delivery_blocked_count": 0, "orphan_pvcs_remaining": 0, "keda_min_replicas": 1, "keda_peak_replicas": 2, "burst_issues_dispatched": 3, "burst_prs_merged": 2, "burst_failed_issue_307_reason": "concurrent_speckit_init_contention", "cri_attestation_before": "UNVERIFIED", "cri_attestation_after": "VERIFIED", "host_runtime_handler_observed": "runsc", "effective_runtime_is_gvisor": true, "attested_mission_prs": [308, 497], "litellm_factory_virtual_key_calls": 6, "litellm_excluded_default_calls": 297, "r2r_fallback_elapsed_sec": 5, "r2r_unhandled_hangs": 0}`
+
+### `EXP-2026-019` — Semantica Active Episodic Memory, MinIO-First Durability, Continuous Causal DAG, SpecKit Isolation & Prometheus Observability
+- **date**: `2026-12-27`
+- **outcome**: `passed`
+- **related_rqs**: `RQ1, RQ2, RQ3, RQ4`
+- **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-019`
+- **hypothesis**: Upgrading `svc:semantica` to a 3-tier MinIO-first durable store (`s3://semantica-provenance` + `2Gi` SQLite WAL crash buffer) with fixed Kafka Fetch v4/`ListOffsets v1` ingestion, exposing bounded active episodic memory (`GET /v1/memory/query`) and read-only MCP tool `query_semantica_memory`, enforcing real directed DAG continuity in `verify_provenance` embedded into PR bodies and `evidence/missions/`, fixing the Aethalgard `SEMANTICA_URL` fallback, isolating SpecKit CLI `init` per `mission_id`, and adding Prometheus scraping/alerts transforms Semantica from a write-only log into a live active-memory feedback loop.
+- **key_metrics**: `{"wave2_causal_dag_sha": "7d639ca62c02849a65fc94c8b0a71ccaedcf3875", "wave_b_active_memory_sha": "f0d2628e718af0e0df1881fd5624aff44032d6e3", "evidence_commit": "b74b557da9a22c7b71294341731938bc172f8c44", "evidence_sha256": "4667170e39d0670fd5b19deab023d192e28ebebee3501b81d0649a16ee6427cd", "hardening_prs": [956, 957], "semantica_manifest_pr": 162, "portal_alignment_pr": 106, "chaos_drill_1_wal_nodes": 1318, "chaos_drill_2_minio_bootstrapped_nodes": 1318, "chaos_drill_2_kafka_offsets": 6, "mission_309_pr": 310, "mission_309_merged_sha": "1049b36", "mission_309_edges": 5, "mission_311_pr": 312, "mission_311_merged_sha": "4a3ba009a27e32b25964e654009760d568255fd1", "worker_memory_hits_logged": 6, "mcp_tools_count": 18, "mcp_smoke_total_matched": 6, "active_edges_total": 10, "minio_exports_total": 7, "kafka_errors_total": 0, "minio_export_errors_total": 0, "memory_queries_total": 2, "memory_hits_total": 2, "prometheus_target_health": "up", "prometheus_firing_alerts": 0, "pre_pr_provenance_embedded": true, "dag_continuous": true, "orphan_sandbox_resources": 0}`

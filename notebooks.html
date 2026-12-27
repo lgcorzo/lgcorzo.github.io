@@ -73,6 +73,7 @@
         <h2>On this page</h2>
         <ol>
           <li><a href="#feature-009-verification">Agent Knowledge Management Remediation (<code>009</code>) Verification Summary</a></li>
+          <li><a href="#exp-2026-019">Semantica Active Episodic Memory, MinIO-First Durability, Continuous Causal DAG &amp; Prometheus Observability</a></li>
           <li><a href="#exp-2026-018">Coding Factory v3 Durability, KEDA Multi-Replica Scaling, Live CRI <code>runsc</code> Attestation &amp; FinOps Isolation</a></li>
           <li><a href="#exp-2026-017">Coding Factory v3 Hardening, Live Bug-Fix Campaign &amp; Multi-Run Validation (<code>N = 11</code>)</a></li>
           <li><a href="#exp-2026-016">Incremental Tree-Sitter AST Semantic Equivalence, MinIO Fail-Closed Recovery &amp; Full-Context Token Savings</a></li>
@@ -112,6 +113,12 @@
               </tr>
             </thead>
             <tbody>
+              <tr>
+                <td><a href="#exp-2026-019"><strong>EXP-2026-019</strong>: Semantica Active Episodic Memory, MinIO Durability &amp; Continuous Causal DAG</a></td>
+                <td>2026-12-27</td>
+                <td><span class="status-tag status-live-observed">Live observed</span></td>
+                <td>3-tier MinIO-first persistence (<code>1,318</code> nodes chaos-recovered via SQLite WAL &amp; cold MinIO auto-bootstrap) + Kafka Fetch v4/<code>ListOffsets v1</code> fix (<code>0</code> errors); live 6-phase continuous causal DAG embedded directly into PR <code>#312</code> &amp; <code>evidence/missions/</code> (<code>is_valid=true</code>, <code>dag_continuous=true</code>, <code>edge_count=4</code> pre-PR / <code>5</code> post-delivery); active episodic memory recalled live in <code>rustant-plan</code> (<code>memory_hits=6</code>, MCP tool <code>query_semantica_memory</code> returning <code>6</code> hits); Prometheus scraping <code>UP</code> with <code>4</code> inactive alerts &amp; <code>0</code> orphan sandboxes.</td>
+              </tr>
               <tr>
                 <td><a href="#exp-2026-018"><strong>EXP-2026-018</strong>: Coding Factory v3 Durability, KEDA Scaling, CRI Attestation &amp; FinOps Isolation</a></td>
                 <td>2026-12-27</td>
@@ -260,6 +267,37 @@
 <li><strong>Unified Portal, <code>RESEARCH.md</code> &amp; <code>EXPERIMENTS.md</code> (<code>SC-001</code>, <code>SC-004</code>)</strong>: Published <code>/start-here</code>, <code>/ai-agents</code>, explicit <code>RQ1</code>&ndash;<code>RQ4</code> research questions, 14 structured experiment logs (<code>EXP-2026-001</code>..<code>014</code>), 5 YAML-frontmatter AI Auditor docs, and 13 KPI entries with strict <code>UNMEASURED</code> (<code>baseline_pending</code>) enforcement.</li>
 <li><strong>Triple-Format Knowledge Graph</strong>: Generated <code>knowledge_graph.{json,graphml,rdf}</code> (<code>60</code> nodes, <code>170</code> edges, uppercase <code>dg:&lt;RELATION&gt;</code> predicates) in <code>~1.6 s</code> with verified node/edge equivalence across JSON-LD, GraphML 1.0, and RDF/XML.</li>
 <li><strong>Read-Only Rust MCP &amp; R2R v3 RAG</strong>: Built static distroless <code>dark-gravity-mcp</code> (<code>8.3 MiB</code>, 6 tools + 7 <code>dark-gravity://</code> resources, <code>&lt; 100 ms</code> p95 cached calls, <code>3/3</code> Rust tests passing) and verified 8-category R2R v3 GraphRAG sync (<code>40</code> documents in <code>dark-gravity-knowledge-base</code> via <code>raw_text</code> multipart).</li>
+</ul>
+</div>
+</div>
+</article>
+
+<article class="entry" id="exp-2026-019">
+<header class="entry-head">
+<div>
+<span class="font-mono">EXP-2026-019 · LIVE OBSERVED</span>
+<span class="font-mono">Dec 27, 2026</span>
+</div>
+<span class="chip font-mono">Active Memory · MinIO-First · Continuous DAG · Prometheus</span>
+</header>
+<h2 class="mt-5 text-2xl font-bold text-white">
+          Semantica Active Episodic Memory, MinIO-First Durability, Continuous Causal DAG, SpecKit Isolation &amp; Prometheus Observability
+        </h2>
+<p class="font-mono">
+          Evidence: <a class="text-accent underline" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/b74b557da9a22c7b71294341731938bc172f8c44/evidence/benchmarks/semantica-active-memory-dag-observability.json" rel="noopener noreferrer" target="_blank">Semantica Active Memory Benchmark JSON (<code>SHA-256: 4667170e...427cd</code>)</a> &middot; <a class="text-accent underline" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/956" rel="noopener noreferrer" target="_blank">PR #956 (<code>7d639ca6</code>)</a> &middot; <a class="text-accent underline" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/957" rel="noopener noreferrer" target="_blank">PR #957 (<code>f0d2628e</code>)</a> &middot; <a class="text-accent underline" href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/958" rel="noopener noreferrer" target="_blank">PR #958 (<code>b74b557d</code>)</a> &middot; <a class="text-accent underline" href="https://github.com/lgcorzo/semantica/pull/162" rel="noopener noreferrer" target="_blank">semantica#162</a> &middot; <a class="text-accent underline" href="https://github.com/lgcorzo/lgcorzo.github.io/pull/106" rel="noopener noreferrer" target="_blank">portal#106</a> &middot; Internal GitOps Control Plane
+</p>
+<div>
+<div>
+<h3 class="font-mono">1. What I wanted to verify</h3>
+<p>Close every durability and integration gap in <code>svc:semantica</code> while keeping <code>lgcorzo/semantica</code> upstream-clean (<code>MAINTAINED_FORK_PROFILE</code>, Option 3A): (a) guarantee zero-loss durability across pod deletion and cold empty-PVC rebuilds via MinIO (<code>s3://semantica-provenance</code>) + <code>2Gi</code> SQLite WAL crash buffer; (b) wire full 6-phase directed causal lineage and verify real parent-child DAG continuity prior to PR creation; (c) transform Semantica from a write-only log into an active episodic memory loop (<code>GET /v1/memory/query</code>, MCP <code>query_semantica_memory</code>, failure guardrails, and Aethalgard <code>SEMANTICA_URL</code> fallback); (d) isolate SpecKit CLI <code>init</code> per <code>mission_id</code>; and (e) monitor live health via Prometheus <code>ServiceMonitor</code> + <code>PrometheusRule</code>.</p>
+</div>
+<div>
+<h3 class="font-mono">2. Method &amp; Live Validation Results</h3>
+<p>Executed two chaos drills (<strong>Drill 1</strong> pod delete recovered <code>1,318</code> SQLite nodes, exact <code>6</code> partition offsets, <code>0</code> errors/duplicates; <strong>Drill 2</strong> cold empty DB auto-bootstrapped all <code>1,318</code> nodes &amp; <code>6</code> offsets from MinIO), followed by two real autonomous Rust missions targeting <code>src/interface/http/middleware.rs</code> in <code>lgcorzo/fastapi-autogen-team</code>:</p>
+<ul>
+<li><strong>Mission #309 &rarr; <a class="text-accent underline" href="https://github.com/lgcorzo/fastapi-autogen-team/pull/310" rel="noopener noreferrer" target="_blank">PR #310 (<code>1049b36</code>)</a></strong>: 5/5 CI green, <code>51</code> offline gVisor tests passed, live causal edges <code>0 &rarr; 5</code>, automatic MinIO exports <code>1 &rarr; 4</code>, <code>+11</code> Kafka <code>agent-thought</code> events (<code>0</code> errors).</li>
+<li><strong>Mission #311 &rarr; <a class="text-accent underline" href="https://github.com/lgcorzo/fastapi-autogen-team/pull/312" rel="noopener noreferrer" target="_blank">PR #312 (<code>4a3ba009</code>)</a></strong>: <code>factory-worker</code> live-recalled <code>memory_hits=6 total_matched=7</code> (supplying context fallback while R2R was transiently unreachable); MCP tool <code>query_semantica_memory</code> (<code>18</code> registered tools) returned <code>6</code> hits (top hit <code>exec-lgcorzo-fastapi-autogen-team-309</code>); PR body and <code>evidence/missions/lgcorzo-fastapi-autogen-team-311.md</code> embedded verified provenance (<code>is_valid=true</code>, <code>dag_continuous=true</code>, <code>edge_count=4</code> pre-PR / <code>5</code> post-delivery, <code>policy_violations=0</code>); <code>/metrics</code> moved <code>memory_queries_total: 0 &rarr; 2</code>, <code>memory_hits_total: 0 &rarr; 2</code>, <code>active_edges: 5 &rarr; 10</code>, <code>minio_exports_total: 4 &rarr; 7</code>, <code>kafka_errors_total=0</code>, <code>minio_export_errors_total=0</code>.</li>
+<li><strong>Observability &amp; Hygiene</strong>: Prometheus scrapes <code>serviceMonitor/monitoring/semantica/0</code> (<code>health="up"</code>, live <code>semantica_memory_hits_total=2</code>), <code>4</code> alert rules loaded and <code>inactive</code>, <code>0</code> orphan sandbox resources.</li>
 </ul>
 </div>
 </div>
