@@ -539,7 +539,7 @@
     <rdfs:label>semantica</rdfs:label>
     <dg:verificationStatus>verified</dg:verificationStatus>
     <dg:canonicalUrl>https://github.com/lgcorzo/semantica</dg:canonicalUrl>
-    <dg:summary>Semantic domain ontology and causal provenance engine consuming Kafka agent-thought streams and detecting cross-lane conflicts.</dg:summary>
+    <dg:summary>Semantic domain ontology and causal provenance engine; runtime svc:semantica consumes Kafka agent-thought streams, persists causal DAG + offsets to MinIO semantica-provenance (+ SQLite WAL buffer), and checks cross-lane Swarm conflicts (distinct from CI-generated static porta...</dg:summary>
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/kafka" />
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/minio" />
     <dg:DEPENDS_ON rdf:resource="https://lgcorzo.github.io/kg/svc/semantica" />
@@ -711,7 +711,7 @@
     <rdfs:label>Semantica-AGI</rdfs:label>
     <dg:verificationStatus>deployed</dg:verificationStatus>
     <dg:canonicalUrl>https://lgcorzo.github.io/docs/auditor/architecture.md</dg:canonicalUrl>
-    <dg:summary>Namespace `llm-apps` (knowledge_graph): Kafka agent-thought Stream + MinIO Provenance S3.</dg:summary>
+    <dg:summary>Namespace `llm-apps` (knowledge_graph): Kafka agent-thought Stream + MinIO semantica-provenance S3 + SQLite WAL Crash Buffer (Runtime Causal DAG; static portal KG is CI-generated).</dg:summary>
     <dg:DEPLOYED_BY rdf:resource="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/svc/vault">
