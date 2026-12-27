@@ -50,6 +50,55 @@ def load_offline_evidence(evidence_dir: pathlib.Path) -> dict[str, Any]:
     }
 
 
+def load_benchmark_summaries(benchmarks_dir: pathlib.Path | None) -> dict[str, Any]:
+    """Load machine-readable benchmark JSONs without fabricating unmeasured aggregates."""
+    summary: dict[str, Any] = {
+        "files_loaded": 0,
+        "experiment_ids": [],
+        "total_delivered_runs_n": 0,
+        "attested_runsc_missions": 0,
+    }
+    if not benchmarks_dir or not benchmarks_dir.is_dir():
+        return summary
+    for p in sorted(benchmarks_dir.glob("*.json")):
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(data, dict):
+            continue
+        summary["files_loaded"] += 1
+        exp_id = data.get("experiment_id")
+        if isinstance(exp_id, str) and exp_id:
+            summary["experiment_ids"].append(exp_id)
+        if isinstance(data.get("delivered_runs_n"), int):
+            summary["total_delivered_runs_n"] += data["delivered_runs_n"]
+        tests = data.get("tests")
+        if isinstance(tests, dict):
+            tc = tests.get("test_c_live_cri_runsc_attestation")
+            if isinstance(tc, dict):
+                attested = tc.get("attested_missions")
+                if isinstance(attested, list):
+                    summary["attested_runsc_missions"] += sum(
+                        1
+                        for m in attested
+                        if isinstance(m, dict)
+                        and m.get("host_runtime_handler_observed") == "runsc"
+                        and m.get("verification_status") == "VERIFIED"
+                    )
+    return summary
+
+
+def load_telemetry_snapshot(telemetry_path: pathlib.Path | None) -> dict[str, Any] | None:
+    """Load an optional sanitized telemetry JSON snapshot (non-secret aggregates only)."""
+    if not telemetry_path or not telemetry_path.is_file():
+        return None
+    data = json.loads(telemetry_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Telemetry snapshot {telemetry_path} must be a JSON object")
+    return data
+
+
 def fetch_github_sample_summary(owner: str = "lgcorzo", repo: str = "rust_CACD_autonomous_factory") -> dict[str, Any] | None:
     token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
     headers = {"Accept": "application/vnd.github+json"}
@@ -72,21 +121,37 @@ def build_metrics_snapshot(
     evidence_summary: dict[str, Any],
     github_sample: dict[str, Any] | None = None,
     *,
+    benchmark_summary: dict[str, Any] | None = None,
+    telemetry_snapshot: dict[str, Any] | None = None,
     generated_at: str | None = None,
 ) -> dict[str, Any]:
     ts = generated_at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     passed_recs = evidence_summary["non_mock_passed_records"]
     total_recs = evidence_summary["total_records"]
+    bench_note = ""
+    if benchmark_summary and benchmark_summary.get("files_loaded", 0) > 0:
+        bench_note = (
+            f" Benchmarks loaded: {benchmark_summary['files_loaded']} file(s)"
+            f" ({benchmark_summary['attested_runsc_missions']} live CRI runsc VERIFIED mission(s))."
+        )
+    telem_note = ""
+    if telemetry_snapshot and telemetry_snapshot.get("window"):
+        telem_note = f" Telemetry window: {telemetry_snapshot['window']}."
+    sources = [
+        "github_rest_api",
+        "evidence_records",
+        "verified_experiment_logs",
+    ]
+    if benchmark_summary and benchmark_summary.get("files_loaded", 0) > 0:
+        sources.append("benchmark_json_artifacts")
+    if telemetry_snapshot:
+        sources.append("sanitized_telemetry_snapshot")
 
     snapshot: dict[str, Any] = {
         "schema_version": "1.0",
         "generated_at": ts,
         "window": "rolling_30d_and_cumulative_evidence",
-        "collection_sources": [
-            "github_rest_api",
-            "evidence_records",
-            "verified_experiment_logs",
-        ],
+        "collection_sources": sources,
         "domains": {
             "development": [
                 {
@@ -123,15 +188,15 @@ def build_metrics_snapshot(
                     "notes": "UNMEASURED (baseline_pending): Architecture target is < 45 s and Hatchet crash resume measured 8.4 s (EXP-2026-006); multi-incident rolling remediation MTTR pending.",
                 },
                 {
-                    "metric_id": "development.deployment_frequency_per_week",
-                    "name": "Deployment Frequency",
+                    "metric_id": "development.pr_merge_delivery_rate_per_week",
+                    "name": "PR Merge / Delivery Rate",
                     "value": None,
-                    "unit": "per_week",
+                    "unit": "merges_per_week",
                     "window": "rolling_30d",
                     "measurement_status": "baseline_pending",
                     "collection_method": "github_api",
                     "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-                    "notes": "UNMEASURED (baseline_pending): Continuous weekly FluxCD tag and GitHub release counter pending multi-week automated collection.",
+                    "notes": "UNMEASURED (baseline_pending): Continuous weekly PR merge / delivery counter pending multi-week automated collection." + telem_note,
                 },
             ],
             "quality": [
@@ -218,7 +283,7 @@ def build_metrics_snapshot(
                     "measurement_status": "baseline_pending",
                     "collection_method": "evidence_records",
                     "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/tree/main/evidence/records",
-                    "notes": f"UNMEASURED (baseline_pending): Offline evidence check verified {passed_recs}/{total_recs} non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending.",
+                    "notes": f"UNMEASURED (baseline_pending): Offline evidence check verified {passed_recs}/{total_recs} non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending.{bench_note}",
                 },
                 {
                     "metric_id": "agents.hitl_approval_rate_pct",
@@ -296,6 +361,8 @@ def render_auditor_metrics_markdown(snapshot: dict[str, Any]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Collect Dark Gravity platform KPIs into data/metrics.json.")
     parser.add_argument("--offline-evidence", type=pathlib.Path, default=DEFAULT_EVIDENCE_DIR)
+    parser.add_argument("--benchmarks-dir", type=pathlib.Path, default=None, help="Optional directory of DOC-011-clean benchmark JSON artifacts")
+    parser.add_argument("--telemetry-json", type=pathlib.Path, default=None, help="Optional sanitized non-secret telemetry snapshot JSON")
     parser.add_argument("--github-live", action="store_true", help="Optionally sample GitHub API metadata")
     parser.add_argument("--out", type=pathlib.Path, default=DEFAULT_OUT)
     parser.add_argument("--refresh-auditor-metrics", action="store_true")
@@ -303,8 +370,16 @@ def main() -> int:
     args = parser.parse_args()
 
     evidence_summary = load_offline_evidence(args.offline_evidence)
+    benchmark_summary = load_benchmark_summaries(args.benchmarks_dir)
+    telemetry_snapshot = load_telemetry_snapshot(args.telemetry_json)
     gh_sample = fetch_github_sample_summary() if args.github_live else None
-    snapshot = build_metrics_snapshot(evidence_summary, gh_sample, generated_at=args.generated_at)
+    snapshot = build_metrics_snapshot(
+        evidence_summary,
+        gh_sample,
+        benchmark_summary=benchmark_summary,
+        telemetry_snapshot=telemetry_snapshot,
+        generated_at=args.generated_at,
+    )
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")

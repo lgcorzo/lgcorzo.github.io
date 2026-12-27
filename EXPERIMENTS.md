@@ -1,4 +1,4 @@
-# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-017`)
+# Dark Gravity — Structured Experiment Catalog (`EXP-2026-001` .. `EXP-2026-018`)
 
 **Human Notebook**: <https://lgcorzo.github.io/notebooks.html> · **Research Questions**: [RESEARCH.md](RESEARCH.md) · **Auditor Research Summary**: [docs/auditor/research.md](docs/auditor/research.md)
 
@@ -25,6 +25,7 @@ Every entry below mirrors the verified empirical records published in `notebooks
 | `EXP-2026-015` | `2026-12-25` | Dark Gravity Factory v3: Shared MinIO Workspaces, Incremental `deepwiki-rs` AST Chaining & Token Telemetry (Missions `#275` & `#286`) | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-015> |
 | `EXP-2026-016` | `2026-12-25` | Incremental Tree-Sitter AST Semantic Equivalence, MinIO Fail-Closed Recovery & Full-Context Token Savings | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-016> |
 | `EXP-2026-017` | `2026-12-26` | Coding Factory v3 Hardening, Live Bug-Fix Campaign & Multi-Run Validation (`N = 11`) | `passed` | `RQ1`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-017> |
+| `EXP-2026-018` | `2026-12-27` | Coding Factory v3 Durability, KEDA Multi-Replica Scaling, Live CRI `runsc` Attestation & FinOps Isolation | `passed` | `RQ1`, `RQ2`, `RQ3`, `RQ4` | <https://lgcorzo.github.io/notebooks.html#exp-2026-018> |
 
 ---
 
@@ -165,3 +166,11 @@ Every entry below mirrors the verified empirical records published in `notebooks
 - **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-017`
 - **hypothesis**: Hardening `factory-poller` with Postgres-backed cursors and circuit breaking, hydrating air-gapped gVisor PVCs from presigned MinIO archives with warmed Rust/Python caches, enabling TDD self-repair, Swarm `[P]` splitting, HITL `/retry` + `/refine` directives, and CI auto-remediation sustains real multi-repo autonomous deliveries (`N >= 10`) while surfacing real operational failure modes honestly.
 - **key_metrics**: `{"factory_image_sha": "de2127cd33be3bb9e39d94fcb605f61a8fdaee46", "evidence_commit": "1134fbd104bc831f3627a79a13b0955384ac3e45", "evidence_sha256": "ce120e848103c2843ce253463b77b79199a1bedfb61c8cdfff2c25a85a83a01b", "delivered_runs_n": 11, "distinct_merged_prs": 9, "follow_up_same_pr_deliveries": 2, "rust_runs": 9, "python_runs": 2, "first_attempt_gvisor_passes": 10, "tdd_self_repair_passes": 1, "python_xdist_speedup_pct": 35.6, "swarm_peak_parallel_lanes": 2, "live_bugs_fixed_prs": [947, 948, 949, 950, 951], "hatchet_factory_completed": 13, "hatchet_factory_failed": 6, "hatchet_factory_completed_avg_sec": 271.1, "poller_events_total": 111, "litellm_shared_proxy_calls": 1592, "litellm_shared_proxy_total_tokens": 19086230, "litellm_shared_proxy_spend_usd": 0.0, "orphaned_pvc_from_chaos_rpc": 1, "keda_burst_scaled": false, "aud010_guest_uname": "4.19.0-gvisor", "host_kernel": "7.0.0-56-generic", "host_runtime_handler_observed": null, "fr008_ctrl02_status": "TESTED"}`
+
+### `EXP-2026-018` — Coding Factory v3 Durability, KEDA Multi-Replica Scaling, Live CRI `runsc` Attestation & FinOps Isolation
+- **date**: `2026-12-27`
+- **outcome**: `passed`
+- **related_rqs**: `RQ1, RQ2, RQ3, RQ4`
+- **evidence_url**: `https://lgcorzo.github.io/notebooks.html#exp-2026-018`
+- **hypothesis**: Externalizing Hatchet step outputs to MinIO with atomic Job `ownerReference` PVC cascade + hourly GC, adding a read-only Hatchet Postgres KEDA trigger, deploying a non-root read-only CRI attestor DaemonSet (`GET /v1/attest/sandboxes`), isolating LiteLLM spend behind a dedicated `dark-gravity-factory` virtual key with `x-vtags`, and bounding R2R graph search with a 5 s chunk-only fallback eliminates every operational gap documented in `EXP-2026-017`.
+- **key_metrics**: `{"wave1_factory_sha": "764ff9ab838b13a5797dfb4aa462ab5a63d93597", "wave2_3_factory_sha": "3c88ec451655680e0e1a5f3a6f493490c7401ca2", "evidence_commit": "0d20d14910bc9cdae569630b78c54f86060c066f", "evidence_sha256": "558f0647f80f9b591737226d42f9f215aaaccd42ac2d533ea277b7c19f1986bd", "hardening_prs": [953, 954], "test_a_chaos_pr": 305, "test_a_merged_sha": "da9e62681d8ec609334a8990b7e731681fd77e1c", "test_a_offline_tests": "45/45", "delivery_blocked_count": 0, "orphan_pvcs_remaining": 0, "keda_min_replicas": 1, "keda_peak_replicas": 2, "burst_issues_dispatched": 3, "burst_prs_merged": 2, "burst_failed_issue_307_reason": "concurrent_speckit_init_contention", "cri_attestation_before": "UNVERIFIED", "cri_attestation_after": "VERIFIED", "host_runtime_handler_observed": "runsc", "effective_runtime_is_gvisor": true, "attested_mission_prs": [308, 497], "litellm_factory_virtual_key_calls": 6, "litellm_excluded_default_calls": 297, "r2r_fallback_elapsed_sec": 5, "r2r_unhandled_hangs": 0}`
