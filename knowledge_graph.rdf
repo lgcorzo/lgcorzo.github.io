@@ -244,6 +244,22 @@
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
     <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
   </rdf:Description>
+  <rdf:Description rdf:about="https://lgcorzo.github.io/kg/EXP-2026-019">
+    <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Experiment" />
+    <dg:nodeId>EXP-2026-019</dg:nodeId>
+    <rdfs:label>Semantica Active Episodic Memory, MinIO-First Durability, Continuous Causal DAG, SpecKit Isolation &amp; Prometheus Observability</rdfs:label>
+    <dg:verificationStatus>verified</dg:verificationStatus>
+    <dg:canonicalUrl>https://lgcorzo.github.io/notebooks.html#exp-2026-019</dg:canonicalUrl>
+    <dg:summary>Upgrading `svc:semantica` to a 3-tier MinIO-first durable store (`s3://semantica-provenance` + `2Gi` SQLite WAL crash buffer) with fixed Kafka Fetch v4/`ListOffsets v1` ingestion, exposing bounded active episodic memory (`GET /v1/memory/query`) and read-only MCP tool `query_s...</dg:summary>
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ2" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:MEASURES rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ1" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ2" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ3" />
+    <dg:VALIDATES_HYPOTHESIS rdf:resource="https://lgcorzo.github.io/kg/RQ4" />
+  </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/RQ1">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#ResearchHypothesis" />
     <dg:nodeId>RQ1</dg:nodeId>
@@ -403,6 +419,7 @@
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-017" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-018" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-019" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -532,6 +549,7 @@
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-017" />
     <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-018" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-019" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/repo/semantica">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Repository" />
@@ -665,6 +683,7 @@
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-016" />
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-017" />
     <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-018" />
+    <dg:INDEXES rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-019" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/svc/mlflow">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Service" />
@@ -713,6 +732,7 @@
     <dg:canonicalUrl>https://lgcorzo.github.io/docs/auditor/architecture.md</dg:canonicalUrl>
     <dg:summary>Namespace `llm-apps` (knowledge_graph): Kafka agent-thought Stream + MinIO semantica-provenance S3 + SQLite WAL Crash Buffer (Runtime Causal DAG; static portal KG is CI-generated).</dg:summary>
     <dg:DEPLOYED_BY rdf:resource="https://lgcorzo.github.io/kg/repo/internal-gitops-control-plane" />
+    <dg:PRODUCES_EVIDENCE rdf:resource="https://lgcorzo.github.io/kg/EXP-2026-019" />
   </rdf:Description>
   <rdf:Description rdf:about="https://lgcorzo.github.io/kg/svc/vault">
     <rdf:type rdf:resource="https://lgcorzo.github.io/ontology/dark-gravity#Service" />
