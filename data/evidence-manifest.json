@@ -70,7 +70,7 @@
       "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/021d8a42b51c977cace497653f6caaa8159649c7/crates/factory-cli/src/operator/mod.rs",
       "local_artifact": "data/ecosystem-registry.json",
       "sha256": "3e951f6ab0454f2350f24eedf75b9f7663ef17ecde8c6d13001c0b710e705b4c",
-      "local_sha256": "4fa0b889c99bd6572201d4ebb2dadbbac12106d0b416fc4258eaa00a0b55fe05",
+      "local_sha256": "229c2a18606b5833662ce6cf27b04e894ba7da9a7416e9bd7174b931fc628dbf",
       "reproduce_command": "cargo test -p factory-cli --test operator_integration_test",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877",
       "verification_scope": "Owner + CI",

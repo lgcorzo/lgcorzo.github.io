@@ -381,7 +381,7 @@
     <node id="repo:semantica">
       <data key="d_entity_type">Repository</data>
       <data key="d_label">semantica</data>
-      <data key="d_summary">Semantic domain ontology and causal provenance engine consuming Kafka agent-thought streams and detecting cross-lane conflicts.</data>
+      <data key="d_summary">Semantic domain ontology and causal provenance engine; runtime svc:semantica consumes Kafka agent-thought streams, persists causal DAG + offsets to MinIO semantica-provenance (+ SQLite WAL buffer), and checks cross-lane Swarm conflicts (distinct from CI-generated static porta...</data>
       <data key="d_verification_status">verified</data>
       <data key="d_canonical_url">https://github.com/lgcorzo/semantica</data>
       <data key="d_properties_json">{"direct_injection_target": true, "fork_profile": "MAINTAINED_FORK_PROFILE", "has_agents_md": true, "has_architecture_md": true, "has_manifest_md": true, "has_repositories_md": true, "is_fork": true, "primary_language": "Python", "tier": "maintained_fork", "upstream_repo": "Hawksight-AI/semantica", "visibility": "public"}</data>
@@ -509,10 +509,10 @@
     <node id="svc:semantica">
       <data key="d_entity_type">Service</data>
       <data key="d_label">Semantica-AGI</data>
-      <data key="d_summary">Namespace `llm-apps` (knowledge_graph): Kafka agent-thought Stream + MinIO Provenance S3.</data>
+      <data key="d_summary">Namespace `llm-apps` (knowledge_graph): Kafka agent-thought Stream + MinIO semantica-provenance S3 + SQLite WAL Crash Buffer (Runtime Causal DAG; static portal KG is CI-generated).</data>
       <data key="d_verification_status">deployed</data>
       <data key="d_canonical_url">https://lgcorzo.github.io/docs/auditor/architecture.md</data>
-      <data key="d_properties_json">{"category": "knowledge_graph", "cluster_namespace": "llm-apps", "security_boundary": "Kafka agent-thought Stream + MinIO Provenance S3", "upstream_repo": "repo:semantica"}</data>
+      <data key="d_properties_json">{"category": "knowledge_graph", "cluster_namespace": "llm-apps", "security_boundary": "Kafka agent-thought Stream + MinIO semantica-provenance S3 + SQLite WAL Crash Buffer (Runtime Causal DAG; static portal KG is CI-generated)", "upstream_repo": "repo:semantica"}</data>
     </node>
     <node id="svc:vault">
       <data key="d_entity_type">Service</data>

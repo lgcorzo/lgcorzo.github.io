@@ -301,7 +301,7 @@
       "fork_profile": "MAINTAINED_FORK_PROFILE",
       "upstream_repo": "Hawksight-AI/semantica",
       "primary_language": "Python",
-      "role": "Semantic domain ontology and causal provenance engine consuming Kafka agent-thought streams and detecting cross-lane conflicts.",
+      "role": "Semantic domain ontology and causal provenance engine; runtime svc:semantica consumes Kafka agent-thought streams, persists causal DAG + offsets to MinIO semantica-provenance (+ SQLite WAL buffer), and checks cross-lane Swarm conflicts (distinct from CI-generated static portal knowledge_graph.{json,graphml,rdf}).",
       "canonical_url": "https://github.com/lgcorzo/semantica",
       "has_agents_md": true,
       "has_architecture_md": true,
@@ -594,7 +594,7 @@
       "category": "knowledge_graph",
       "cluster_namespace": "llm-apps",
       "upstream_repo": "repo:semantica",
-      "security_boundary": "Kafka agent-thought Stream + MinIO Provenance S3"
+      "security_boundary": "Kafka agent-thought Stream + MinIO semantica-provenance S3 + SQLite WAL Crash Buffer (Runtime Causal DAG; static portal KG is CI-generated)"
     },
     {
       "id": "svc:openziti",
