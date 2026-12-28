@@ -81,7 +81,7 @@ def test_index_reconciles_credibility_items() -> None:
     assert "2026-11-10" not in text
     assert "10 original source repositories + 54 maintained forks" not in text
     assert "2026-12-28" in text
-    assert "0a191808" in text
+    assert "0f122f4b" in text
     assert "f62fa922" in text
     assert "Resource-Constrained Autonomous Engineering" in text
     assert "diag-mission-1794303600-1794303618" in text
