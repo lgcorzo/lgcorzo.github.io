@@ -175,7 +175,7 @@
         <h2>How are the 41 active forks categorized?</h2>
         <p>
           The 41 active forks fall into five functional groups. Earlier references mentioned &ldquo;38 MinIO forks&rdquo;;
-          in reality, 17 are small Go utility libraries (SIMD acceleration, hashing, streaming parsers) and 10 are storage
+          in reality, 17 are small Go utility libraries (SIMD acceleration, hashing, streaming parsers) and 9 are active storage
           platform components.
         </p>
 
@@ -223,7 +223,7 @@
         </div>
 
         <div class="card" style="margin: 1.5rem 0;">
-          <h3>Storage platform (10 repositories)</h3>
+          <h3>Storage platform (9 active repositories)</h3>
           <p>Self-hosted S3-compatible storage and its tools.</p>
           <div class="table-container">
             <table>
@@ -236,7 +236,6 @@
               <tbody>
                   <tr><td><a href="https://github.com/lgcorzo/operator"><code>operator</code></a></td><td>Hardened Kubernetes Operator automating in-cluster sovereign S3 storage deployment and lifecycle for Dark Grav</td></tr>
                   <tr><td><a href="https://github.com/lgcorzo/mc"><code>mc</code></a></td><td>MinIO Client (mc) utility independently maintained for CI/CD bucket mirroring, checkpoint archiving, and S3 pe</td></tr>
-                  <tr><td><a href="https://github.com/lgcorzo/kes"><code>kes</code></a></td><td>Key Encryption Server providing hardware-backed zero-trust authenticated encryption at rest for sensitive mode</td></tr>
                   <tr><td><a href="https://github.com/lgcorzo/directpv"><code>directpv</code></a></td><td>Kubernetes CSI direct-attached NVMe storage driver independently maintained for high-throughput pipeline execu</td></tr>
                   <tr><td><a href="https://github.com/lgcorzo/warp"><code>warp</code></a></td><td>S3 IOPS and latency stress-testing tool validating storage SLA gates before Dark Gravity deployments</td></tr>
                   <tr><td><a href="https://github.com/lgcorzo/sidekick"><code>sidekick</code></a></td><td>High-performance sidecar load balancer optimizing S3 traffic distribution across sovereign storage pods</td></tr>
@@ -247,6 +246,9 @@
               </tbody>
             </table>
           </div>
+          <p class="note" style="margin-top: 0.75rem;">
+            <strong>Archived fork (excluded from the 41 active count):</strong> <a href="https://github.com/lgcorzo/kes"><code>kes</code></a> (<code>FROZEN_READONLY</code>) is retained read-only as part of the 2 archived public repositories (<code>kes</code> [fork] and <code>devops_job_shop_scheduling</code> [original]), keeping the canonical total at <strong>65 public repositories</strong> (<code>4 + 5 + 9 + 17 + 6 = 41</code> active forks).
+          </p>
         </div>
 
         <div class="card" style="margin: 1.5rem 0;">
