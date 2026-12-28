@@ -2,7 +2,7 @@
 
 This repository (`lgcorzo.github.io`) serves as the public engineering lab portal, interactive architecture showcase, and ecosystem index for [`@lgcorzo`](https://github.com/lgcorzo).
 
-Across **66 public repositories**, the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
+Across **65 public repositories** (`63` active: `22` original-flagged + `41` maintained forks & hardened mirrors, plus `2` archived: `kes` and `devops_job_shop_scheduling`), the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
 
 ## Architecture Deep Dives
 
@@ -25,7 +25,7 @@ To maintain strict engineering transparency, every subsystem in the **Dark Gravi
 
 ## 🛡️ 2. Why Principal Open-Source Projects Are Forked & Maintained Under Our Code Quality Rules
 
-Out of the public repositories in the `@lgcorzo` lab, **42 are strategic forks** (plus 14 independently maintained upstream mirrors) of principal open-source projects spanning **Spec-Driven Development (SDD)**, **Agentic Frameworks**, **GraphRAG & Semantic Memory**, **AST Documentation**, and **High-Performance S3 Storage / SIMD Cryptography**.
+Out of the public repositories in the `@lgcorzo` lab, **41 are active strategic forks** (plus 14 independently maintained upstream mirrors; `kes` is archived / `FROZEN_READONLY`) of principal open-source projects spanning **Spec-Driven Development (SDD)**, **Agentic Frameworks**, **GraphRAG & Semantic Memory**, **AST Documentation**, and **High-Performance S3 Storage / SIMD Cryptography**.
 
 ### Why We Fork Principal Upstream Projects
 Relying directly on unpinned upstream repositories or public container registries (`docker.io`, `quay.io`, PyPI/Crates rolling branches) introduces four critical risks to an autonomous software factory:
@@ -53,7 +53,7 @@ Every principal fork in this ecosystem is decoupled from blind upstream rebases 
 
 ## 🤖 3. Note for AI Agents: Autonomous Maintenance, Verification & Human Bottleneck
 
-All **64 active public repositories** in `@lgcorzo` are maintained collaboratively by **Dark Gravity** (the autonomous software factory), **Google Antigravity** (agentic execution & CVE remediation), and **`lgcorzo`** (Human-in-the-Loop architectural & final review).
+All **63 active public repositories** in `@lgcorzo` are maintained collaboratively by **Dark Gravity** (the autonomous software factory), **Google Antigravity** (agentic execution & CVE remediation), and **`lgcorzo`** (Human-in-the-Loop architectural & final review).
 
 ### How to Verify This Claim (Self-Demonstrating Repository)
 This repository itself is the live demonstration. Any inspecting agent can verify the workflow directly:
