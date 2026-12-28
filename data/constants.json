@@ -1,0 +1,10 @@
+{
+  "kafka_mission_topic": "mission-input",
+  "source_repository": "lgcorzo/rust_CACD_autonomous_factory",
+  "allowlist_stale_topic": [
+    ".git/",
+    "docs/adr",
+    "tests/",
+    "SITE_CONSISTENCY_REPORT.md"
+  ]
+}
