@@ -53,7 +53,7 @@
       <section class="hero">
         <h1>Fork policy: why the lab forks open-source projects</h1>
         <p class="lede">
-          Out of 65 public repositories across the lab (22 active original-flagged + 42 independently maintained forks &amp; hardened mirrors, reconciled 2026-12-06), 42 are maintained as independent open-source forks or hardened mirrors. A <strong>hardened mirror</strong> is an upstream-derived repository detached from GitHub's fork graph (<code>isFork: false</code>, e.g., MinIO storage components) to enforce independent branch protection, security patching, and supply-chain pinning. Here is why I maintain them, the five rules that govern them, and the complete catalog grouped by purpose.
+          Out of 65 public repositories across the lab (63 active: 22 active original-flagged + 41 active maintained forks &amp; hardened mirrors, plus 2 archived, reconciled 2026-12-28), 41 active repositories are maintained as independent open-source forks or hardened mirrors. A <strong>hardened mirror</strong> is an upstream-derived repository detached from GitHub's fork graph (<code>isFork: false</code>, e.g., MinIO storage components) to enforce independent branch protection, security patching, and supply-chain pinning. Here is why I maintain them, the five rules that govern them, and the complete catalog grouped by purpose.
         </p>
         <div class="minute">
           <h2>In one minute</h2>
@@ -61,7 +61,7 @@
             <li>Forks protect autonomous agent workflows from unexpected upstream API breaks and schema changes.</li>
             <li>Security updates are triaged and patched autonomously through GitHub Project 6 and Google Antigravity.</li>
             <li>Every fork enforces five quality gates: branch protection, zero-warning linters, SHA-256 digest pinning, human review on upstream rebases, and CVE scanning.</li>
-            <li>17 of the 42 forks are low-level Go libraries (SIMD acceleration, hashing) needed by the sovereign S3 storage tier.</li>
+            <li>17 of the 41 active forks are low-level Go libraries (SIMD acceleration, hashing) needed by the sovereign S3 storage tier.</li>
           </ul>
         </div>
       </section>
@@ -71,7 +71,7 @@
         <ol>
           <li><a href="#why">Why fork instead of using upstream packages directly?</a></li>
           <li><a href="#rules">What five rules govern every fork?</a></li>
-          <li><a href="#groups">How are the 42 forks categorized?</a></li>
+          <li><a href="#groups">How are the 41 active forks categorized?</a></li>
           <li><a href="#security">How is dependency security verified?</a></li>
         </ol>
       </nav>
@@ -123,7 +123,7 @@
       <section id="rules">
         <h2>What five rules govern every fork?</h2>
         <p>
-          Each of the 42 forks must satisfy five strict engineering standards. No fork is exempt.
+          Each of the 41 active forks must satisfy five strict engineering standards. No fork is exempt.
         </p>
         <div class="table-container">
           <table>
@@ -172,9 +172,9 @@
       </section>
 
       <section id="groups">
-        <h2>How are the 42 forks categorized?</h2>
+        <h2>How are the 41 active forks categorized?</h2>
         <p>
-          The 42 forks fall into five functional groups. Earlier references mentioned &ldquo;38 MinIO forks&rdquo;;
+          The 41 active forks fall into five functional groups. Earlier references mentioned &ldquo;38 MinIO forks&rdquo;;
           in reality, 17 are small Go utility libraries (SIMD acceleration, hashing, streaming parsers) and 10 are storage
           platform components.
         </p>

@@ -71,7 +71,7 @@
           <ul>
             <li><strong>What it solves:</strong> Automates GitHub issue-to-PR delivery under strict memory/compute bounds (<code>31 GiB</code> single-node lab) using sandboxed execution and durable checkpoints.</li>
             <li><strong>What is proven today:</strong> <code>Live observed</code> 5-step Hatchet mission runs, <code>gVisor</code> (<code>runsc</code>) isolation, and <code>CI tested</code> adversarial SAST &amp; read-only Rust MCP server (<a href="../evidence.html">Evidence &amp; Assurance</a>).</li>
-            <li><strong>What is not claimed:</strong> No third-party certification, no autonomous merges to <code>main</code> (Vertex 4 HITL enforced; see <code>F005</code>), no demonstrated autonomous management of all 66 repositories yet (the 5 portfolio waves are a <code>Designed</code> rollout model), and 3 fleet-wide KPIs remain <code>UNMEASURED</code> (10 KPIs have scoped <code>partial</code> observations).</li>
+            <li><strong>What is not claimed:</strong> No third-party certification, no autonomous merges to <code>main</code> (Vertex 4 HITL enforced; see <code>F005</code>), no demonstrated autonomous management of all 65 public repositories yet (the 5 portfolio waves are a <code>Designed</code> rollout model), and 3 fleet-wide KPIs remain <code>UNMEASURED</code> (10 KPIs have scoped <code>partial</code> observations).</li>
           </ul>
         </div>
         <p>
@@ -88,7 +88,7 @@
           <div class="card">
             <h3>Core Rust Orchestrator</h3>
             <p>
-              <code>rust_CACD_autonomous_factory</code> (v0.3.4) implements 5 Rust Edition 2024 Onion crates (<code>factory-core</code>, <code>factory-application</code>, <code>factory-infrastructure</code>, <code>factory-mcp-server</code>, <code>factory-cli</code>), running five Hatchet steps backed by CloudNativePG state checkpoints.
+              <code>rust_CACD_autonomous_factory</code> (v0.3.5) implements 5 Rust Onion crates (<code>factory-core</code>, <code>factory-application</code>, <code>factory-infrastructure</code>, <code>factory-mcp-server</code>, <code>factory-cli</code>), running five Hatchet steps backed by CloudNativePG state checkpoints.
             </p>
             <p><a href="../architecture.html">Deep architecture walkthrough &rarr;</a></p>
           </div>
@@ -112,7 +112,7 @@
       <section id="repository-map">
         <h2>3. Repository Map &amp; Fork Policy</h2>
         <p>
-          The portfolio holds <strong>65 public repositories</strong> (<code>23</code> original + <code>43</code> forks) = <strong>64 active public</strong> (<code>22</code> active original + <strong>42 active maintained forks &amp; hardened mirrors</strong> under <code>MAINTAINED_FORK_PROFILE</code>) + <strong>2 archived public</strong> (<code>lgcorzo/kes</code> [fork, <code>FROZEN_READONLY</code>] and <code>lgcorzo/devops_job_shop_scheduling</code> [original]), verified via GitHub API on 2026-12-07. Reconciled with <code>69</code> historical total (<code>EXP-2026-011</code>) and <code>72</code> Spec <code>004</code> inventory (<code>66</code> public + <code>6</code> private anonymized under <code>DOC-011</code>).
+          The portfolio holds <strong>65 public repositories</strong> = <strong>63 active public</strong> (<code>22</code> active original-flagged + <strong>41 active maintained forks &amp; hardened mirrors</strong> under <code>MAINTAINED_FORK_PROFILE</code>) + <strong>2 archived public</strong> (<code>lgcorzo/kes</code> [fork, <code>FROZEN_READONLY</code>] and <code>lgcorzo/devops_job_shop_scheduling</code> [original]), verified via GitHub API on 2026-12-28. Reconciled with <code>69</code> historical total (<code>EXP-2026-011</code>) and <code>71</code> accessible inventory (<code>65</code> public + <code>6</code> private anonymized under <code>DOC-011</code>).
         </p>
         <div class="table-container">
           <table>
