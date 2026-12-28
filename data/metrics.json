@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-05T13:35:00Z",
-  "window": "rolling_30d_and_cumulative_evidence",
+  "generated_at": "2026-12-28T18:54:00Z",
+  "window": "rolling_30d_and_exp_2026_016_to_019",
   "collection_sources": [
     "github_rest_api",
     "evidence_records",
@@ -159,5 +159,32 @@
         "notes": "Live observed on lab Kubernetes Hatchet OLAP (2026-11-06 to 2026-12-05): 43 / 115 runs (37.4%) reached Stage 5 factory-deliver (72 CANCELLED by upstream sandbox/validation gates). 5-step funnel: rustant-plan (101) -> zeroclaw-execute (62) -> zeroclaw-validate (44) -> rustant-review (43) -> factory-deliver (43)."
       }
     ]
-  }
+  },
+  "recent_evidence_benchmarks": [
+    {
+      "experiment_id": "EXP-2026-019",
+      "date": "2026-12-27",
+      "artifact": "evidence/benchmarks/semantica-active-memory-dag-observability.json"
+    },
+    {
+      "experiment_id": "EXP-2026-018",
+      "date": "2026-12-27",
+      "artifact": "evidence/benchmarks/coding-factory-v3-resilience-scale-attestation.json"
+    },
+    {
+      "experiment_id": "EXP-2026-017",
+      "date": "2026-12-27",
+      "artifact": "evidence/benchmarks/coding-factory-v3-multi-run-validation.json"
+    },
+    {
+      "experiment_id": "EXP-2026-016",
+      "date": "2026-12-26",
+      "artifact": "evidence/benchmarks/minio-ast-recovery.json"
+    },
+    {
+      "experiment_id": "EXP-2026-016",
+      "date": "2026-12-26",
+      "artifact": "evidence/benchmarks/incremental-ast-equivalence.json"
+    }
+  ]
 }
