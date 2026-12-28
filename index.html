@@ -9,14 +9,14 @@
   <meta property="og:site_name" content="Dark Gravity Lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dark Gravity — Autonomous Portfolio Engineering">
-  <meta property="og:description" content="Applied experiment in Autonomous Portfolio Engineering across 66 public repositories. AI agents operate. Sandboxes contain. Evidence proves. Humans govern.">
+  <meta property="og:description" content="Applied experiment in Autonomous Portfolio Engineering across 65 public repositories. AI agents operate. Sandboxes contain. Evidence proves. Humans govern.">
   <meta property="og:url" content="https://lgcorzo.github.io/">
   <meta property="og:image" content="https://lgcorzo.github.io/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dark Gravity — Autonomous Portfolio Engineering">
-  <meta name="twitter:description" content="Applied experiment in Autonomous Portfolio Engineering across 66 public repositories. AI agents operate. Sandboxes contain. Evidence proves. Humans govern.">
+  <meta name="twitter:description" content="Applied experiment in Autonomous Portfolio Engineering across 65 public repositories. AI agents operate. Sandboxes contain. Evidence proves. Humans govern.">
   <meta name="twitter:image" content="https://lgcorzo.github.io/assets/og-image.png">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2300f0ff' d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
@@ -57,7 +57,7 @@
           <li><a href="architecture.html" class="nav-link">Architecture</a></li>
           <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
-          <li><a href="fork-policy.html" class="nav-link" title="Dependency governance: 42 independently maintained forks & hardened mirrors">Fork policy</a></li>
+          <li><a href="fork-policy.html" class="nav-link" title="Dependency governance: 41 independently maintained forks & hardened mirrors">Fork policy</a></li>
           <li><a href="metrics.html" class="nav-link" title="Development, Quality, Security &amp; Agents KPIs">Metrics</a></li>
           <li><a href="notebooks.html" class="nav-link">Lab notebook</a></li>
           <li><a href="https://github.com/lgcorzo" class="nav-link" title="GitHub profile and ecosystem overview (@lgcorzo)">GitHub Overview</a></li>
@@ -87,7 +87,7 @@
 
         <!--CANONICAL:STATUS_LINE-->
         <p class="status-line" style="margin-top: 1.25rem;">
-          <strong>Honest status (checked 2026-12-18):</strong> Experimental system &middot; Personal research lab &middot; No third-party certification (EU AI Act, SOC 2 or other) is claimed. Latest release is <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.5"><code>v0.3.5</code></a> (tag commit <code>0a191808</code>); active <code>main</code> is at <code>6454b2fb</code>. The <strong>5-phase durable mission pipeline</strong> has executed end-to-end on the lab cluster, while multi-node chaos drills and soak tests remain <code>Designed</code>.
+          <strong>Honest status (checked 2026-12-28):</strong> Experimental system &middot; Personal research lab &middot; No third-party certification (EU AI Act, SOC 2 or other) is claimed. Latest release is <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.5"><code>v0.3.5</code></a> (tag commit <code>0a191808</code>); active <code>main</code> is at <code>28e8d59c</code>. The <strong>5-phase durable mission pipeline</strong> has executed end-to-end on the lab cluster, while multi-node chaos drills and soak tests remain <code>Designed</code>.
         </p>
 <!--/CANONICAL:STATUS_LINE-->
       </section>
@@ -107,7 +107,7 @@
       <section id="portfolio-waves" aria-labelledby="waves-heading">
         <h2 id="waves-heading">Portfolio-Scale Execution: 5 Sequential Waves &amp; Guardrails</h2>
         <p>
-          To prevent dependency drift, cluster contention, and unreviewed parallel churn across <strong>66 public repositories</strong>, Dark Gravity organizes the portfolio into 5 prioritized rollout waves (Spec 004 — <code>Designed</code> / experimental portfolio model; task-level execution waves within a mission are implemented in Rust via <code>partition_execution_waves()</code>, while end-to-end autonomous management of all 66 repositories remains experimental):
+          To prevent dependency drift, cluster contention, and unreviewed parallel churn across <strong>65 public repositories</strong>, Dark Gravity organizes the portfolio into 5 prioritized rollout waves (Spec 004 — <code>Designed</code> / experimental portfolio model; task-level execution waves within a mission are implemented in Rust via <code>partition_execution_waves()</code>, while end-to-end autonomous management of all 66 repositories remains experimental):
         </p>
         <div class="callout">
           <ul>
@@ -184,7 +184,7 @@
             </thead>
             <tbody>
               <tr data-verification-row="true">
-                <td><strong>66 public repositories</strong></td>
+                <td><strong>65 public repositories</strong></td>
                 <td>
                   <span class="verification-method"><code>gh repo list lgcorzo --limit 100 --json name,isFork,visibility | jq 'length'</code></span>;
                   <span class="verification-method"><code>python3 scripts/check_public_claims.py</code> in <code>lgcorzo.github.io</code></span>;
@@ -192,7 +192,7 @@
                 </td>
               </tr>
               <tr data-verification-row="true">
-                <td><strong>42 independently maintained forks &amp; hardened mirrors</strong></td>
+                <td><strong>41 independently maintained forks &amp; hardened mirrors</strong></td>
                 <td>
                   <span class="verification-method"><code>jq '.repository_statistics.maintained_forks' data/canonical-claims.json</code></span>;
                   <span class="verification-method"><a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/data/canonical-claims.json"><code>lgcorzo/lgcorzo.github.io/data/canonical-claims.json</code></a></span>;
@@ -270,9 +270,9 @@
 
       <section id="works-today">
         <!--CANONICAL:CAPABILITIES-->
-        <h2>What Works Today (Checked 2026-12-18)</h2>
+        <h2>What Works Today (Checked 2026-12-28)</h2>
         <p>
-          Reconciled against release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.5"><code>v0.3.5</code></a> (<code>0a191808</code>) and current <code>main</code> (<code>6454b2fb</code>). Full SHA-256 cards live on <a href="evidence.html">Evidence &amp; Assurance</a>.
+          Reconciled against release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.5"><code>v0.3.5</code></a> (<code>0a191808</code>) and current <code>main</code> (<code>28e8d59c</code>). Full SHA-256 cards live on <a href="evidence.html">Evidence &amp; Assurance</a>.
         </p>
         <div class="table-container">
           <table>
@@ -342,7 +342,7 @@
         <h2>Which projects are there?</h2>
         <!--CANONICAL:INVENTORY-->
         <p>
-          The ecosystem comprises <strong>66 public repositories</strong> on GitHub (<strong>23 original</strong> source repositories + <strong>42 maintained</strong> open-source forks; historical EXP-2026-011/012 audits also included 3 private/archived repositories = 69 total), reconciled on <code>2026-12-18</code>:
+          The ecosystem comprises <strong>65 public repositories</strong> on GitHub (<strong>23 original</strong> source repositories + <strong>41 maintained</strong> open-source forks; historical EXP-2026-011/012 audits also included 4 private/archived repositories = 69 total), reconciled on <code>2026-12-28</code>:
         </p>
 <!--/CANONICAL:INVENTORY-->
         <div class="grid-2">
@@ -372,7 +372,7 @@
           <div class="card">
             <h3>Open-Source Governance</h3>
             <p>
-              I maintain <strong>42 independently maintained forks &amp; hardened mirrors</strong> to guarantee <abbr title="Spec-Driven Development">SDD</abbr> interface stability, zero-warning linter gates, and automated security patching.
+              I maintain <strong>41 independently maintained forks &amp; hardened mirrors</strong> to guarantee <abbr title="Spec-Driven Development">SDD</abbr> interface stability, zero-warning linter gates, and automated security patching.
               Read the full rationale on the <a href="fork-policy.html">Fork policy</a> page or inspect all repositories on <a href="https://github.com/lgcorzo?tab=repositories">GitHub</a>.
             </p>
           </div>

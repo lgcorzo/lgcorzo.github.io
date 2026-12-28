@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-12-18",
+  "as_of_date": "2026-12-28",
   "source_repository": {
     "repository": "lgcorzo/rust_CACD_autonomous_factory",
     "branch": "main",
     "release_tag": "v0.3.5",
     "release_commit_sha": "0a1918081ac6307051aee73ffadddb372e032db8",
-    "commit_sha": "6454b2fb",
+    "commit_sha": "28e8d59c747a",
     "audit_directory": "docs/audit"
   },
   "sandbox_profiles": {
@@ -29,25 +29,25 @@
     "independently_verified": "Reproduced and signed off by an independent third party (none currently claimed)."
   },
   "repository_statistics": {
-    "public_repositories_total": 66,
-    "active_public_repositories": 64,
+    "public_repositories_total": 65,
+    "active_public_repositories": 63,
     "original_repositories": 23,
     "active_original_repositories": 22,
-    "maintained_forks": 42,
-    "total_public_forks": 43,
+    "maintained_forks": 41,
+    "total_public_forks": 42,
     "fork_category_counts": {
       "agent_and_spec_tooling": 4,
-      "memory_documentation_and_gateway": 5,
+      "memory_documentation_and_gateway": 4,
       "storage_platform": 10,
       "go_libraries": 17,
       "experiments_and_learning": 6
     },
     "historical_portfolio_total_with_private_and_archived": 69,
-    "definition": "66 total public GitHub repositories (23 original + 43 forks) = 64 active public (22 active original + 42 active maintained forks) + 2 archived public (lgcorzo/kes [fork, FROZEN_READONLY] and lgcorzo/devops_job_shop_scheduling [original]), verified via GitHub API on 2026-12-07. Historical EXP-2026-011/012 audits also referenced 69 total.",
+    "definition": "65 total public GitHub repositories (23 original-flagged + 42 forks) = 63 active public (22 active original-flagged + 41 active maintained forks) + 2 archived public (lgcorzo/kes [fork, FROZEN_READONLY] and lgcorzo/devops_job_shop_scheduling [original]), verified via GitHub API on 2026-12-28. Historical EXP-2026-011/012 audits also referenced 69 total.",
     "source_command": "gh repo list lgcorzo --limit 100 --json name,isFork,isArchived,isPrivate",
     "derived_repositories": 15,
     "archived_public_repositories": 2,
-    "public_repositories_including_archived": 66
+    "public_repositories_including_archived": 65
   },
   "canonical_facts": [
     {

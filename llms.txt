@@ -9,7 +9,7 @@
 - **Isolation**: `gVisor` (`runsc`) container sandboxing; micro-sandbox (`30Mi` RAM / `250m` CPU) and compilation sandbox (`512Mi` RAM / `500m` CPU).
 - **Human-in-the-Loop (HITL)**: Agents never auto-merge to `main`.
 - **Compliance**: Aligned with / informed by EU AI Act, SOC 2, and ISO/IEC 42010; **no third-party certification is claimed**.
-- **Portfolio**: 64 active public repositories (22 non-fork [7 original + 15 derived] + 42 maintained forks) + 2 archived public repositories (`66` public total).
+- **Portfolio**: 64 active public repositories (22 non-fork [7 original + 15 derived] + 41 maintained forks) + 2 archived public repositories (`66` public total).
 
 ## Key Pages
 - [Home](https://lgcorzo.github.io/)
