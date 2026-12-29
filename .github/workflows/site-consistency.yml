@@ -64,8 +64,11 @@ jobs:
         with:
           workspaces: dark-gravity-mcp
 
-      - name: Run cargo test for dark-gravity-mcp
-        run: cargo test --manifest-path dark-gravity-mcp/Cargo.toml
+      - name: Run cargo fmt, clippy, and test for dark-gravity-mcp
+        run: |
+          cargo fmt --manifest-path dark-gravity-mcp/Cargo.toml --check
+          cargo clippy --manifest-path dark-gravity-mcp/Cargo.toml --all-targets -- -D warnings
+          cargo test --manifest-path dark-gravity-mcp/Cargo.toml
 
   strict-consistency-report:
     name: Strict Consistency Check & Evidence SHA Audit (Report)

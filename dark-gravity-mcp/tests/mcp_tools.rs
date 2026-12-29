@@ -61,7 +61,12 @@ async fn test_all_six_tools_and_read_only_guarantees() {
     );
     assert_eq!(global_arch["schema_version"], "1.0");
     assert_eq!(global_arch["onion_crates"].as_array().unwrap().len(), 5);
-    assert!(global_arch["diagram_mermaid"].as_str().unwrap().contains("flowchart"));
+    assert!(
+        global_arch["diagram_mermaid"]
+            .as_str()
+            .unwrap()
+            .contains("flowchart")
+    );
 
     let scoped_arch = parse_tool_json(
         server
@@ -86,7 +91,9 @@ async fn test_all_six_tools_and_read_only_guarantees() {
     // 2. get_research
     let research = parse_tool_json(
         server
-            .get_research(Parameters(GetResearchRequest { rq_id: Some("RQ1".to_string()) }))
+            .get_research(Parameters(GetResearchRequest {
+                rq_id: Some("RQ1".to_string()),
+            }))
             .await
             .expect("get_research"),
     );
@@ -103,7 +110,10 @@ async fn test_all_six_tools_and_read_only_guarantees() {
             .await
             .expect("get_repository_map"),
     );
-    assert_eq!(repo_map["repository_statistics"]["public_repositories_total"], 63);
+    assert_eq!(
+        repo_map["repository_statistics"]["public_repositories_total"],
+        63
+    );
     assert_eq!(repo_map["repository_statistics"]["maintained_forks"], 41);
     let repos = repo_map["repositories"].as_array().unwrap();
     assert!(repos.iter().all(|r| r.get("has_repositories_md").is_some()));
@@ -232,7 +242,10 @@ async fn test_stdio_binary_initialize_list_and_call() {
         .arg("--transport")
         .arg("stdio")
         .env("DARK_GRAVITY_DATA_DIR", repo_root())
-        .env("DARK_GRAVITY_CACHE_DIR", tempfile::tempdir().unwrap().keep())
+        .env(
+            "DARK_GRAVITY_CACHE_DIR",
+            tempfile::tempdir().unwrap().keep(),
+        )
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -263,7 +276,10 @@ async fn test_stdio_binary_initialize_list_and_call() {
     reader.read_line(&mut line).await.unwrap();
     let init_resp: Value = serde_json::from_str(&line).expect("init json-rpc response");
     assert_eq!(init_resp["id"], 1);
-    assert!(init_resp.get("result").is_some(), "init failed: {init_resp}");
+    assert!(
+        init_resp.get("result").is_some(),
+        "init failed: {init_resp}"
+    );
 
     let initialized_notif = serde_json::json!({
         "jsonrpc": "2.0",
@@ -318,9 +334,7 @@ async fn test_stdio_binary_initialize_list_and_call() {
     let reference = resources
         .iter()
         .find(|resource| {
-            resource["uri"]
-                .as_str()
-                == Some("dark-gravity://reference/zero-trust-network")
+            resource["uri"].as_str() == Some("dark-gravity://reference/zero-trust-network")
         })
         .expect("zero trust reference MCP resource");
     assert!(
@@ -352,9 +366,7 @@ async fn test_stdio_binary_initialize_list_and_call() {
             .unwrap()
             .contains("Zero Trust Network")
     );
-    let reference_text = read_resp["result"]["contents"][0]["text"]
-        .as_str()
-        .unwrap();
+    let reference_text = read_resp["result"]["contents"][0]["text"].as_str().unwrap();
     assert!(reference_text.contains("v1.0.0"));
     assert!(reference_text.contains("2026-11-29"));
 
