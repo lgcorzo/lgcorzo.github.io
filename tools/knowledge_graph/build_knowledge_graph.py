@@ -552,6 +552,7 @@ def refresh_auditor_pack(
     graph_json: dict[str, Any],
     registry: dict[str, Any],
     metrics_data: dict[str, Any],
+    claims_data: dict[str, Any] | None = None,
 ) -> None:
     auditor_dir = out_root / "docs" / "auditor"
     auditor_dir.mkdir(parents=True, exist_ok=True)
@@ -559,6 +560,21 @@ def refresh_auditor_pack(
 
     # 1. ecosystem.md
     stats = registry["repository_statistics"]
+    claims_stats = (claims_data or {}).get("repository_statistics", {})
+    active_pub = claims_stats.get("active_public_repositories")
+    active_orig = claims_stats.get("active_original_repositories")
+    archived_pub = claims_stats.get("archived_public_repositories")
+    maintained = claims_stats.get("maintained_forks", stats["maintained_forks"])
+    if active_pub is not None and active_orig is not None and archived_pub is not None:
+        portfolio_line = (
+            f"- **Public Portfolio**: **`{stats['public_repositories_total']}`** repositories "
+            f"(`{active_pub}` active: `{active_orig}` non-fork + `{maintained}` maintained open-source forks under `MAINTAINED_FORK_PROFILE`; `{archived_pub}` archived)."
+        )
+    else:
+        portfolio_line = (
+            f"- **Public Portfolio**: **`{stats['public_repositories_total']}`** repositories "
+            f"(`{stats['original_repositories']}` original + `{stats['maintained_forks']}` maintained open-source forks under `MAINTAINED_FORK_PROFILE`)."
+        )
     repo_rows = []
     for node in graph_json["nodes"]:
         if node["entity_type"] != "Repository":
@@ -587,7 +603,7 @@ def refresh_auditor_pack(
             "",
             "# Ecosystem Repository Map & Fork Governance",
             "",
-            f"- **Public Portfolio**: **`{stats['public_repositories_total']}`** repositories (`{stats['original_repositories']}` original + `{stats['maintained_forks']}` maintained open-source forks under `MAINTAINED_FORK_PROFILE`).",
+            portfolio_line,
             f"- **Historical Baseline**: `{stats['historical_portfolio_total_with_private_and_archived']}` (`EXP-2026-011`).",
             f"- **Spec `004` Inventory**: `{stats['spec_004_total']}` (`{stats['spec_004_public']}` public + `{stats['spec_004_private']}` private anonymized under `DOC-011`).",
             "- **Archived Fork Exception**: `lgcorzo/kes` is permanently **`FROZEN_READONLY`** (`archived: true`).",
@@ -643,7 +659,12 @@ def refresh_auditor_pack(
     (auditor_dir / "ecosystem.md").write_text(eco_md, encoding="utf-8")
     (auditor_dir / "architecture.md").write_text(arch_md, encoding="utf-8")
     if metrics_data:
-        (auditor_dir / "metrics.md").write_text(render_auditor_metrics_markdown(metrics_data), encoding="utf-8")
+        metrics_md_path = auditor_dir / "metrics.md"
+        existing_md = metrics_md_path.read_text(encoding="utf-8") if metrics_md_path.is_file() else None
+        metrics_md_path.write_text(
+            render_auditor_metrics_markdown(metrics_data, existing_markdown=existing_md),
+            encoding="utf-8",
+        )
 
 
 def main() -> int:
@@ -692,11 +713,13 @@ def main() -> int:
 
     if args.refresh_auditor:
         auditor_root = args.auditor_root or args.out_dir
+        claims_data = json.loads(args.claims.read_text(encoding="utf-8")) if args.claims.is_file() else {}
         refresh_auditor_pack(
             out_root=auditor_root,
             graph_json=graph_json,
             registry=registry,
             metrics_data=metrics_data,
+            claims_data=claims_data,
         )
 
     s = graph_json["summary"]
