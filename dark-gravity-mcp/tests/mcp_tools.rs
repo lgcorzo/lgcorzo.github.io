@@ -114,7 +114,7 @@ async fn test_all_six_tools_and_read_only_guarantees() {
         repo_map["repository_statistics"]["public_repositories_total"],
         63
     );
-    assert_eq!(repo_map["repository_statistics"]["maintained_forks"], 41);
+    assert_eq!(repo_map["repository_statistics"]["maintained_forks"], 40);
     let repos = repo_map["repositories"].as_array().unwrap();
     assert!(repos.iter().all(|r| r.get("has_repositories_md").is_some()));
 
