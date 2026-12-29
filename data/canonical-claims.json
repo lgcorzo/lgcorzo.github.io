@@ -6,7 +6,7 @@
     "branch": "main",
     "release_tag": "v0.3.7",
     "release_commit_sha": "af839a1274a2d00beca852320b7cd2a04adeb08d",
-    "commit_sha": "04f3aa0f9d31",
+    "commit_sha": "09a5e0c23b0e",
     "audit_directory": "docs/audit"
   },
   "sandbox_profiles": {
