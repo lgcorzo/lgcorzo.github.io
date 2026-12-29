@@ -5,9 +5,9 @@ use rmcp::{
     ErrorData, RoleServer, ServerHandler,
     handler::server::{router::tool::ToolRouter, wrapper::Parameters},
     model::{
-        CallToolResult, ContentBlock, Implementation, ListResourcesResult,
-        PaginatedRequestParams, ReadResourceRequestParams, ReadResourceResponse,
-        ReadResourceResult, Resource, ResourceContents, ServerCapabilities, ServerConfig,
+        CallToolResult, ContentBlock, Implementation, ListResourcesResult, PaginatedRequestParams,
+        ReadResourceRequestParams, ReadResourceResponse, ReadResourceResult, Resource,
+        ResourceContents, ServerCapabilities, ServerConfig,
     },
     schemars,
     service::RequestContext,
@@ -226,7 +226,11 @@ impl DarkGravityMcpServer {
         }
 
         if scope.eq_ignore_ascii_case("global") {
-            let arch_doc = self.store.read_text("docs/auditor/architecture.md").await.ok();
+            let arch_doc = self
+                .store
+                .read_text("docs/auditor/architecture.md")
+                .await
+                .ok();
             let mut body = json!({
                 "schema_version": SCHEMA_VERSION,
                 "source_timestamp": ts,
@@ -358,16 +362,25 @@ impl DarkGravityMcpServer {
         let research_md = self.store.read_text("RESEARCH.md").await.ok();
         let ts = resolve_ts(&kg);
 
-        let rq_filter = req.rq_id.as_deref().map(str::trim).filter(|s| !s.is_empty());
+        let rq_filter = req
+            .rq_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
         let mut rqs: Vec<Value> = kg
             .get("nodes")
             .and_then(Value::as_array)
             .map(|nodes| {
                 nodes
                     .iter()
-                    .filter(|n| n.get("entity_type").and_then(Value::as_str) == Some("ResearchHypothesis"))
+                    .filter(|n| {
+                        n.get("entity_type").and_then(Value::as_str) == Some("ResearchHypothesis")
+                    })
                     .filter(|n| match rq_filter {
-                        Some(want) => n.get("id").and_then(Value::as_str).is_some_and(|id| id.eq_ignore_ascii_case(want)),
+                        Some(want) => n
+                            .get("id")
+                            .and_then(Value::as_str)
+                            .is_some_and(|id| id.eq_ignore_ascii_case(want)),
                         None => true,
                     })
                     .cloned()
@@ -385,7 +398,11 @@ impl DarkGravityMcpServer {
         }
 
         // Enrich with linked Experiment IDs from edges
-        let edges = kg.get("edges").and_then(Value::as_array).cloned().unwrap_or_default();
+        let edges = kg
+            .get("edges")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
         for node in &mut rqs {
             if let Some(id) = node.get("id").and_then(Value::as_str).map(str::to_string) {
                 let validating_exps: Vec<String> = edges
@@ -443,9 +460,14 @@ impl DarkGravityMcpServer {
             .map(|items| {
                 items
                     .iter()
-                    .filter(|r| include_forks || !r.get("is_fork").and_then(Value::as_bool).unwrap_or(false))
+                    .filter(|r| {
+                        include_forks || !r.get("is_fork").and_then(Value::as_bool).unwrap_or(false)
+                    })
                     .filter(|r| match tier_filter {
-                        Some(want) => r.get("tier").and_then(Value::as_str).is_some_and(|t| t.eq_ignore_ascii_case(want)),
+                        Some(want) => r
+                            .get("tier")
+                            .and_then(Value::as_str)
+                            .is_some_and(|t| t.eq_ignore_ascii_case(want)),
                         None => true,
                     })
                     .cloned()
@@ -490,8 +512,16 @@ impl DarkGravityMcpServer {
             .map_err(map_store_error)?;
         let ts = resolve_ts(&kg);
 
-        let id_filter = req.adr_id.as_deref().map(str::trim).filter(|s| !s.is_empty());
-        let status_filter = req.status.as_deref().map(str::trim).filter(|s| !s.is_empty());
+        let id_filter = req
+            .adr_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
+        let status_filter = req
+            .status
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
 
         let adrs: Vec<Value> = kg
             .get("nodes")
@@ -499,9 +529,14 @@ impl DarkGravityMcpServer {
             .map(|nodes| {
                 nodes
                     .iter()
-                    .filter(|n| n.get("entity_type").and_then(Value::as_str) == Some("ArchitectureDecision"))
+                    .filter(|n| {
+                        n.get("entity_type").and_then(Value::as_str) == Some("ArchitectureDecision")
+                    })
                     .filter(|n| match id_filter {
-                        Some(want) => n.get("id").and_then(Value::as_str).is_some_and(|id| id.eq_ignore_ascii_case(want)),
+                        Some(want) => n
+                            .get("id")
+                            .and_then(Value::as_str)
+                            .is_some_and(|id| id.eq_ignore_ascii_case(want)),
                         None => true,
                     })
                     .filter(|n| match status_filter {
@@ -547,9 +582,21 @@ impl DarkGravityMcpServer {
             .map_err(map_store_error)?;
         let ts = resolve_ts(&kg);
 
-        let exp_filter = req.exp_id.as_deref().map(str::trim).filter(|s| !s.is_empty());
-        let rq_filter = req.rq_id.as_deref().map(str::trim).filter(|s| !s.is_empty());
-        let outcome_filter = req.outcome.as_deref().map(str::trim).filter(|s| !s.is_empty());
+        let exp_filter = req
+            .exp_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
+        let rq_filter = req
+            .rq_id
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
+        let outcome_filter = req
+            .outcome
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
 
         let experiments: Vec<Value> = kg
             .get("nodes")
@@ -559,7 +606,10 @@ impl DarkGravityMcpServer {
                     .iter()
                     .filter(|n| n.get("entity_type").and_then(Value::as_str) == Some("Experiment"))
                     .filter(|n| match exp_filter {
-                        Some(want) => n.get("id").and_then(Value::as_str).is_some_and(|id| id.eq_ignore_ascii_case(want)),
+                        Some(want) => n
+                            .get("id")
+                            .and_then(Value::as_str)
+                            .is_some_and(|id| id.eq_ignore_ascii_case(want)),
                         None => true,
                     })
                     .filter(|n| match rq_filter {
@@ -620,7 +670,11 @@ impl DarkGravityMcpServer {
             .map(str::to_string)
             .unwrap_or_else(|| Timestamp::now().to_string());
 
-        let domain_filter = req.domain.as_deref().map(str::trim).filter(|s| !s.is_empty());
+        let domain_filter = req
+            .domain
+            .as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty());
         let include_pending = req.include_pending.unwrap_or(true);
 
         let all_domains = ["development", "quality", "security", "agents"];
@@ -628,7 +682,9 @@ impl DarkGravityMcpServer {
             && !all_domains.iter().any(|d| d.eq_ignore_ascii_case(want))
         {
             return Err(ErrorData::invalid_params(
-                format!("UNKNOWN_DOMAIN: '{want}' must be one of development, quality, security, agents"),
+                format!(
+                    "UNKNOWN_DOMAIN: '{want}' must be one of development, quality, security, agents"
+                ),
                 Some(json!({"code": "UNKNOWN_DOMAIN", "valid_domains": all_domains})),
             ));
         }
@@ -649,7 +705,8 @@ impl DarkGravityMcpServer {
                         arr.iter()
                             .filter(|item| {
                                 include_pending
-                                    || item.get("measurement_status").and_then(Value::as_str) != Some("baseline_pending")
+                                    || item.get("measurement_status").and_then(Value::as_str)
+                                        != Some("baseline_pending")
                             })
                             .cloned()
                             .collect()
@@ -711,7 +768,8 @@ impl ServerHandler for DarkGravityMcpServer {
         request: ReadResourceRequestParams,
         _context: RequestContext<RoleServer>,
     ) -> Result<ReadResourceResponse, ErrorData> {
-        let Some(&(uri, _, _, rel_path, mime)) = RESOURCE_SPECS.iter().find(|(u, ..)| *u == request.uri)
+        let Some(&(uri, _, _, rel_path, mime)) =
+            RESOURCE_SPECS.iter().find(|(u, ..)| *u == request.uri)
         else {
             return Err(ErrorData::resource_not_found(
                 format!("unknown resource URI: {}", request.uri),

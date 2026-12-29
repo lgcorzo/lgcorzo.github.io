@@ -196,7 +196,14 @@ impl KnowledgeStore {
                         url: url.clone(),
                         source,
                     })?;
-                    let _ = persist_disk_cache(&body_path, &etag_path, &sha_path, &text, etag.as_deref()).await;
+                    let _ = persist_disk_cache(
+                        &body_path,
+                        &etag_path,
+                        &sha_path,
+                        &text,
+                        etag.as_deref(),
+                    )
+                    .await;
                     return Ok(text);
                 }
                 if let Some(body) = cached_body {

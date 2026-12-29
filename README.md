@@ -63,7 +63,7 @@ This repository itself is the live demonstration. Any inspecting agent can verif
 
 ### Primary Limitation & Private Infrastructure
 - **Human Review Bandwidth**: The main throughput constraint of the factory is the time `lgcorzo` can dedicate to reviewing agent-produced PRs and `HIL` items before final merge approval.
-- **Private Kubernetes & GitOps Repositories**: The **Internal GitOps Control Plane** and **`aerhelgard`** Kubernetes infrastructure repositories remain **private for security reasons** (secrets, network policies, and cluster topology), though their architecture, namespace layout, and operational controls are openly documented across this portal.
+- **Private Kubernetes & GitOps Repositories**: The **Internal GitOps Control Plane** and **Internal Incident Remediation Service** Kubernetes infrastructure repositories remain **private for security reasons** (secrets, network policies, and cluster topology), though their architecture, namespace layout, and operational controls are openly documented across this portal.
 
 ---
 

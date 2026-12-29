@@ -23,8 +23,8 @@ This fact list serves as the canonical source of truth for the `lgcorzo.github.i
 
 ## 2. Kubernetes Topology & Isolation Standards (ADR-008 v3.1)
 - **Namespaces**:
-  - Operational namespaces in baseline and GitOps: `agents`, `orchestrators`, `jules-remediator`, `ml-apps`, `dark-gravity`, `sandbox-exec`, `development`, `storage`, `security`, `openziti`, `flux-system`, `confluent`, `container-registry`.
-  - Actual live MicroK8s cluster namespaces: 21 namespaces total, including active functional namespaces `agents`, `orchestrators`, `development`, `jules-remediator`, `ml-apps`, `storage`, `security`, `openziti`, `flux-system`, `confluent`.
+  - Operational namespaces in baseline and GitOps: `agents`, `orchestrators`, `internal-incident-remediation`, `ml-apps`, `dark-gravity`, `sandbox-exec`, `development`, `storage`, `security`, `openziti`, `flux-system`, `confluent`, `container-registry`.
+  - Actual live MicroK8s cluster namespaces: 21 namespaces total, including active functional namespaces `agents`, `orchestrators`, `development`, `internal-incident-remediation`, `ml-apps`, `storage`, `security`, `openziti`, `flux-system`, `confluent`.
   - *Source Path*: `evidence/baseline.md:13-14`, `deploy/policies/validating-admission-policies.yaml`, `specs/008-crd-workspace-standard/plan.md`.
 - **Sandbox Technology**:
   - Micro-sandboxing uses **gVisor (`runsc`)** user-space kernel Sentry emulation (`RuntimeClass=gvisor`).

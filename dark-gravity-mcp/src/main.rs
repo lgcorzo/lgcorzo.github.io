@@ -27,7 +27,12 @@ enum TransportMode {
 )]
 struct Cli {
     /// Transport mode to expose ("stdio" for local clients, "streamable-http" for cluster HTTP)
-    #[arg(long, env = "DARK_GRAVITY_MCP_TRANSPORT", value_enum, default_value = "stdio")]
+    #[arg(
+        long,
+        env = "DARK_GRAVITY_MCP_TRANSPORT",
+        value_enum,
+        default_value = "stdio"
+    )]
     transport: TransportMode,
 
     /// Bind address for streamable-http transport
