@@ -22,8 +22,8 @@ canonical_sources:
 
 | Dimension | Canonical Value / State | Qualification / Reference |
 |---|---|---|
-| **Portfolio Composition** | `64` public repositories (`22` original + `42` maintained forks) | `69` historical portfolio baseline (`EXP-2026-011`); `72` Spec `004` inventory (`66` public + `6` private, redacted under `DOC-011`); `lgcorzo/kes` permanently `FROZEN_READONLY`. |
-| **Core Orchestrator** | `rust_CACD_autonomous_factory` (`v0.3.4`) | `5`-crate Onion workspace: `factory-core`, `factory-application`, `factory-infrastructure`, `factory-mcp-server`, `factory-cli`. |
+| **Portfolio Composition** | `63` public repositories (`61` active: `20` non-fork + `41` maintained forks; `2` archived) | `69` historical portfolio baseline (`EXP-2026-011`); `71` accessible inventory (`63` public + `8` private, redacted under `DOC-011`); `lgcorzo/kes` permanently `FROZEN_READONLY`. |
+| **Core Orchestrator** | `rust_CACD_autonomous_factory` (`v0.3.6`) | `5`-crate Onion workspace: `factory-core`, `factory-application`, `factory-infrastructure`, `factory-mcp-server`, `factory-cli`. |
 | **Mission Workflow** | Kafka `mission-input` -> **5 Hatchet durable steps** | `rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`. |
 | **Runtime Isolation** | `gVisor (runsc)` + `ValidatingAdmissionPolicy` (`ADR-008`) | `30 MiB`/`250m` (`micro-sandbox`) and `512 MiB`/`500m` (`compilation-sandbox`). **`FR-008`/`CTRL-02` remain `TESTED` while `AUD-010` is open.** |
 | **NHI & Memory Hygiene** | Ed25519 W3C-VC + 300 s Vault JIT + `ZeroizeOnDrop` | `zeroize` benchmarked at **`54.2 ns`**. |
