@@ -15,6 +15,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 from typing import Any
 
@@ -26,6 +27,33 @@ DEFAULT_EVIDENCE_DIR = REPO_ROOT.parent / "rust_CACD_autonomous_factory" / "evid
 SCHEMA_PATH = REPO_ROOT / "data" / "schemas" / "metrics.schema.json"
 DEFAULT_OUT = REPO_ROOT / "data" / "metrics.json"
 AUDITOR_METRICS_PATH = REPO_ROOT / "docs" / "auditor" / "metrics.md"
+CANONICAL_CLAIMS_PATH = REPO_ROOT / "data" / "canonical-claims.json"
+METRIC_DEFINITIONS_YAML = REPO_ROOT / "metrics" / "metric-definitions.yaml"
+
+
+def load_public_repo_count() -> int:
+    """Read authoritative public repository total from data/canonical-claims.json."""
+    try:
+        data = json.loads(CANONICAL_CLAIMS_PATH.read_text(encoding="utf-8"))
+        return int(data["repository_statistics"]["public_repositories_total"])
+    except Exception:
+        return 63
+
+
+def sync_metric_definitions_timestamp(ts: str) -> None:
+    """Keep metrics/metric-definitions.yaml snapshot_timestamp aligned with data/metrics.json."""
+    if not METRIC_DEFINITIONS_YAML.is_file():
+        return
+    raw = METRIC_DEFINITIONS_YAML.read_text(encoding="utf-8")
+    updated, count = re.subn(
+        r'^snapshot_timestamp:\s*".*?"$',
+        f'snapshot_timestamp: "{ts}"',
+        raw,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    if count == 1 and updated != raw:
+        METRIC_DEFINITIONS_YAML.write_text(updated, encoding="utf-8")
 
 
 def load_offline_evidence(evidence_dir: pathlib.Path) -> dict[str, Any]:
@@ -123,9 +151,11 @@ def build_metrics_snapshot(
     *,
     benchmark_summary: dict[str, Any] | None = None,
     telemetry_snapshot: dict[str, Any] | None = None,
+    baseline_snapshot: dict[str, Any] | None = None,
     generated_at: str | None = None,
 ) -> dict[str, Any]:
     ts = generated_at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    public_repo_count = load_public_repo_count()
     passed_recs = evidence_summary["non_mock_passed_records"]
     total_recs = evidence_summary["total_records"]
     bench_note = ""
@@ -209,7 +239,7 @@ def build_metrics_snapshot(
                     "measurement_status": "baseline_pending",
                     "collection_method": "manual_audit",
                     "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-                    "notes": "UNMEASURED (baseline_pending): Requires normalized KLOC counters paired with CodeQL/linters across all 66 public repositories.",
+                    "notes": f"UNMEASURED (baseline_pending): Requires normalized KLOC counters paired with CodeQL/linters across all {public_repo_count} public repositories.",
                 },
                 {
                     "metric_id": "quality.escaped_defects_count",
@@ -311,12 +341,64 @@ def build_metrics_snapshot(
         },
     }
 
+    if baseline_snapshot is not None:
+        if isinstance(baseline_snapshot.get("window"), str) and baseline_snapshot["window"]:
+            snapshot["window"] = baseline_snapshot["window"]
+        if isinstance(baseline_snapshot.get("observation_windows"), dict):
+            snapshot["observation_windows"] = baseline_snapshot["observation_windows"]
+        if isinstance(baseline_snapshot.get("recent_evidence_benchmarks"), list):
+            snapshot["recent_evidence_benchmarks"] = baseline_snapshot["recent_evidence_benchmarks"]
+
+        baseline_by_id: dict[str, dict[str, Any]] = {}
+        for domain_items in baseline_snapshot.get("domains", {}).values():
+            if not isinstance(domain_items, list):
+                continue
+            for entry in domain_items:
+                if isinstance(entry, dict) and isinstance(entry.get("metric_id"), str):
+                    baseline_by_id[entry["metric_id"]] = entry
+
+        for domain_key, items in snapshot["domains"].items():
+            preserved_items: list[dict[str, Any]] = []
+            for item in items:
+                mid = item["metric_id"]
+                base_item = baseline_by_id.get(mid)
+                if (
+                    item["value"] is None
+                    and item["measurement_status"] == "baseline_pending"
+                    and base_item is not None
+                    and base_item.get("value") is not None
+                    and base_item.get("measurement_status") != "baseline_pending"
+                ):
+                    restored = dict(base_item)
+                    if (
+                        mid == "agents.agent_success_rate_pct"
+                        and bench_note
+                        and bench_note.strip() not in str(restored.get("notes", ""))
+                    ):
+                        restored["notes"] = f"{restored.get('notes', '')}{bench_note}"
+                    preserved_items.append(restored)
+                else:
+                    preserved_items.append(item)
+            snapshot["domains"][domain_key] = preserved_items
+
+        base_sources = baseline_snapshot.get("collection_sources")
+        if isinstance(base_sources, list):
+            merged_sources: list[str] = []
+            for src in [*base_sources, *snapshot["collection_sources"]]:
+                if isinstance(src, str) and src not in merged_sources:
+                    merged_sources.append(src)
+            snapshot["collection_sources"] = merged_sources
+
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     jsonschema.validate(instance=snapshot, schema=schema)
     return snapshot
 
 
-def render_auditor_metrics_markdown(snapshot: dict[str, Any]) -> str:
+def render_auditor_metrics_markdown(
+    snapshot: dict[str, Any],
+    *,
+    existing_markdown: str | None = None,
+) -> str:
     as_of = snapshot["generated_at"][:10]
     lines = [
         "---",
@@ -355,6 +437,12 @@ def render_auditor_metrics_markdown(snapshot: dict[str, Any]) -> str:
                 f"| `{item['metric_id']}` | {item['name']} | {val} | `{item['unit']}` | `{item['measurement_status']}` | {item['notes']} |"
             )
         lines.append("")
+    if existing_markdown:
+        marker = "\n## Live Kubernetes Hatchet Snapshot"
+        idx = existing_markdown.find(marker)
+        if idx != -1:
+            lines.append(existing_markdown[idx + 1 :].rstrip())
+            lines.append("")
     return "\n".join(lines)
 
 
@@ -363,6 +451,8 @@ def main() -> int:
     parser.add_argument("--offline-evidence", type=pathlib.Path, default=DEFAULT_EVIDENCE_DIR)
     parser.add_argument("--benchmarks-dir", type=pathlib.Path, default=None, help="Optional directory of DOC-011-clean benchmark JSON artifacts")
     parser.add_argument("--telemetry-json", type=pathlib.Path, default=None, help="Optional sanitized non-secret telemetry snapshot JSON")
+    parser.add_argument("--baseline-json", type=pathlib.Path, default=DEFAULT_OUT, help="Existing metrics JSON whose measured historical baselines are preserved")
+    parser.add_argument("--no-preserve-baseline", action="store_true", help="Disable preservation of measured historical KPIs from --baseline-json")
     parser.add_argument("--github-live", action="store_true", help="Optionally sample GitHub API metadata")
     parser.add_argument("--out", type=pathlib.Path, default=DEFAULT_OUT)
     parser.add_argument("--refresh-auditor-metrics", action="store_true")
@@ -372,21 +462,40 @@ def main() -> int:
     evidence_summary = load_offline_evidence(args.offline_evidence)
     benchmark_summary = load_benchmark_summaries(args.benchmarks_dir)
     telemetry_snapshot = load_telemetry_snapshot(args.telemetry_json)
+    baseline_snapshot: dict[str, Any] | None = None
+    if not args.no_preserve_baseline and args.baseline_json.is_file():
+        loaded = json.loads(args.baseline_json.read_text(encoding="utf-8"))
+        if isinstance(loaded, dict):
+            baseline_snapshot = loaded
     gh_sample = fetch_github_sample_summary() if args.github_live else None
     snapshot = build_metrics_snapshot(
         evidence_summary,
         gh_sample,
         benchmark_summary=benchmark_summary,
         telemetry_snapshot=telemetry_snapshot,
+        baseline_snapshot=baseline_snapshot,
         generated_at=args.generated_at,
     )
+    if (
+        args.generated_at is None
+        and baseline_snapshot is not None
+        and isinstance(baseline_snapshot.get("generated_at"), str)
+        and snapshot["domains"] == baseline_snapshot.get("domains")
+    ):
+        snapshot["generated_at"] = baseline_snapshot["generated_at"]
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(snapshot, indent=2) + "\n", encoding="utf-8")
 
     if args.refresh_auditor_metrics:
         AUDITOR_METRICS_PATH.parent.mkdir(parents=True, exist_ok=True)
-        AUDITOR_METRICS_PATH.write_text(render_auditor_metrics_markdown(snapshot), encoding="utf-8")
+        existing_md = AUDITOR_METRICS_PATH.read_text(encoding="utf-8") if AUDITOR_METRICS_PATH.is_file() else None
+        AUDITOR_METRICS_PATH.write_text(
+            render_auditor_metrics_markdown(snapshot, existing_markdown=existing_md),
+            encoding="utf-8",
+        )
+        if args.out.resolve() == DEFAULT_OUT.resolve():
+            sync_metric_definitions_timestamp(snapshot["generated_at"])
 
     total_kpis = sum(len(v) for v in snapshot["domains"].values())
     print(f"OK: Generated {total_kpis} KPIs into {args.out} (passed offline evidence records: {evidence_summary['non_mock_passed_records']}/{evidence_summary['total_records']}).")

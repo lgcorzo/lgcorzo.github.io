@@ -127,3 +127,33 @@ def test_collector_benchmarks_and_telemetry_flags_preserve_null_baselines(tmp_pa
                 assert "UNMEASURED" in item["notes"]
     agent_notes = json.dumps(snap["domains"]["agents"])
     assert "1 live CRI runsc VERIFIED mission(s)" in agent_notes
+
+
+def test_collector_preserves_measured_historical_baselines() -> None:
+    import importlib.util
+
+    collector_path = REPO_ROOT / "tools" / "metrics" / "collect_platform_metrics.py"
+    spec = importlib.util.spec_from_file_location("collect_platform_metrics", collector_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    existing = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+    snap = mod.build_metrics_snapshot(
+        {"total_records": 1, "passed_records": 1, "non_mock_passed_records": 1, "fr008_present": True, "fr008_verification_class": "live_runtime"},
+        baseline_snapshot=existing,
+        generated_at=existing["generated_at"],
+    )
+    by_id = {item["metric_id"]: item["value"] for items in snap["domains"].values() for item in items}
+    assert by_id["development.lead_time_hours"] == 0.3
+    assert by_id["development.pr_merge_delivery_rate_per_week"] == 117.8
+    assert by_id["quality.pr_acceptance_rate_pct"] == 96.4
+    assert by_id["security.mean_remediation_time_hours"] == 337.9
+    assert by_id["agents.agent_success_rate_pct"] == 36.8
+    assert by_id["agents.hitl_approval_rate_pct"] == 96.8
+    assert by_id["agents.autonomous_completion_rate_pct"] == 37.4
+    assert "observation_windows" in snap
+    assert "recent_evidence_benchmarks" in snap
+    rendered = json.dumps(snap)
+    assert "66 public repositories" not in rendered
+    assert "63 public repositories" in rendered
