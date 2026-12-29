@@ -15,9 +15,9 @@ canonical_sources:
 
 # Ecosystem Repository Map & Fork Governance
 
-- **Public Portfolio**: **`64`** repositories (`22` original + `42` maintained open-source forks under `MAINTAINED_FORK_PROFILE`).
+- **Public Portfolio**: **`63`** repositories (`61` active: `20` non-fork + `41` maintained open-source forks under `MAINTAINED_FORK_PROFILE`; `2` archived).
 - **Historical Baseline**: `69` (`EXP-2026-011`).
-- **Spec `004` Inventory**: `72` (`66` public + `6` private anonymized under `DOC-011`).
+- **Spec `004` / Live Inventory**: `71` (`63` public + `8` private anonymized under `DOC-011`).
 - **Archived Fork Exception**: `lgcorzo/kes` is permanently **`FROZEN_READONLY`** (`archived: true`).
 
 | Repository / Alias | Visibility | Tier | Profile | Summary |

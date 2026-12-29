@@ -4,9 +4,9 @@
   "source_repository": {
     "repository": "lgcorzo/rust_CACD_autonomous_factory",
     "branch": "main",
-    "release_tag": "v0.3.5",
-    "release_commit_sha": "0f122f4b78745dd13203dad16a9799df9f6d935a",
-    "commit_sha": "5f0a147968d3",
+    "release_tag": "v0.3.6",
+    "release_commit_sha": "a293f191102d3e05c03ebfe7447bcaa698142a05",
+    "commit_sha": "ef4e6c3c29ff",
     "audit_directory": "docs/audit"
   },
   "sandbox_profiles": {
