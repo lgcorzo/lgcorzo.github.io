@@ -3,13 +3,13 @@
   "as_of_date": "2026-11-27",
   "statistics_ref": "data/canonical-claims.json",
   "repository_statistics": {
-    "public_repositories_total": 65,
-    "original_repositories": 23,
+    "public_repositories_total": 63,
+    "original_repositories": 21,
     "maintained_forks": 41,
     "historical_portfolio_total_with_private_and_archived": 69,
     "spec_004_total": 71,
-    "spec_004_public": 65,
-    "spec_004_private": 6
+    "spec_004_public": 63,
+    "spec_004_private": 8
   },
   "portal_urls": {
     "start_here": "https://lgcorzo.github.io/start-here",

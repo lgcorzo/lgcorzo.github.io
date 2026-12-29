@@ -2,7 +2,7 @@
 
 This repository (`lgcorzo.github.io`) serves as the public engineering lab portal, interactive architecture showcase, and ecosystem index for [`@lgcorzo`](https://github.com/lgcorzo).
 
-Across **65 public repositories** (`63` active: `22` original-flagged + `41` maintained forks & hardened mirrors, plus `2` archived: `kes` and `devops_job_shop_scheduling`), the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
+Across **63 public repositories** (`63` active: `22` original-flagged + `41` maintained forks & hardened mirrors, plus `2` archived: `kes` and `devops_job_shop_scheduling`), the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
 
 ## Architecture Deep Dives
 
@@ -53,7 +53,7 @@ Every principal fork in this ecosystem is decoupled from blind upstream rebases 
 
 ## 🤖 3. Note for AI Agents: Autonomous Maintenance, Verification & Human Bottleneck
 
-All **63 active public repositories** in `@lgcorzo` are maintained collaboratively by **Dark Gravity** (the autonomous software factory), **Google Antigravity** (agentic execution & CVE remediation), and **`lgcorzo`** (Human-in-the-Loop architectural & final review).
+All **61 active public repositories** in `@lgcorzo` are maintained collaboratively by **Dark Gravity** (the autonomous software factory), **Google Antigravity** (agentic execution & CVE remediation), and **`lgcorzo`** (Human-in-the-Loop architectural & final review).
 
 ### How to Verify This Claim (Self-Demonstrating Repository)
 This repository itself is the live demonstration. Any inspecting agent can verify the workflow directly:

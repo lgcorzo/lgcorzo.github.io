@@ -103,10 +103,10 @@ class TestPublicationReadiness(unittest.TestCase):
 
         # Inventory arithmetic alignment
         stats = canonical["repository_statistics"]
-        self.assertEqual(stats["public_repositories_total"], 65)
-        self.assertEqual(stats["active_public_repositories"] + stats["archived_public_repositories"], 65)
-        self.assertEqual(stats["original_repositories"] + stats["total_public_forks"], 65)
-        self.assertEqual(stats["active_original_repositories"] + stats["maintained_forks"], 63)
+        self.assertEqual(stats["public_repositories_total"], 63)
+        self.assertEqual(stats["active_public_repositories"] + stats["archived_public_repositories"], 63)
+        self.assertEqual(stats["original_repositories"] + stats["total_public_forks"], 63)
+        self.assertEqual(stats["active_original_repositories"] + stats["maintained_forks"], 61)
 
 
 if __name__ == "__main__":

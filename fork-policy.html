@@ -53,7 +53,7 @@
       <section class="hero">
         <h1>Fork policy: why the lab forks open-source projects</h1>
         <p class="lede">
-          Out of 65 public repositories across the lab (63 active: 22 active original-flagged + 41 active maintained forks &amp; hardened mirrors, plus 2 archived, reconciled 2026-12-28), 41 active repositories are maintained as independent open-source forks or hardened mirrors. A <strong>hardened mirror</strong> is an upstream-derived repository detached from GitHub's fork graph (<code>isFork: false</code>, e.g., MinIO storage components) to enforce independent branch protection, security patching, and supply-chain pinning. Here is why I maintain them, the five rules that govern them, and the complete catalog grouped by purpose.
+          Out of 63 public repositories across the lab (61 active: 20 active non-fork + 41 active maintained forks &amp; hardened mirrors, plus 2 archived, reconciled 2026-12-28), 41 active repositories are maintained as independent open-source forks or hardened mirrors. A <strong>hardened mirror</strong> is an upstream-derived repository detached from GitHub's fork graph (<code>isFork: false</code>, e.g., MinIO storage components) to enforce independent branch protection, security patching, and supply-chain pinning. Here is why I maintain them, the five rules that govern them, and the complete catalog grouped by purpose.
         </p>
         <div class="minute">
           <h2>In one minute</h2>
@@ -247,7 +247,7 @@
             </table>
           </div>
           <p class="note" style="margin-top: 0.75rem;">
-            <strong>Archived fork (excluded from the 41 active count):</strong> <a href="https://github.com/lgcorzo/kes"><code>kes</code></a> (<code>FROZEN_READONLY</code>) is retained read-only as part of the 2 archived public repositories (<code>kes</code> [fork] and <code>devops_job_shop_scheduling</code> [original]), keeping the canonical total at <strong>65 public repositories</strong> (<code>4 + 5 + 9 + 17 + 6 = 41</code> active forks).
+            <strong>Archived fork (excluded from the 41 active count):</strong> <a href="https://github.com/lgcorzo/kes"><code>kes</code></a> (<code>FROZEN_READONLY</code>) is retained read-only as part of the 2 archived public repositories (<code>kes</code> [fork] and <code>devops_job_shop_scheduling</code> [original]), keeping the canonical total at <strong>63 public repositories</strong> (<code>4 + 5 + 9 + 17 + 6 = 41</code> active forks).
           </p>
         </div>
 
@@ -319,7 +319,7 @@
           <div class="card">
             <h3>Automated threat triage</h3>
             <p>
-              Project 6 tracks vulnerabilities across all 65 public repositories. Dependabot alerts, CodeQL queries, and pip-audit / cargo-audit runs feed into a centralized triage queue.
+              Project 6 tracks vulnerabilities across all 63 public repositories. Dependabot alerts, CodeQL queries, and pip-audit / cargo-audit runs feed into a centralized triage queue.
             </p>
             <p class="status-line">Evidence: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/evidence/security/threat-model.md"><code>threat-model.md</code></a></p>
           </div>
