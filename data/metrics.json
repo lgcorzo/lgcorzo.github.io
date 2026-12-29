@@ -1,13 +1,7 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-28T18:54:00Z",
-  "window": "rolling_30d_and_exp_2026_016_to_019",
-  "observation_windows": {
-    "github_rest_api_kpis": "2026-11-05 to 2026-12-05 (historical 30-day baseline; not re-collected on 2026-12-28)",
-    "hatchet_telemetry_funnel": "2026-11-06 to 2026-12-05 (historical 30-day baseline; not re-collected on 2026-12-28)",
-    "recent_evidence_benchmarks": "2026-12-25 to 2026-12-27 (EXP-2026-016 to EXP-2026-019)",
-    "note": "generated_at is the JSON export/index timestamp and MUST NOT be interpreted as a new fleet-wide KPI measurement date."
-  },
+  "generated_at": "2026-12-29T14:56:58Z",
+  "window": "rolling_30d_and_cumulative_evidence",
   "collection_sources": [
     "github_rest_api",
     "evidence_records",
@@ -18,13 +12,13 @@
       {
         "metric_id": "development.lead_time_hours",
         "name": "Lead Time for Changes",
-        "value": 0.3,
+        "value": null,
         "unit": "hours",
-        "window": "rolling_30d_github_2026_11_05_to_2026_12_05",
-        "measurement_status": "partial",
+        "window": "rolling_30d",
+        "measurement_status": "baseline_pending",
         "collection_method": "github_api",
         "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "Measured across 64 active public repositories via GitHub REST API (2026-11-05 to 2026-12-05): median 0.3 h (18 min) created_at -> merged_at across N=505 merged PRs."
+        "notes": "UNMEASURED (baseline_pending): Multi-run fleet-wide issue-to-merge series requires authenticated GitHub webhook/API history across all target repositories."
       },
       {
         "metric_id": "development.cycle_time_hours",
@@ -51,13 +45,13 @@
       {
         "metric_id": "development.pr_merge_delivery_rate_per_week",
         "name": "PR Merge / Delivery Rate",
-        "value": 117.8,
+        "value": null,
         "unit": "merges_per_week",
-        "window": "rolling_30d_github_2026_11_05_to_2026_12_05",
-        "measurement_status": "partial",
+        "window": "rolling_30d",
+        "measurement_status": "baseline_pending",
         "collection_method": "github_api",
         "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "Measured across 64 active public repositories via GitHub REST API (2026-11-05 to 2026-12-05): 505 merged PRs over 30 days (117.8 merges/week). Measures GitHub PR merges, not Kubernetes production deployments (production deployment frequency remains UNMEASURED)."
+        "notes": "UNMEASURED (baseline_pending): Continuous weekly PR merge / delivery counter pending multi-week automated collection."
       }
     ],
     "quality": [
@@ -86,13 +80,13 @@
       {
         "metric_id": "quality.pr_acceptance_rate_pct",
         "name": "PR Acceptance Rate",
-        "value": 96.4,
+        "value": null,
         "unit": "percent",
-        "window": "rolling_30d_github_2026_11_05_to_2026_12_05",
-        "measurement_status": "partial",
+        "window": "rolling_30d",
+        "measurement_status": "baseline_pending",
         "collection_method": "github_api",
         "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "Measured across 64 active public repositories via GitHub REST API (2026-11-05 to 2026-12-05): 505 merged / 524 closed PRs (96.4%; 19 closed-unmerged)."
+        "notes": "UNMEASURED (baseline_pending): Live GitHub sample observed 10/10 merged PRs; full fleet autonomous PR acceptance ratio pending."
       }
     ],
     "security": [
@@ -121,76 +115,49 @@
       {
         "metric_id": "security.mean_remediation_time_hours",
         "name": "Mean Remediation Time",
-        "value": 337.9,
+        "value": null,
         "unit": "hours",
-        "window": "rolling_30d_github_2026_11_05_to_2026_12_05",
-        "measurement_status": "partial",
+        "window": "rolling_30d",
+        "measurement_status": "baseline_pending",
         "collection_method": "github_api",
         "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "Measured across 64 active public repositories via GitHub REST API (2026-11-05 to 2026-12-05): mean 337.9 h created_at -> fixed_at across N=260 fixed Dependabot alerts."
+        "notes": "UNMEASURED (baseline_pending): Alert created_at -> fixed_at duration aggregation across GitHub Project 6 pending continuous sweep."
       }
     ],
     "agents": [
       {
         "metric_id": "agents.agent_success_rate_pct",
         "name": "Agent Success Rate",
-        "value": 36.8,
+        "value": null,
         "unit": "percent",
-        "window": "rolling_30d_cluster_hatchet_2026_11_06_to_2026_12_05",
-        "measurement_status": "partial",
-        "collection_method": "cluster_telemetry_snapshot",
-        "evidence_source": "https://lgcorzo.github.io/metrics.html#hatchet-funnel",
-        "notes": "Live observed on lab Kubernetes Hatchet OLAP (2026-11-06 to 2026-12-05): 42 COMPLETED / 114 terminal runs (36.8%; 72 FAILED, 1 stale RUNNING) for darkgravitymission-dev-lgcorzo. Combined 30d cluster Hatchet total: 523 runs (265 COMPLETED, 248 FAILED, 51.7% terminal), 395 DAGs, 1,437 tasks."
+        "window": "rolling_30d",
+        "measurement_status": "baseline_pending",
+        "collection_method": "evidence_records",
+        "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/tree/main/evidence/records",
+        "notes": "UNMEASURED (baseline_pending): Offline evidence check verified 0/0 non-mock passed requirement records (FR-008 TESTED while AUD-010 open); live Mission #476 R2R Hatchet recorded 87 COMPLETED / 0 failed tasks; rolling multi-mission percentage pending."
       },
       {
         "metric_id": "agents.hitl_approval_rate_pct",
         "name": "HITL Approval Rate",
-        "value": 96.8,
+        "value": null,
         "unit": "percent",
-        "window": "rolling_30d_github_2026_11_05_to_2026_12_05",
-        "measurement_status": "partial",
+        "window": "rolling_30d",
+        "measurement_status": "baseline_pending",
         "collection_method": "github_api",
         "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
-        "notes": "Measured across 64 active public repositories via GitHub REST API (2026-11-05 to 2026-12-05): 391 merged / 404 closed automated/agent PRs (96.8%; 13 closed-unmerged) under Vertex 4 HITL."
+        "notes": "UNMEASURED (baseline_pending): Vertex 4 human approval rate across agent-authored PRs pending multi-mission series."
       },
       {
         "metric_id": "agents.autonomous_completion_rate_pct",
         "name": "Autonomous Completion Rate",
-        "value": 37.4,
+        "value": null,
         "unit": "percent",
-        "window": "rolling_30d_cluster_hatchet_2026_11_06_to_2026_12_05",
-        "measurement_status": "partial",
-        "collection_method": "cluster_telemetry_snapshot",
-        "evidence_source": "https://lgcorzo.github.io/metrics.html#hatchet-funnel",
-        "notes": "Live observed on lab Kubernetes Hatchet OLAP (2026-11-06 to 2026-12-05): 43 / 115 runs (37.4%) reached Stage 5 factory-deliver (72 CANCELLED by upstream sandbox/validation gates). 5-step funnel: rustant-plan (101) -> zeroclaw-execute (62) -> zeroclaw-validate (44) -> rustant-review (43) -> factory-deliver (43)."
+        "window": "rolling_30d",
+        "measurement_status": "baseline_pending",
+        "collection_method": "evidence_records",
+        "evidence_source": "https://lgcorzo.github.io/docs/auditor/metrics.md",
+        "notes": "UNMEASURED (baseline_pending): Ratio of missions reaching Stage 5 factory-deliver without prior human override pending multi-mission series."
       }
     ]
-  },
-  "recent_evidence_benchmarks": [
-    {
-      "experiment_id": "EXP-2026-019",
-      "date": "2026-12-27",
-      "artifact": "evidence/benchmarks/semantica-active-memory-dag-observability.json"
-    },
-    {
-      "experiment_id": "EXP-2026-018",
-      "date": "2026-12-27",
-      "artifact": "evidence/benchmarks/coding-factory-v3-resilience-scale-attestation.json"
-    },
-    {
-      "experiment_id": "EXP-2026-017",
-      "date": "2026-12-27",
-      "artifact": "evidence/benchmarks/coding-factory-v3-multi-run-validation.json"
-    },
-    {
-      "experiment_id": "EXP-2026-016",
-      "date": "2026-12-26",
-      "artifact": "evidence/benchmarks/minio-ast-recovery.json"
-    },
-    {
-      "experiment_id": "EXP-2026-016",
-      "date": "2026-12-26",
-      "artifact": "evidence/benchmarks/incremental-ast-equivalence.json"
-    }
-  ]
+  }
 }

@@ -21,7 +21,7 @@
     <node id="ADR-008">
       <data key="d_entity_type">ArchitectureDecision</data>
       <data key="d_label">ADR-008: Adoption of Google AX Declarative Patterns, CRD Scope, and SSOT Reconciliation Contract (v3.1)</data>
-      <data key="d_summary">ADR-008 v3 (accepted) plus v3.1 amendment (proposed) resolving workspace↔mission cardinality, spec mutability, and the scope of the 30Mi/250m resource bound.</data>
+      <data key="d_summary">Status: accepted. Source: rust_CACD_autonomous_factory/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md.</data>
       <data key="d_verification_status">verified</data>
       <data key="d_canonical_url">https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md</data>
       <data key="d_properties_json">{"adr_status": "accepted", "date": "2026-11-12", "governs": ["repo:rust_CACD_autonomous_factory", "repo:internal-gitops-control-plane", "svc:hatchet", "svc:gvisor"], "source_path": "rust_CACD_autonomous_factory/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md"}</data>

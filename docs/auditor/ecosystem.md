@@ -15,9 +15,9 @@ canonical_sources:
 
 # Ecosystem Repository Map & Fork Governance
 
-- **Public Portfolio**: **`63`** repositories (`61` active: `20` non-fork + `41` maintained open-source forks under `MAINTAINED_FORK_PROFILE`; `2` archived).
+- **Public Portfolio**: **`63`** repositories (`21` original + `41` maintained open-source forks under `MAINTAINED_FORK_PROFILE`).
 - **Historical Baseline**: `69` (`EXP-2026-011`).
-- **Spec `004` / Live Inventory**: `71` (`63` public + `8` private anonymized under `DOC-011`).
+- **Spec `004` Inventory**: `71` (`63` public + `8` private anonymized under `DOC-011`).
 - **Archived Fork Exception**: `lgcorzo/kes` is permanently **`FROZEN_READONLY`** (`archived: true`).
 
 | Repository / Alias | Visibility | Tier | Profile | Summary |
@@ -35,7 +35,7 @@ canonical_sources:
 | [minio](https://github.com/lgcorzo/minio) | `public` | `maintained_fork` | `MAINTAINED_FORK_PROFILE` | Sovereign S3-compatible object storage fork built hermetically to GHCR storing checkpoints, provenance bundles, and R2R documents. |
 | [mlops-python-package](https://github.com/lgcorzo/mlops-python-package) | `public` | `owned_domain` | `First-party` | First-party MLOps standard package (DVC, MLflow, Hydra, SHAP, CycloneDX SBOM, OpenWiki) serving as continuous validation target for autonomous missions (#476, #478). |
 | [rust_CACD_autonomous_factory](https://github.com/lgcorzo/rust_CACD_autonomous_factory) | `public` | `core_factory` | `First-party` | Core 5-crate Rust 2024 CA/CD orchestrator, AgentWorkspace operator, Hatchet DAG runner, gVisor SandboxDriver, and runtime MCP server. |
-| [semantica](https://github.com/lgcorzo/semantica) | `public` | `maintained_fork` | `MAINTAINED_FORK_PROFILE` | Runtime causal provenance engine (`svc:semantica`) consuming Kafka `agent-thought` streams, persisting DAG + offsets to MinIO `semantica-provenance` (+ SQLite WAL buffer), and detecting cross-lane Swarm conflicts (distinct from CI-built static portal `knowledge_graph.{json,graphml,rdf}`). |
+| [semantica](https://github.com/lgcorzo/semantica) | `public` | `maintained_fork` | `MAINTAINED_FORK_PROFILE` | Semantic domain ontology and causal provenance engine; runtime svc:semantica consumes Kafka agent-thought streams, persists causal DAG + offsets to MinIO semantica-provenance (+ SQLite WAL buffer), and checks cross-lane Swarm conflicts (distinct from CI-generated static porta... |
 | [spec-kit](https://github.com/lgcorzo/spec-kit) | `public` | `maintained_fork` | `MAINTAINED_FORK_PROFILE` | Sovereign fork of GitHub Spec-Kit powering Dark Gravity's WHAT contract workflows (/speckit-specify, /speckit-plan, /speckit-tasks). |
 | [speckit-superpowers-bridge](https://github.com/lgcorzo/speckit-superpowers-bridge) | `public` | `orchestration_bridge` | `First-party` | Contract handoff bridge uniting Spec-Kit (WHAT: constitution, spec, plan, tasks) with Superpowers execution discipline (HOW: TDD, subagents, verification gates) and guard-command enforcement. |
 | [superpowers](https://github.com/lgcorzo/superpowers) | `public` | `maintained_fork` | `MAINTAINED_FORK_PROFILE` | Sovereign fork of the Superpowers agentic discipline harness powering HOW workflows (TDD, subagents, debugging, verification gates). |
