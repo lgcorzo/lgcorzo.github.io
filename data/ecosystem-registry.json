@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-11-27",
+  "as_of_date": "2026-12-29",
   "statistics_ref": "data/canonical-claims.json",
   "repository_statistics": {
     "public_repositories_total": 63,
-    "original_repositories": 21,
-    "maintained_forks": 41,
+    "original_repositories": 22,
+    "maintained_forks": 40,
     "historical_portfolio_total_with_private_and_archived": 69,
     "spec_004_total": 71,
     "spec_004_public": 63,

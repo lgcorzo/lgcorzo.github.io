@@ -63,9 +63,9 @@ def main() -> int:
         errors.append(
             f"Canonical archive math mismatch: active ({active_total}) + archived ({archived_total}) != total ({public_total})"
         )
-    if sum(cat_counts.values()) != fork_count:
+    if sum(cat_counts.values()) != total_forks:
         errors.append(
-            f"Canonical fork category sum ({sum(cat_counts.values())}) != maintained_forks ({fork_count})"
+            f"Canonical fork category sum ({sum(cat_counts.values())}) != total_public_forks ({total_forks})"
         )
 
     pages: dict[str, str] = {}

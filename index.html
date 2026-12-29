@@ -57,7 +57,7 @@
           <li><a href="architecture.html" class="nav-link">Architecture</a></li>
           <li><a href="reference-architecture/index.html" class="nav-link">Reference Architecture</a></li>
           <li><a href="lifecycle.html" class="nav-link" title="Mission flow: from issue to human-reviewed PR">Lifecycle</a></li>
-          <li><a href="fork-policy.html" class="nav-link" title="Dependency governance: 41 independently maintained forks & hardened mirrors">Fork policy</a></li>
+          <li><a href="fork-policy.html" class="nav-link" title="Dependency governance: 40 independently maintained active forks (+ 1 archived) & hardened mirrors">Fork policy</a></li>
           <li><a href="metrics.html" class="nav-link" title="Development, Quality, Security &amp; Agents KPIs">Metrics</a></li>
           <li><a href="notebooks.html" class="nav-link">Lab notebook</a></li>
           <li><a href="https://github.com/lgcorzo" class="nav-link" title="GitHub profile and ecosystem overview (@lgcorzo)">GitHub Overview</a></li>
@@ -204,7 +204,7 @@
                 </td>
               </tr>
               <tr data-verification-row="true">
-                <td><strong>41 independently maintained forks &amp; hardened mirrors</strong></td>
+                <td><strong>40 independently maintained active forks (+ 1 archived) &amp; hardened mirrors</strong></td>
                 <td>
                   <span class="verification-method"><code>jq '.repository_statistics.maintained_forks' data/canonical-claims.json</code></span>;
                   <span class="verification-method"><a href="https://github.com/lgcorzo/lgcorzo.github.io/blob/main/data/canonical-claims.json"><code>lgcorzo/lgcorzo.github.io/data/canonical-claims.json</code></a></span>;
@@ -354,7 +354,7 @@
         <h2>Which projects are there?</h2>
         <!--CANONICAL:INVENTORY-->
         <p>
-          The ecosystem comprises <strong>63 public repositories</strong> on GitHub (<strong>21 original</strong> source repositories + <strong>41 maintained</strong> open-source forks; historical EXP-2026-011/012 audits also included 6 private/archived repositories = 69 total), reconciled on <code>2026-12-29</code>:
+          The ecosystem comprises <strong>63 public repositories</strong> on GitHub (<strong>22 non-fork</strong> [original + derived mirrors] + <strong>41 forks</strong> = <strong>61 active</strong> + <strong>2 archived</strong>; historical EXP-2026-011/012 audits also included 6 private/archived repositories = 69 total), reconciled on <code>2026-12-29</code>:
         </p>
 <!--/CANONICAL:INVENTORY-->
         <div class="grid-2">
@@ -384,7 +384,7 @@
           <div class="card">
             <h3>Open-Source Governance</h3>
             <p>
-              I maintain <strong>41 independently maintained forks &amp; hardened mirrors</strong> to guarantee <abbr title="Spec-Driven Development">SDD</abbr> interface stability, zero-warning linter gates, and automated security patching.
+              I maintain <strong>40 independently maintained active forks (+ 1 archived) &amp; hardened mirrors</strong> to guarantee <abbr title="Spec-Driven Development">SDD</abbr> interface stability, zero-warning linter gates, and automated security patching.
               Read the full rationale on the <a href="fork-policy.html">Fork policy</a> page or inspect all repositories on <a href="https://github.com/lgcorzo?tab=repositories">GitHub</a>.
             </p>
           </div>

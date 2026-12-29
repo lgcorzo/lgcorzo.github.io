@@ -19,7 +19,7 @@ PAGES = [  # (file, nav label, one-line description used by the pager, title too
     ("architecture.html", "Architecture", "How the system is built and where it runs", None),
     ("reference-architecture/index.html", "Reference Architecture", "Sanitized Zero Trust and FluxCD control-plane reference", None),
     ("lifecycle.html", "Lifecycle", "How one mission goes from issue to pull request", "Mission flow: from issue to human-reviewed PR"),
-    ("fork-policy.html", "Fork policy", "Why the lab forks open-source projects", "Dependency governance: 42 independently maintained forks & hardened mirrors"),
+    ("fork-policy.html", "Fork policy", "Why the lab forks open-source projects", "Dependency governance: 40 independently maintained active forks (+ 1 archived) & hardened mirrors"),
     ("metrics.html", "Metrics", "Permanent 13-KPI dashboard across 4 factory domains", "Development, Quality, Security &amp; Agents KPIs"),
     ("notebooks.html", "Lab notebook", "Experiments, failures and lessons", None),
 ]
@@ -89,7 +89,7 @@ def footer(cur: str) -> str:
       </div>
       <div class="footer-bottom">
         <span>Site content: MIT License. Original repositories: Apache-2.0 or MIT (see each repo's LICENSE). Forked/derived repositories: respective upstream licenses.</span>
-        <span>Version: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4">v0.3.4</a></span>
+        <span>Version: <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.7">v0.3.7</a></span>
       </div>
     </div>
   </footer>
