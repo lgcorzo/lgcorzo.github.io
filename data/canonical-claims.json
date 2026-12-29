@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-12-28",
+  "as_of_date": "2026-12-29",
   "source_repository": {
     "repository": "lgcorzo/rust_CACD_autonomous_factory",
     "branch": "main",
     "release_tag": "v0.3.5",
     "release_commit_sha": "0f122f4b78745dd13203dad16a9799df9f6d935a",
-    "commit_sha": "28e8d59c747a",
+    "commit_sha": "5f0a147968d3",
     "audit_directory": "docs/audit"
   },
   "sandbox_profiles": {
@@ -37,8 +37,8 @@
     "total_public_forks": 42,
     "fork_category_counts": {
       "agent_and_spec_tooling": 4,
-      "memory_documentation_and_gateway": 4,
-      "storage_platform": 10,
+      "memory_documentation_and_gateway": 5,
+      "storage_platform": 9,
       "go_libraries": 17,
       "experiments_and_learning": 6
     },
