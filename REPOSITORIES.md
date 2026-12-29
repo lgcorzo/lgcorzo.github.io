@@ -22,7 +22,7 @@ Dark Gravity Autonomous Software Factory
 │   ├── llmops-python-package          # ISO 42010/15289 LLMOps platform (Hatchet DSL, MCP registry, OpenWiki)
 │   └── fastapi-autogen-team           # High-throughput Rust (Axum + Rig) streaming SSE multi-agent squad service
 │
-└── Maintained Sovereign Infrastructure Forks (42 forks under MAINTAINED_FORK_PROFILE)
+└── Maintained Sovereign Infrastructure Forks (41 active forks under MAINTAINED_FORK_PROFILE; kes archived/FROZEN_READONLY)
     ├── R2R-Engine / R2R-Application   # Hybrid pgvector + Leiden GraphRAG corporate memory
     ├── dark-litellm                   # Sovereign LLM router & FinOps X-Vtag priority policy gateway
     ├── deepwiki-rs                    # Tree-sitter Rust AST analyzer & Orphan Symbol Rate (OSR < 5%) verifier
