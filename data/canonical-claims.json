@@ -31,10 +31,10 @@
   "repository_statistics": {
     "public_repositories_total": 63,
     "active_public_repositories": 61,
-    "original_repositories": 21,
-    "active_original_repositories": 20,
-    "maintained_forks": 41,
-    "total_public_forks": 42,
+    "original_repositories": 22,
+    "active_original_repositories": 21,
+    "maintained_forks": 40,
+    "total_public_forks": 41,
     "fork_category_counts": {
       "agent_and_spec_tooling": 4,
       "memory_documentation_and_gateway": 5,
@@ -43,9 +43,9 @@
       "experiments_and_learning": 6
     },
     "historical_portfolio_total_with_private_and_archived": 69,
-    "definition": "63 total public GitHub repositories (21 non-fork [original + derived mirrors] + 42 forks) = 61 active public (20 active non-fork + 41 active maintained forks) + 2 archived public (lgcorzo/kes [fork, FROZEN_READONLY] and lgcorzo/devops_job_shop_scheduling [original]), verified via live GitHub API on 2026-12-29.",
-    "source_command": "gh repo list lgcorzo --limit 100 --json name,isFork,isArchived,isPrivate",
-    "derived_repositories": 15,
+    "definition": "63 total public GitHub repositories (22 non-fork [original + derived mirrors] + 41 forks) = 61 active public (21 active non-fork + 40 active maintained forks) + 2 archived public (lgcorzo/kes [fork, FROZEN_READONLY] and lgcorzo/devops_job_shop_scheduling [original]), verified via live GitHub API on 2026-12-29.",
+    "source_command": "gh api --paginate 'users/lgcorzo/repos?per_page=100' --jq '.[] | {name,fork,archived}'",
+    "derived_repositories": 14,
     "archived_public_repositories": 2,
     "public_repositories_including_archived": 63
   },

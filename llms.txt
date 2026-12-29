@@ -1,15 +1,15 @@
 # Dark Gravity — Autonomous Portfolio Engineering (lgcorzo.github.io)
 
-> Independent personal research and engineering lab by `@lgcorzo`, operating a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`) across a heterogeneous 66-repository public portfolio. **AI agents operate. Sandboxes contain. Evidence proves. Humans govern.**
+> Independent personal research and engineering lab by `@lgcorzo`, operating a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`) across a heterogeneous 63-repository public portfolio. **AI agents operate. Sandboxes contain. Evidence proves. Humans govern.**
 
-## Canonical Facts (checked 2026-12-08)
-- **Core Repository**: https://github.com/lgcorzo/rust_CACD_autonomous_factory (Apache-2.0, Rust Edition 2024 / 2021, 5 crates, release `v0.3.4`)
+## Canonical Facts (checked 2026-12-29)
+- **Core Repository**: https://github.com/lgcorzo/rust_CACD_autonomous_factory (Apache-2.0, Rust Edition 2024, 5 crates, release `v0.3.7`)
 - **Pipeline**: 5 durable Hatchet steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) after Kafka ingestion (6 stages end to end).
 - **Portfolio Execution Waves (Spec 004)**: Sequential ("one by one") rollout across **Wave 0 (Canary)**, **Wave 1 (Owned Apps)**, **Wave 2 (Strategic Forks)**, **Wave 3 (Infrastructure)**, and **Wave 4 (Public Portal)** — plus explicit "When NOT to Act" guardrails (`lgcorzo/kes` `FROZEN_READONLY`, self-referential safety guard, and non-intrusive `MAINTAINED_FORK_PROFILE`).
-- **Isolation**: `gVisor` (`runsc`) container sandboxing; micro-sandbox (`30Mi` RAM / `250m` CPU) and compilation sandbox (`512Mi` RAM / `500m` CPU).
+- **Isolation**: `gVisor` (`runsc`) container sandboxing; micro-sandbox (`30Mi` RAM / `250m` CPU) and compilation sandbox (`512Mi` RAM / `500m` CPU; updated to `4Gi`/`8Gi` in Spec 013 cluster manifests).
 - **Human-in-the-Loop (HITL)**: Agents never auto-merge to `main`.
 - **Compliance**: Aligned with / informed by EU AI Act, SOC 2, and ISO/IEC 42010; **no third-party certification is claimed**.
-- **Portfolio**: 64 active public repositories (22 non-fork [7 original + 15 derived] + 41 maintained forks) + 2 archived public repositories (`66` public total).
+- **Portfolio**: 63 public repositories (61 active + 2 archived [`lgcorzo/kes`, `lgcorzo/devops_job_shop_scheduling`]) = 22 non-fork (original + derived mirrors) + 41 forks (40 active + 1 archived `kes`).
 
 ## Key Pages
 - [Home](https://lgcorzo.github.io/)

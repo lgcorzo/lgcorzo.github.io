@@ -153,13 +153,16 @@ def render_inventory(canonical: dict) -> str:
     as_of = html.escape(canonical["as_of_date"])
     stats = canonical["repository_statistics"]
     total = stats["public_repositories_total"]
-    orig = stats["original_repositories"]
-    forks = stats["maintained_forks"]
+    active = stats["active_public_repositories"]
+    archived = stats["archived_public_repositories"]
+    non_forks = stats["original_repositories"]
+    forks = stats["total_public_forks"]
     hist = stats["historical_portfolio_total_with_private_and_archived"]
     return (
         "        <p>\n"
         f"          The ecosystem comprises <strong>{total} public repositories</strong> on GitHub "
-        f"(<strong>{orig} original</strong> source repositories + <strong>{forks} maintained</strong> open-source forks; "
+        f"(<strong>{non_forks} non-fork</strong> [original + derived mirrors] + <strong>{forks} forks</strong> = "
+        f"<strong>{active} active</strong> + <strong>{archived} archived</strong>; "
         f"historical EXP-2026-011/012 audits also included {hist - total} private/archived repositories = {hist} total), "
         f"reconciled on <code>{as_of}</code>:\n"
         "        </p>"
