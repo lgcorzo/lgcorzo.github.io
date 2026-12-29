@@ -1,0 +1,107 @@
+name: Portfolio Governance Audit (Read-Only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "docs/**"
+      - "*.html"
+      - "REPOSITORIES.md"
+      - "scripts/**"
+      - "tools/**"
+      - "tests/**"
+      - ".github/workflows/portfolio-governance.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "docs/**"
+      - "*.html"
+      - "REPOSITORIES.md"
+      - "scripts/**"
+      - "tools/**"
+      - "tests/**"
+      - ".github/workflows/portfolio-governance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance-checks:
+    name: Validate Inventory, Claims, Evidence & Governance Report
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --upgrade pip && python3 -m pip install -r tools/requirements-knowledge.txt
+
+      - name: Run governance checks and emit machine-readable report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, subprocess, sys
+          checks = [
+              ("evidence_manifest", ["python3", "tools/build_evidence_manifest.py", "--check"], True),
+              ("portal_ssot_sync", ["python3", "tools/sync_portal_from_canonical.py", "--check"], True),
+              ("evidence_shas", ["python3", "scripts/verify_evidence_shas.py"], True),
+              ("ecosystem_knowledge", ["python3", "scripts/verify_ecosystem_knowledge.py", "--public-only"], True),
+              ("public_claims", ["python3", "scripts/check_public_claims.py"], True),
+              ("strict_consistency", ["python3", "scripts/check_strict_consistency.py", "--strict", "--dry-run", "--portal", "."], False),
+              ("pytest_suite", ["pytest", "-q"], True),
+          ]
+          results = []
+          critical_failures = 0
+          warnings = 0
+          for name, cmd, critical in checks:
+              proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+              ok = proc.returncode == 0
+              if not ok:
+                  if critical:
+                      critical_failures += 1
+                  else:
+                      warnings += 1
+              results.append({
+                  "check": name,
+                  "critical": critical,
+                  "status": "PASS" if ok else ("FAIL" if critical else "WARN"),
+                  "returncode": proc.returncode,
+                  "stdout_tail": proc.stdout[-1200:],
+                  "stderr_tail": proc.stderr[-800:],
+              })
+              print(f"[{results[-1]['status']}] {name} (rc={proc.returncode})")
+              if not ok:
+                  print(proc.stdout[-800:])
+                  print(proc.stderr[-800:], file=sys.stderr)
+          report = {
+              "schema_version": "1.0",
+              "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "critical_failures": critical_failures,
+              "warnings": warnings,
+              "overall_status": "FAIL" if critical_failures else ("PASS_WITH_WARNINGS" if warnings else "PASS"),
+              "checks": results,
+          }
+          with open("portfolio-governance-report.json", "w", encoding="utf-8") as fh:
+              json.dump(report, fh, indent=2)
+              fh.write("\n")
+          sys.exit(1 if critical_failures else 0)
+          PY
+
+      - name: Upload governance report artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: portfolio-governance-report
+          path: portfolio-governance-report.json
+          retention-days: 30

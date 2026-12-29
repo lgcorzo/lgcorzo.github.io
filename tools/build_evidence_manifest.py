@@ -15,6 +15,8 @@ import pathlib
 import re
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_PATH = REPO_ROOT / "data" / "evidence-manifest.json"
@@ -43,16 +45,25 @@ def sha256_file(path: pathlib.Path) -> str:
 
 
 def sha256_git_blob(repo_dir: pathlib.Path, commit: str, rel_path: str) -> str | None:
-    if not (repo_dir / ".git").exists():
-        return None
-    proc = subprocess.run(
-        ["git", "-C", str(repo_dir), "show", f"{commit}:{rel_path}"],
-        capture_output=True,
-        check=False,
-    )
-    if proc.returncode != 0:
-        return None
-    return hashlib.sha256(proc.stdout).hexdigest()
+    if (repo_dir / ".git").exists():
+        proc = subprocess.run(
+            ["git", "-C", str(repo_dir), "show", f"{commit}:{rel_path}"],
+            capture_output=True,
+            check=False,
+        )
+        if proc.returncode == 0:
+            return hashlib.sha256(proc.stdout).hexdigest()
+    # CI fallback: fetch exact immutable 40-char commit blob from raw.githubusercontent.com
+    # when the sibling repository is not checked out locally.
+    if SHA40_RE.match(commit):
+        url = f"https://raw.githubusercontent.com/lgcorzo/{repo_dir.name}/{commit}/{rel_path}"
+        try:
+            with urllib.request.urlopen(url, timeout=30) as resp:
+                if resp.status == 200:
+                    return hashlib.sha256(resp.read()).hexdigest()
+        except (urllib.error.URLError, TimeoutError):
+            return None
+    return None
 
 
 def load_as_of_date() -> str:
