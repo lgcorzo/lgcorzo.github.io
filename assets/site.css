@@ -903,3 +903,43 @@ abbr[title] {
   color: #00f0ff;
   margin-bottom: 0.35rem;
 }
+
+@media (prefers-color-scheme: light) {
+  .status-ci-tested {
+    background: rgba(14, 116, 144, 0.10);
+    color: #0e7490;
+    border-color: rgba(14, 116, 144, 0.35);
+  }
+  .status-ci-tested::before { background: #0e7490; }
+
+  .status-live-observed {
+    background: rgba(4, 120, 87, 0.10);
+    color: #047857;
+    border-color: rgba(4, 120, 87, 0.35);
+  }
+  .status-live-observed::before { background: #047857; }
+
+  .status-independently-verified {
+    background: rgba(107, 33, 168, 0.10);
+    color: #6b21a8;
+    border-color: rgba(107, 33, 168, 0.35);
+  }
+  .status-independently-verified::before { background: #6b21a8; }
+
+  .status-demonstration {
+    background: rgba(51, 65, 85, 0.10);
+    color: #334155;
+    border-color: rgba(51, 65, 85, 0.35);
+  }
+  .status-demonstration::before { background: #334155; }
+
+  .loop-step {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+
+  .loop-num,
+  .audience-badge {
+    color: #0e7490;
+  }
+}
