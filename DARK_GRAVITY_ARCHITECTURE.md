@@ -98,7 +98,7 @@ Dark Gravity operates on an **"On-The-Loop" / Human-in-the-Loop (HITL)** supervi
 
 ### 4. Strategic Forking of Principal Open-Source Projects & Code Quality Governance
 
-A defining architectural principle of the `@lgcorzo` lab is that **principal open-source dependencies required by the autonomous factory are forked and maintained under our own strict code quality, security, and release governance** (42 forked repositories plus 14 independently maintained upstream mirrors across 66 public repositories).
+A defining architectural principle of the `@lgcorzo` lab is that **principal open-source dependencies required by the autonomous factory are forked and maintained under our own strict code quality, security, and release governance** (41 GitHub forks [40 active + 1 archived `kes`] plus 14 derived upstream mirrors included inside the 22 non-fork count across 63 public repositories — 61 active + 2 archived, reconciled 2026-12-30).
 
 #### Why We Fork Principal Projects
 Autonomous software factories cannot depend on unpinned upstream rolling branches without inheriting systemic fragility:

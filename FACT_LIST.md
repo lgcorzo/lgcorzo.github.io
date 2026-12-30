@@ -16,8 +16,8 @@ This fact list serves as the canonical source of truth for the `lgcorzo.github.i
   - Rust Edition 2024, `rust-version = "1.85"`.
   - *Source Path*: `rust_CACD_autonomous_factory/Cargo.toml:4`.
 - **Release Version**:
-  - Tagged `v0.3.4` (latest release tag, commit `0a191808`, `main` `f62fa922`).
-  - *Source Path*: `gh release list -R lgcorzo/rust_CACD_autonomous_factory --limit 1` -> `v0.3.4`.
+  - Tagged `v0.3.7` (latest release tag, commit `af839a12`; historical E2E provenance run observed on `v0.3.4`, `0a191808`, `main` `f62fa922`).
+  - *Source Path*: `gh release list -R lgcorzo/rust_CACD_autonomous_factory --limit 1` -> `v0.3.7`.
 
 ---
 
@@ -92,8 +92,8 @@ This fact list serves as the canonical source of truth for the `lgcorzo.github.i
 
 ## 6. GitHub Profile & Repository Counts
 - **Verified Account Totals** (`gh repo list lgcorzo` as of 2026-10-31):
-  - **72 total repositories** (64 public, 8 private).
-  - **42 forked repositories** (including SDD tools, semantic memory, LLM proxies, and MinIO storage stack).
+  - **71 total repositories** (`63` public, `8` private; `61` active public + `2` archived public).
+  - **41 forked repositories** (`40` active + `1` archived `kes`; `14` derived upstream mirrors are inside the `22` non-fork count).
   - *Source Path*: GitHub GraphQL/REST API via `gh repo list lgcorzo --limit 100 --json name,isFork,visibility`.
 
 ---

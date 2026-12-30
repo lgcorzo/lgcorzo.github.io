@@ -6,7 +6,7 @@
     "branch": "main",
     "release_tag": "v0.3.7",
     "release_commit_sha": "af839a1274a2d00beca852320b7cd2a04adeb08d",
-    "commit_sha": "09a5e0c23b0e",
+    "commit_sha": "ac8c7aca2942",
     "audit_directory": "docs/audit"
   },
   "sandbox_profiles": {
@@ -18,7 +18,8 @@
     "compilation_sandbox": {
       "memory_limit": "512Mi",
       "cpu_limit": "500m",
-      "purpose": "Rust/Python compilation and test execution"
+      "spec_013_cluster_limit": "4Gi RAM / 2000m CPU (large-build-sandbox: 8Gi RAM / 4000m CPU)",
+      "purpose": "Rust/Python compilation and test execution (512Mi/500m baseline; raised to 4Gi/2000m in Spec 013 cluster manifests)"
     }
   },
   "assurance_levels": {
@@ -77,8 +78,8 @@
     {
       "fact_id": "FACT-SANDBOX-ISOLATION",
       "category": "security",
-      "claim": "Untrusted execution routes through SandboxDriver and Kubernetes Jobs in factory-sandboxes/development using RuntimeClass=gvisor (runsc), PodSecurity restricted, dual resource profiles (30Mi/250m micro-sandbox and 512Mi/500m compilation-sandbox), and fail-closed zero-trust admission across all environments.",
-      "verification_status": "live_observed",
+      "claim": "Untrusted execution routes through SandboxDriver and Kubernetes Jobs in factory-sandboxes/development using RuntimeClass=gvisor (runsc), PodSecurity restricted, dual resource profiles (30Mi/250m micro-sandbox; 512Mi/500m compilation-sandbox baseline, raised to 4Gi/2000m and 8Gi/4000m large-build in Spec 013 cluster manifests), and fail-closed zero-trust admission across all environments. Remains ci_tested (TESTED) while AUD-010 is open.",
+      "verification_status": "ci_tested",
       "evidence_source": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/evidence/security/live-gvisor-isolation.json",
       "required_pages": [
         "index.html",

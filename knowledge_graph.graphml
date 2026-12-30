@@ -21,7 +21,7 @@
     <node id="ADR-008">
       <data key="d_entity_type">ArchitectureDecision</data>
       <data key="d_label">ADR-008: Adoption of Google AX Declarative Patterns, CRD Scope, and SSOT Reconciliation Contract (v3.1)</data>
-      <data key="d_summary">Status: accepted. Source: rust_CACD_autonomous_factory/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md.</data>
+      <data key="d_summary">ADR-008 v3 (accepted) plus v3.1 amendment (proposed) resolving workspace↔mission cardinality, spec mutability, and the scope of the 30Mi/250m resource bound.</data>
       <data key="d_verification_status">verified</data>
       <data key="d_canonical_url">https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/main/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md</data>
       <data key="d_properties_json">{"adr_status": "accepted", "date": "2026-11-12", "governs": ["repo:rust_CACD_autonomous_factory", "repo:internal-gitops-control-plane", "svc:hatchet", "svc:gvisor"], "source_path": "rust_CACD_autonomous_factory/wiki/architecture/decisions/adr-008-google-ax-crd-workspace-standard-v3.1.md"}</data>
@@ -210,14 +210,6 @@
       <data key="d_canonical_url">https://lgcorzo.github.io/RESEARCH.md#rq4</data>
       <data key="d_properties_json">{"evaluation_status": "partially_supported", "linked_experiments": ["EXP-2026-002", "EXP-2026-003", "EXP-2026-008", "EXP-2026-009", "EXP-2026-010", "EXP-2026-013", "EXP-2026-014", "EXP-2026-015", "EXP-2026-016", "EXP-2026-017", "EXP-2026-018", "EXP-2026-019"], "question": "Can structured, AST- and GraphRAG-grounded agentic workflows outperform ad-hoc workflows on reliability and token efficiency?", "target_metrics": ["agents.autonomous_completion_rate_pct", "quality.pr_acceptance_rate_pct", "quality.defect_density_per_kloc", "development.deployment_frequency_per_week"]}</data>
     </node>
-    <node id="agent:aethelgard">
-      <data key="d_entity_type">Agent</data>
-      <data key="d_label">Aethelgard</data>
-      <data key="d_summary">Role: reviewer. Phases: sast-llm-judge-gate. Auth: LiteLLM Frontier Route.</data>
-      <data key="d_verification_status">implemented</data>
-      <data key="d_canonical_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
-      <data key="d_properties_json">{"execution_phases": ["sast-llm-judge-gate"], "hitl_constrained": true, "home_repo": "repo:rust_CACD_autonomous_factory", "nhi_auth_method": "LiteLLM Frontier Route", "role": "reviewer", "sandbox_profile": "hardened_k8s_pod"}</data>
-    </node>
     <node id="agent:auditor">
       <data key="d_entity_type">Agent</data>
       <data key="d_label">AuditorAgent</data>
@@ -273,6 +265,14 @@
       <data key="d_verification_status">implemented</data>
       <data key="d_canonical_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
       <data key="d_properties_json">{"execution_phases": ["rustant-plan", "rustant-review"], "hitl_constrained": true, "home_repo": "repo:rust_CACD_autonomous_factory", "nhi_auth_method": "Ed25519 W3C-VC + Vault JIT (54.2 ns ZeroizeOnDrop)", "role": "planner", "sandbox_profile": "hardened_k8s_pod"}</data>
+    </node>
+    <node id="agent:sast-reviewer">
+      <data key="d_entity_type">Agent</data>
+      <data key="d_label">SAST Diff Reviewer</data>
+      <data key="d_summary">Role: reviewer. Phases: sast-llm-judge-gate. Auth: LiteLLM Frontier Route.</data>
+      <data key="d_verification_status">implemented</data>
+      <data key="d_canonical_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
+      <data key="d_properties_json">{"execution_phases": ["sast-llm-judge-gate"], "hitl_constrained": true, "home_repo": "repo:rust_CACD_autonomous_factory", "nhi_auth_method": "LiteLLM Frontier Route", "role": "reviewer", "sandbox_profile": "hardened_k8s_pod"}</data>
     </node>
     <node id="agent:zeroclaw">
       <data key="d_entity_type">Agent</data>
@@ -1335,11 +1335,6 @@
       <data key="d_evidence_url">https://github.com/lgcorzo/rust_CACD_autonomous_factory</data>
       <data key="d_confidence">documented</data>
     </edge>
-    <edge id="edge:repo:rust_CACD_autonomous_factory--EXECUTES_AGENT--agent:aethelgard" source="repo:rust_CACD_autonomous_factory" target="agent:aethelgard">
-      <data key="d_relation">EXECUTES_AGENT</data>
-      <data key="d_evidence_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
-      <data key="d_confidence">documented</data>
-    </edge>
     <edge id="edge:repo:rust_CACD_autonomous_factory--EXECUTES_AGENT--agent:auditor" source="repo:rust_CACD_autonomous_factory" target="agent:auditor">
       <data key="d_relation">EXECUTES_AGENT</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
@@ -1366,6 +1361,11 @@
       <data key="d_confidence">documented</data>
     </edge>
     <edge id="edge:repo:rust_CACD_autonomous_factory--EXECUTES_AGENT--agent:rustant" source="repo:rust_CACD_autonomous_factory" target="agent:rustant">
+      <data key="d_relation">EXECUTES_AGENT</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
+      <data key="d_confidence">documented</data>
+    </edge>
+    <edge id="edge:repo:rust_CACD_autonomous_factory--EXECUTES_AGENT--agent:sast-reviewer" source="repo:rust_CACD_autonomous_factory" target="agent:sast-reviewer">
       <data key="d_relation">EXECUTES_AGENT</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
       <data key="d_confidence">documented</data>
@@ -1500,11 +1500,6 @@
       <data key="d_evidence_url">https://lgcorzo.github.io/docs/auditor/ecosystem.md</data>
       <data key="d_confidence">documented</data>
     </edge>
-    <edge id="edge:svc:hatchet--EXECUTES_AGENT--agent:aethelgard" source="svc:hatchet" target="agent:aethelgard">
-      <data key="d_relation">EXECUTES_AGENT</data>
-      <data key="d_evidence_url">https://lgcorzo.github.io/architecture.html</data>
-      <data key="d_confidence">documented</data>
-    </edge>
     <edge id="edge:svc:hatchet--EXECUTES_AGENT--agent:auditor" source="svc:hatchet" target="agent:auditor">
       <data key="d_relation">EXECUTES_AGENT</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/architecture.html</data>
@@ -1536,6 +1531,11 @@
       <data key="d_confidence">documented</data>
     </edge>
     <edge id="edge:svc:hatchet--EXECUTES_AGENT--agent:rustant" source="svc:hatchet" target="agent:rustant">
+      <data key="d_relation">EXECUTES_AGENT</data>
+      <data key="d_evidence_url">https://lgcorzo.github.io/architecture.html</data>
+      <data key="d_confidence">documented</data>
+    </edge>
+    <edge id="edge:svc:hatchet--EXECUTES_AGENT--agent:sast-reviewer" source="svc:hatchet" target="agent:sast-reviewer">
       <data key="d_relation">EXECUTES_AGENT</data>
       <data key="d_evidence_url">https://lgcorzo.github.io/architecture.html</data>
       <data key="d_confidence">documented</data>

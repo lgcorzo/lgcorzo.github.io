@@ -95,8 +95,11 @@ def render_capabilities(canonical: dict, manifest: dict) -> str:
         ),
         (
             "gVisor sandbox isolation (FR-008 / CTRL-02)",
-            '<span class="status-tag status-live-observed">Live observed</span>',
-            f"<code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, dual resource profiles ({micro_str} and {comp_str}), and ValidatingAdmissionPolicy bounds. <a href=\"evidence.html#DG-SEC-001\"><code>DG-SEC-001</code></a>",
+            '<span class="status-tag {sec_cls}">{sec_label}</span>'.format(
+                sec_cls=LEVEL_LABELS[records["DG-SEC-001"]["level"]][0],
+                sec_label=LEVEL_LABELS[records["DG-SEC-001"]["level"]][1],
+            ),
+            f"<code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, dual resource profiles ({micro_str} and {comp_str} baseline; <code>4Gi</code>/<code>2000m</code> &amp; <code>8Gi</code>/<code>4000m</code> Spec 013), and ValidatingAdmissionPolicy bounds (remains <code>TESTED</code> pending <code>AUD-010</code>). <a href=\"evidence.html#DG-SEC-001\"><code>DG-SEC-001</code></a>",
         ),
         (
             "Adversarial SAST &amp; webhook hardening",
@@ -111,7 +114,7 @@ def render_capabilities(canonical: dict, manifest: dict) -> str:
         (
             "Read-only Rust <code>dark-gravity-mcp</code> &amp; KG",
             '<span class="status-tag status-ci-tested">CI tested</span>',
-            f"6 read-only tools &amp; 7 <code>dark-gravity://</code> resources over triple-format Knowledge Graph (<code>&lt; 100 ms</code> p95). <a href=\"evidence.html#{html.escape(records['DG-MCP-001']['id'])}\"><code>DG-MCP-001</code></a>",
+            f"6 read-only tools &amp; 8 <code>dark-gravity://</code> resources over triple-format Knowledge Graph (<code>&lt; 100 ms</code> p95). <a href=\"evidence.html#{html.escape(records['DG-MCP-001']['id'])}\"><code>DG-MCP-001</code></a>",
         ),
         (
             "Vertex 4 HITL &amp; FinOps guardrails",

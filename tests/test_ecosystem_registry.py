@@ -42,7 +42,7 @@ def test_check_repo_directory_rejects_uppercase_agents_and_oversize_manifest(tmp
     repo.mkdir()
     (repo / "AGENTS.MD").write_text("<!-- DARK-GRAVITY-CONTEXT:START --><!-- DARK-GRAVITY-CONTEXT:END -->", encoding="utf-8")
     (repo / "ARCHITECTURE.md").write_text("# Arch\n", encoding="utf-8")
-    (repo / "REPOSITORIES.md").write_text("64", encoding="utf-8")
+    (repo / "REPOSITORIES.md").write_text("63", encoding="utf-8")
     oversize_body = "word " * 1000
     (repo / "DARK_GRAVITY_MANIFEST.md").write_text(
         f"---\nmanifest_version: '1.0'\nplatform: Dark Gravity\ncanonical_hub: https://lgcorzo.github.io/start-here\nauditor_pack: https://lgcorzo.github.io/docs/auditor/\nmcp_server: dark-gravity-mcp\nknowledge_graph: https://lgcorzo.github.io/knowledge_graph.json\n---\n{oversize_body}",
