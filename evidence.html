@@ -74,11 +74,11 @@
 
       <section id="cards">
         <!--CANONICAL:EVIDENCE_CARDS-->
-        <h2>Verifiable Capability Cards (Checked 2026-12-29)</h2>
+        <h2>Verifiable Capability Cards (Checked 2026-12-30)</h2>
         <div class="grid-2">
           <article class="card" id="DG-SEC-001">
             <h3><code>DG-SEC-001</code> &mdash; gVisor Sandbox Isolation (FR-008 / CTRL-02)</h3>
-            <p><span class="status-tag status-live-observed">Live observed</span></p>
+            <p><span class="status-tag status-ci-tested">CI tested</span></p>
             <p><strong>Claim:</strong> Untrusted workloads execute inside Kubernetes Jobs in factory-sandboxes using RuntimeClass=gvisor (runsc), PodSecurity restricted, dual resource profiles (30Mi/250m micro-sandbox and 512Mi/500m compilation-sandbox), and ValidatingAdmissionPolicy bounds.</p>
             <ul>
               <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/f62fa9221f5dd84add5836ec899f6aeb168f29b3" rel="noopener noreferrer" target="_blank"><code>f62fa922</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
@@ -86,8 +86,8 @@
               <li><strong>Evidence SHA-256:</strong> <code title="eb255d8816d029d999c234406256fc16a19a7fbb908b34768fb1728c038eb03a">eb255d8816d029d9&hellip;</code> (<code>live-gvisor-isolation.json</code>)</li>
               <li><strong>Local snapshot SHA-256:</strong> <code title="f24d25f34bb9cabed648092de9d09521c9c1609a50c650be1292414645792cb8">f24d25f34bb9cabe&hellip;</code> (<code>SECURITY_REMEDIATION.md</code>)</li>
               <li><strong>Reproduce:</strong> <code>kubectl get runtimeclass gvisor -o jsonpath=&#x27;{.handler}&#x27; &amp;&amp; runsc --version</code></li>
-              <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-29</code></li>
-              <li><strong>Limitations:</strong> Host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner&#x27;s single-node lab cluster; independent third-party audit has not been performed.</li>
+              <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-30</code></li>
+              <li><strong>Limitations:</strong> FR-008/CTRL-02 remains strictly TESTED (ci_tested) while AUD-010 is open; host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner&#x27;s single-node lab cluster, and independent third-party audit has not been performed.</li>
             </ul>
           </article>
 
@@ -101,7 +101,7 @@
               <li><strong>Evidence SHA-256:</strong> <code title="fbf2b8b2d529a74ed9237b9648a05089425bc2933f48b88e5ed477852738af75">fbf2b8b2d529a74e&hellip;</code> (<code>adversarial_suite.rs</code>)</li>
               <li><strong>Local snapshot SHA-256:</strong> <code title="f24d25f34bb9cabed648092de9d09521c9c1609a50c650be1292414645792cb8">f24d25f34bb9cabe&hellip;</code> (<code>SECURITY_REMEDIATION.md</code>)</li>
               <li><strong>Reproduce:</strong> <code>cargo test -p factory-application --test adversarial_suite -- --nocapture &amp;&amp; cargo test -p factory-mcp-server</code></li>
-              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-29</code></li>
+              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-30</code></li>
               <li><strong>Limitations:</strong> 13/40 held-out evasions remain missed; static regex+AST diff inspection is a heuristic tripwire, not a substitute for gVisor isolation or human review.</li>
             </ul>
           </article>
@@ -114,9 +114,9 @@
               <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/f62fa9221f5dd84add5836ec899f6aeb168f29b3" rel="noopener noreferrer" target="_blank"><code>f62fa922</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
               <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md" rel="noopener noreferrer" target="_blank"><code>PROVENANCE_DG_RVP_016.md</code></a></li>
               <li><strong>Evidence SHA-256:</strong> <code title="08d33884139f91420d0fd658f00b1ee1c55906ed0be3a6f43ecf4e458e183737">08d33884139f9142&hellip;</code> (<code>PROVENANCE_DG_RVP_016.md</code>)</li>
-              <li><strong>Local snapshot SHA-256:</strong> <code title="8a74c3b3b7cc1fa10c9172235ebc8dbe2239f2b99821fd80744e52a95ecfc2ae">8a74c3b3b7cc1fa1&hellip;</code> (<code>data/canonical-claims.json</code>)</li>
+              <li><strong>Local snapshot SHA-256:</strong> <code title="c46c791313f26b747a7693168988efb5c9c23f54e45811ef97be14f27ba32e5c">c46c791313f26b74&hellip;</code> (<code>data/canonical-claims.json</code>)</li>
               <li><strong>Reproduce:</strong> <code>kubectl -n agents logs deploy/factory-worker -c worker --tail=50</code></li>
-              <li><strong>Verification:</strong> Owner &bull; <strong>Last checked:</strong> <code>2026-12-29</code></li>
+              <li><strong>Verification:</strong> Owner &bull; <strong>Last checked:</strong> <code>2026-12-30</code></li>
               <li><strong>Limitations:</strong> Observed on a single-node 31 GiB lab cluster; multi-node chaos drills and multi-day soak tests remain Designed.</li>
             </ul>
           </article>
@@ -129,9 +129,9 @@
               <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/021d8a42b51c977cace497653f6caaa8159649c7" rel="noopener noreferrer" target="_blank"><code>021d8a42</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
               <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/021d8a42b51c977cace497653f6caaa8159649c7/crates/factory-cli/src/operator/mod.rs" rel="noopener noreferrer" target="_blank"><code>mod.rs</code></a></li>
               <li><strong>Evidence SHA-256:</strong> <code title="3e951f6ab0454f2350f24eedf75b9f7663ef17ecde8c6d13001c0b710e705b4c">3e951f6ab0454f23&hellip;</code> (<code>mod.rs</code>)</li>
-              <li><strong>Local snapshot SHA-256:</strong> <code title="b132fd170e16fc48a22f26333ab60809f2e8b5979d3f68d8390b0bdcc0f58769">b132fd170e16fc48&hellip;</code> (<code>data/ecosystem-registry.json</code>)</li>
+              <li><strong>Local snapshot SHA-256:</strong> <code title="24cb15d77f158e48d045495d9800457ac7b854d4950b2bcd812b3decd1579485">24cb15d77f158e48&hellip;</code> (<code>data/ecosystem-registry.json</code>)</li>
               <li><strong>Reproduce:</strong> <code>cargo test -p factory-cli --test operator_integration_test</code></li>
-              <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-29</code></li>
+              <li><strong>Verification:</strong> Owner + CI &bull; <strong>Last checked:</strong> <code>2026-12-30</code></li>
               <li><strong>Limitations:</strong> CRD installation, CLI controller wiring, and cluster pod stability are verified separately; large-scale multi-workspace reconciliation stress testing has not been run.</li>
             </ul>
           </article>
@@ -146,7 +146,7 @@
               <li><strong>Evidence SHA-256:</strong> <code title="d0e4c9d80df2c3fadadbf324fb035025c6c4ec3546f28dd8c22c350aa7112014">d0e4c9d80df2c3fa&hellip;</code> (<code>Cargo.toml</code>)</li>
               <li><strong>Local snapshot SHA-256:</strong> <code title="50154382282d2c658e3411c78012932a681014db615f9b94236e0c80de9f0c6e">50154382282d2c65&hellip;</code> (<code>data/metrics.json</code>)</li>
               <li><strong>Reproduce:</strong> <code>cargo test --manifest-path dark-gravity-mcp/Cargo.toml &amp;&amp; pytest -q</code></li>
-              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-29</code></li>
+              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-30</code></li>
               <li><strong>Limitations:</strong> Strictly read-only public documentation server; unmeasured fleet-wide operational KPIs remain labeled UNMEASURED (baseline_pending).</li>
             </ul>
           </article>
@@ -159,9 +159,9 @@
               <li><strong>Source commit:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/commit/f62fa9221f5dd84add5836ec899f6aeb168f29b3" rel="noopener noreferrer" target="_blank"><code>f62fa922</code></a> (<code>lgcorzo/rust_CACD_autonomous_factory</code>)</li>
               <li><strong>Immutable evidence:</strong> <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/wiki/security/hitl_governance.md" rel="noopener noreferrer" target="_blank"><code>hitl_governance.md</code></a></li>
               <li><strong>Evidence SHA-256:</strong> <code title="704ff44283d83f0c12fef56d1b5befaf4b6a594c97878d728f626fe58f2a0030">704ff44283d83f0c&hellip;</code> (<code>hitl_governance.md</code>)</li>
-              <li><strong>Local snapshot SHA-256:</strong> <code title="8a74c3b3b7cc1fa10c9172235ebc8dbe2239f2b99821fd80744e52a95ecfc2ae">8a74c3b3b7cc1fa1&hellip;</code> (<code>data/canonical-claims.json</code>)</li>
+              <li><strong>Local snapshot SHA-256:</strong> <code title="c46c791313f26b747a7693168988efb5c9c23f54e45811ef97be14f27ba32e5c">c46c791313f26b74&hellip;</code> (<code>data/canonical-claims.json</code>)</li>
               <li><strong>Reproduce:</strong> <code>python3 scripts/check_public_claims.py</code></li>
-              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-29</code></li>
+              <li><strong>Verification:</strong> CI &bull; <strong>Last checked:</strong> <code>2026-12-30</code></li>
               <li><strong>Limitations:</strong> HITL Vertices 1-3 remain Designed; only Vertex 4 (manual PR review and merge) is enforced across repository branch protection and agent rules.</li>
             </ul>
           </article>

@@ -2,7 +2,7 @@
 
 This repository (`lgcorzo.github.io`) serves as the public engineering lab portal, interactive architecture showcase, and ecosystem index for [`@lgcorzo`](https://github.com/lgcorzo).
 
-Across **63 public repositories** (`63` active: `22` original-flagged + `41` maintained forks & hardened mirrors, plus `2` archived: `kes` and `devops_job_shop_scheduling`), the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
+Across **63 public repositories** (`61` active + `2` archived [`kes`, `devops_job_shop_scheduling`] = `22` non-fork [`8` original + `14` derived upstream mirrors] + `41` GitHub forks [`40` active + `1` archived `kes`]), the ecosystem is organized around the **Dark Gravity Continuous Agentic / Continuous Deployment (CA/CD) Autonomous Software Factory** and its sovereign infrastructure, cognitive memory, and Spec-Driven Development (SDD) toolchains.
 
 ## Architecture Deep Dives
 
@@ -25,7 +25,7 @@ To maintain strict engineering transparency, every subsystem in the **Dark Gravi
 
 ## 🛡️ 2. Why Principal Open-Source Projects Are Forked & Maintained Under Our Code Quality Rules
 
-Out of the public repositories in the `@lgcorzo` lab, **41 are active strategic forks** (plus 14 independently maintained upstream mirrors; `kes` is archived / `FROZEN_READONLY`) of principal open-source projects spanning **Spec-Driven Development (SDD)**, **Agentic Frameworks**, **GraphRAG & Semantic Memory**, **AST Documentation**, and **High-Performance S3 Storage / SIMD Cryptography**.
+Out of the **63 public repositories** in the `@lgcorzo` lab, **41 are GitHub forks** (`40` active strategic forks + `kes` archived / `FROZEN_READONLY`), and **22 are non-fork repositories** (`8` original projects + `14` derived upstream mirrors uploaded as standalone repos — included inside the `22` non-fork count, not added on top of the `41` forks) of principal open-source projects spanning **Spec-Driven Development (SDD)**, **Agentic Frameworks**, **GraphRAG & Semantic Memory**, **AST Documentation**, and **High-Performance S3 Storage / SIMD Cryptography**.
 
 ### Why We Fork Principal Upstream Projects
 Relying directly on unpinned upstream repositories or public container registries (`docker.io`, `quay.io`, PyPI/Crates rolling branches) introduces four critical risks to an autonomous software factory:

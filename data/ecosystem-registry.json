@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-12-29",
+  "as_of_date": "2026-12-30",
   "statistics_ref": "data/canonical-claims.json",
   "repository_statistics": {
     "public_repositories_total": 63,

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-29T23:41:41Z",
+  "generated_at": "2026-12-30T09:33:23Z",
   "assurance_levels": [
     "designed",
     "implemented",
@@ -12,7 +12,7 @@
     {
       "id": "DG-SEC-001",
       "title": "gVisor Sandbox Isolation (FR-008 / CTRL-02)",
-      "level": "live_observed",
+      "level": "ci_tested",
       "claim": "Untrusted workloads execute inside Kubernetes Jobs in factory-sandboxes using RuntimeClass=gvisor (runsc), PodSecurity restricted, dual resource profiles (30Mi/250m micro-sandbox and 512Mi/500m compilation-sandbox), and ValidatingAdmissionPolicy bounds.",
       "source_repository": "lgcorzo/rust_CACD_autonomous_factory",
       "source_commit": "f62fa9221f5dd84add5836ec899f6aeb168f29b3",
@@ -23,8 +23,8 @@
       "reproduce_command": "kubectl get runtimeclass gvisor -o jsonpath='{.handler}' && runsc --version",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/actions",
       "verification_scope": "Owner + CI",
-      "last_checked": "2026-12-29T23:41:41Z",
-      "limitations": "Host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner's single-node lab cluster; independent third-party audit has not been performed."
+      "last_checked": "2026-12-30T09:33:23Z",
+      "limitations": "FR-008/CTRL-02 remains strictly TESTED (ci_tested) while AUD-010 is open; host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner's single-node lab cluster, and independent third-party audit has not been performed."
     },
     {
       "id": "DG-SEC-002",
@@ -40,7 +40,7 @@
       "reproduce_command": "cargo test -p factory-application --test adversarial_suite -- --nocapture && cargo test -p factory-mcp-server",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/879",
       "verification_scope": "CI",
-      "last_checked": "2026-12-29T23:41:41Z",
+      "last_checked": "2026-12-30T09:33:23Z",
       "limitations": "13/40 held-out evasions remain missed; static regex+AST diff inspection is a heuristic tripwire, not a substitute for gVisor isolation or human review."
     },
     {
@@ -53,11 +53,11 @@
       "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md",
       "local_artifact": "data/canonical-claims.json",
       "sha256": "08d33884139f91420d0fd658f00b1ee1c55906ed0be3a6f43ecf4e458e183737",
-      "local_sha256": "8a74c3b3b7cc1fa10c9172235ebc8dbe2239f2b99821fd80744e52a95ecfc2ae",
+      "local_sha256": "c46c791313f26b747a7693168988efb5c9c23f54e45811ef97be14f27ba32e5c",
       "reproduce_command": "kubectl -n agents logs deploy/factory-worker -c worker --tail=50",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4",
       "verification_scope": "Owner",
-      "last_checked": "2026-12-29T23:41:41Z",
+      "last_checked": "2026-12-30T09:33:23Z",
       "limitations": "Observed on a single-node 31 GiB lab cluster; multi-node chaos drills and multi-day soak tests remain Designed."
     },
     {
@@ -70,11 +70,11 @@
       "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/021d8a42b51c977cace497653f6caaa8159649c7/crates/factory-cli/src/operator/mod.rs",
       "local_artifact": "data/ecosystem-registry.json",
       "sha256": "3e951f6ab0454f2350f24eedf75b9f7663ef17ecde8c6d13001c0b710e705b4c",
-      "local_sha256": "b132fd170e16fc48a22f26333ab60809f2e8b5979d3f68d8390b0bdcc0f58769",
+      "local_sha256": "24cb15d77f158e48d045495d9800457ac7b854d4950b2bcd812b3decd1579485",
       "reproduce_command": "cargo test -p factory-cli --test operator_integration_test",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877",
       "verification_scope": "Owner + CI",
-      "last_checked": "2026-12-29T23:41:41Z",
+      "last_checked": "2026-12-30T09:33:23Z",
       "limitations": "CRD installation, CLI controller wiring, and cluster pod stability are verified separately; large-scale multi-workspace reconciliation stress testing has not been run."
     },
     {
@@ -91,7 +91,7 @@
       "reproduce_command": "cargo test --manifest-path dark-gravity-mcp/Cargo.toml && pytest -q",
       "ci_run": "https://github.com/lgcorzo/lgcorzo.github.io/pull/71",
       "verification_scope": "CI",
-      "last_checked": "2026-12-29T23:41:41Z",
+      "last_checked": "2026-12-30T09:33:23Z",
       "limitations": "Strictly read-only public documentation server; unmeasured fleet-wide operational KPIs remain labeled UNMEASURED (baseline_pending)."
     },
     {
@@ -104,11 +104,11 @@
       "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/wiki/security/hitl_governance.md",
       "local_artifact": "data/canonical-claims.json",
       "sha256": "704ff44283d83f0c12fef56d1b5befaf4b6a594c97878d728f626fe58f2a0030",
-      "local_sha256": "8a74c3b3b7cc1fa10c9172235ebc8dbe2239f2b99821fd80744e52a95ecfc2ae",
+      "local_sha256": "c46c791313f26b747a7693168988efb5c9c23f54e45811ef97be14f27ba32e5c",
       "reproduce_command": "python3 scripts/check_public_claims.py",
       "ci_run": "https://github.com/lgcorzo/lgcorzo.github.io/actions/workflows/site-consistency.yml",
       "verification_scope": "CI",
-      "last_checked": "2026-12-29T23:41:41Z",
+      "last_checked": "2026-12-30T09:33:23Z",
       "limitations": "HITL Vertices 1-3 remain Designed; only Vertex 4 (manual PR review and merge) is enforced across repository branch protection and agent rules."
     }
   ]

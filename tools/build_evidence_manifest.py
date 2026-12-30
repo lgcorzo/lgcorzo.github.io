@@ -100,7 +100,7 @@ def build_manifest() -> dict:
         {
             "id": "DG-SEC-001",
             "title": "gVisor Sandbox Isolation (FR-008 / CTRL-02)",
-            "level": "live_observed",
+            "level": "ci_tested",
             "claim": "Untrusted workloads execute inside Kubernetes Jobs in factory-sandboxes using RuntimeClass=gvisor (runsc), PodSecurity restricted, dual resource profiles (30Mi/250m micro-sandbox and 512Mi/500m compilation-sandbox), and ValidatingAdmissionPolicy bounds.",
             "source_repository": "lgcorzo/rust_CACD_autonomous_factory",
             "source_commit": "f62fa9221f5dd84add5836ec899f6aeb168f29b3",
@@ -112,7 +112,7 @@ def build_manifest() -> dict:
             "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/actions",
             "verification_scope": "Owner + CI",
             "last_checked": checked_ts,
-            "limitations": "Host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner's single-node lab cluster; independent third-party audit has not been performed.",
+            "limitations": "FR-008/CTRL-02 remains strictly TESTED (ci_tested) while AUD-010 is open; host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner's single-node lab cluster, and independent third-party audit has not been performed.",
         },
         {
             "id": "DG-SEC-002",
