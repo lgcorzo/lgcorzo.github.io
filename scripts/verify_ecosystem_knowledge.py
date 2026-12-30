@@ -136,8 +136,8 @@ def check_repo_directory(repo_dir: pathlib.Path, *, public_scope: bool, registry
         errors.append(f"{repo_dir.name}: missing REPOSITORIES.md")
     else:
         repos_text = repos_path.read_text(encoding="utf-8")
-        if "64" not in repos_text or "22" not in repos_text or "42" not in repos_text:
-            errors.append(f"{repo_dir.name}/REPOSITORIES.md: must reconcile 64 public (22 original + 42 maintained forks)")
+        if "63" not in repos_text or "22" not in repos_text or "41" not in repos_text:
+            errors.append(f"{repo_dir.name}/REPOSITORIES.md: must reconcile 63 public (22 non-fork + 41 forks)")
         if public_scope:
             errors.extend(detect_doc011_leaks(repos_text, f"{repo_dir.name}/REPOSITORIES.md"))
 

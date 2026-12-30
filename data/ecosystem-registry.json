@@ -521,8 +521,8 @@
       "home_repo": "repo:rust_CACD_autonomous_factory"
     },
     {
-      "id": "agent:aethelgard",
-      "name": "Aethelgard",
+      "id": "agent:sast-reviewer",
+      "name": "SAST Diff Reviewer",
       "role": "reviewer",
       "is_core_trait_impl": false,
       "execution_phases": [

@@ -22,7 +22,7 @@ canonical_sources:
 
 | Dimension | Canonical Value / State | Qualification / Reference |
 |---|---|---|
-| **Portfolio Composition** | `63` public repositories (`61` active: `20` non-fork + `41` maintained forks; `2` archived) | `69` historical portfolio baseline (`EXP-2026-011`); `71` accessible inventory (`63` public + `8` private, redacted under `DOC-011`); `lgcorzo/kes` permanently `FROZEN_READONLY`. |
+| **Portfolio Composition** | `63` public repositories (`61` active: `21` non-fork + `40` active maintained forks; `2` archived) | `69` historical portfolio baseline (`EXP-2026-011`); `71` accessible inventory (`63` public + `8` private, redacted under `DOC-011`); `lgcorzo/kes` permanently `FROZEN_READONLY`. |
 | **Core Orchestrator** | `rust_CACD_autonomous_factory` (`v0.3.7`) | `5`-crate Onion workspace: `factory-core`, `factory-application`, `factory-infrastructure`, `factory-mcp-server`, `factory-cli`. |
 | **Mission Workflow** | Kafka `mission-input` -> **5 Hatchet durable steps** | `rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`. |
 | **Runtime Isolation** | `gVisor (runsc)` + `ValidatingAdmissionPolicy` (`ADR-008`) | `30 MiB`/`250m` (`micro-sandbox`) and `512 MiB`/`500m` (`compilation-sandbox`). **`FR-008`/`CTRL-02` remain `TESTED` while `AUD-010` is open.** |

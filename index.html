@@ -99,7 +99,7 @@
 
         <!--CANONICAL:STATUS_LINE-->
         <p class="status-line" style="margin-top: 1.25rem;">
-          <strong>Honest status (checked 2026-12-30):</strong> Experimental system &middot; Personal research lab &middot; No third-party certification (EU AI Act, SOC 2 or other) is claimed. Latest release is <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.7"><code>v0.3.7</code></a> (tag commit <code>af839a12</code>); active <code>main</code> is at <code>09a5e0c2</code>. The <strong>5-phase durable mission pipeline</strong> has executed end-to-end on the lab cluster, while multi-node chaos drills and soak tests remain <code>Designed</code>.
+          <strong>Honest status (checked 2026-12-30):</strong> Experimental system &middot; Personal research lab &middot; No third-party certification (EU AI Act, SOC 2 or other) is claimed. Latest release is <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.7"><code>v0.3.7</code></a> (tag commit <code>af839a12</code>); active <code>main</code> is at <code>ac8c7aca</code>. The <strong>5-phase durable mission pipeline</strong> has executed end-to-end on the lab cluster, while multi-node chaos drills and soak tests remain <code>Designed</code>.
         </p>
 <!--/CANONICAL:STATUS_LINE-->
       </section>
@@ -284,7 +284,7 @@
         <!--CANONICAL:CAPABILITIES-->
         <h2>What Works Today (Checked 2026-12-30)</h2>
         <p>
-          Reconciled against release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.7"><code>v0.3.7</code></a> (<code>af839a12</code>) and current <code>main</code> (<code>09a5e0c2</code>). Full SHA-256 cards live on <a href="evidence.html">Evidence &amp; Assurance</a>.
+          Reconciled against release <a href="https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.7"><code>v0.3.7</code></a> (<code>af839a12</code>) and current <code>main</code> (<code>ac8c7aca</code>). Full SHA-256 cards live on <a href="evidence.html">Evidence &amp; Assurance</a>.
         </p>
         <div class="table-container">
           <table>
@@ -304,8 +304,8 @@
               </tr>
               <tr>
                 <td><strong>gVisor sandbox isolation (FR-008 / CTRL-02)</strong></td>
-                <td><span class="status-tag status-live-observed">Live observed</span></td>
-                <td><code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, dual resource profiles (<code>30Mi</code>/<code>250m</code> micro-sandbox and <code>512Mi</code>/<code>500m</code> compilation-sandbox), and ValidatingAdmissionPolicy bounds. <a href="evidence.html#DG-SEC-001"><code>DG-SEC-001</code></a></td>
+                <td><span class="status-tag status-ci-tested">CI tested</span></td>
+                <td><code>RuntimeClass=gvisor</code> (<code>runsc</code>), <code>PodSecurity=restricted</code>, dual resource profiles (<code>30Mi</code>/<code>250m</code> micro-sandbox and <code>512Mi</code>/<code>500m</code> compilation-sandbox baseline; <code>4Gi</code>/<code>2000m</code> &amp; <code>8Gi</code>/<code>4000m</code> Spec 013), and ValidatingAdmissionPolicy bounds (remains <code>TESTED</code> pending <code>AUD-010</code>). <a href="evidence.html#DG-SEC-001"><code>DG-SEC-001</code></a></td>
               </tr>
               <tr>
                 <td><strong>Adversarial SAST &amp; webhook hardening</strong></td>
@@ -320,7 +320,7 @@
               <tr>
                 <td><strong>Read-only Rust <code>dark-gravity-mcp</code> &amp; KG</strong></td>
                 <td><span class="status-tag status-ci-tested">CI tested</span></td>
-                <td>6 read-only tools &amp; 7 <code>dark-gravity://</code> resources over triple-format Knowledge Graph (<code>&lt; 100 ms</code> p95). <a href="evidence.html#DG-MCP-001"><code>DG-MCP-001</code></a></td>
+                <td>6 read-only tools &amp; 8 <code>dark-gravity://</code> resources over triple-format Knowledge Graph (<code>&lt; 100 ms</code> p95). <a href="evidence.html#DG-MCP-001"><code>DG-MCP-001</code></a></td>
               </tr>
               <tr>
                 <td><strong>Vertex 4 HITL &amp; FinOps guardrails</strong></td>

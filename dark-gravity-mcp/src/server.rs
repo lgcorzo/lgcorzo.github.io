@@ -255,7 +255,7 @@ impl DarkGravityMcpServer {
                 "runtime_isolation": {
                     "sandbox_runtime": "gVisor (runsc)",
                     "micro_sandbox_limits": "30Mi RAM / 250m CPU",
-                    "compilation_sandbox_limits": "512Mi RAM / 500m CPU",
+                    "compilation_sandbox_limits": "512Mi RAM / 500m CPU baseline (4Gi RAM / 2000m CPU & 8Gi / 4000m large-build in Spec 013 cluster manifests)",
                     "fr008_ctrl02_status": "TESTED (kept TESTED while AUD-010 open)"
                 },
                 "nhi_security": {
@@ -431,7 +431,7 @@ impl DarkGravityMcpServer {
     /// Retrieve the DOC-011-clean repository map, canonical statistics, and standards flags (read-only).
     #[tool(
         name = "get_repository_map",
-        description = "Read-only DOC-011-compliant map of Dark Gravity repositories, canonical counts (64 public = 22 original + 42 forks), and file standards compliance booleans including has_repositories_md.",
+        description = "Read-only DOC-011-compliant map of Dark Gravity repositories, canonical counts (63 public = 22 non-fork + 41 forks; 61 active + 2 archived), and file standards compliance booleans including has_repositories_md.",
         annotations(
             title = "Get Dark Gravity Repository Map",
             read_only_hint = true,

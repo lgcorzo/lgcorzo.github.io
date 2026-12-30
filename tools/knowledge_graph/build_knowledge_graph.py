@@ -644,7 +644,7 @@ def refresh_auditor_pack(
             "",
             "1. **5-Crate Rust Edition 2024 Workspace**: `factory-core`, `factory-application`, `factory-infrastructure`, `factory-mcp-server`, `factory-cli` (`rust_CACD_autonomous_factory`).",
             "2. **Orchestration (`Kafka -> 5 Hatchet Steps`)**: `rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver` (strict Vertex 4 HITL blocks autonomous merge).",
-            "3. **Security & Isolation**: `gVisor (runsc)` (`30Mi`/`250m` micro-sandbox; `512Mi`/`500m` compilation), Ed25519 W3C-VC NHI, 300 s Vault JIT (`54.2 ns` `ZeroizeOnDrop`), OpenZiti mTLS 1.3. **`FR-008`/`CTRL-02` remains labeled `TESTED` while `AUD-010` is open.**",
+            "3. **Security & Isolation**: `gVisor (runsc)` (`30Mi`/`250m` micro-sandbox; `512Mi`/`500m` compilation baseline, raised to `4Gi`/`2000m` and `8Gi`/`4000m` large-build in Spec 013 cluster manifests), Ed25519 W3C-VC NHI, 300 s Vault JIT (`54.2 ns` `ZeroizeOnDrop`), OpenZiti mTLS 1.3. **`FR-008`/`CTRL-02` remains labeled `TESTED` while `AUD-010` is open.**",
             "4. **Read-Only Knowledge MCP (`dark-gravity-mcp`)**: Decoupled Rust Edition 2024 `rmcp` server in `lgcorzo.github.io/dark-gravity-mcp/`.",
             "",
             "## Indexed Architecture Decision Records",
