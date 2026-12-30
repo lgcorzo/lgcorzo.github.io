@@ -69,11 +69,13 @@ fn default_cache_dir() -> PathBuf {
     std::env::temp_dir().join("dark-gravity-mcp-cache")
 }
 
+const MEM_CACHE_TTL: std::time::Duration = std::time::Duration::from_secs(300);
+
 #[derive(Debug, Clone)]
 pub struct KnowledgeStore {
     config: StoreConfig,
     http: reqwest::Client,
-    mem_cache: Arc<RwLock<HashMap<String, String>>>,
+    mem_cache: Arc<RwLock<HashMap<String, (std::time::Instant, String)>>>,
 }
 
 impl KnowledgeStore {
@@ -95,7 +97,7 @@ impl KnowledgeStore {
     }
 
     /// Strict read-only text resolution:
-    /// 1. In-memory cache (guarantees < 1 ms cached reads)
+    /// 1. In-memory cache with TTL (guarantees < 1 ms cached reads without stale HTTP state)
     /// 2. `DARK_GRAVITY_DATA_DIR/<rel_path>` if present on disk
     /// 3. Disk cache + HTTPS conditional ETag sync (`If-None-Match`) with SHA-256 verification
     pub async fn read_text(&self, rel_path: &str) -> Result<String, StoreError> {
@@ -104,7 +106,9 @@ impl KnowledgeStore {
             return Err(StoreError::NotFound(normalized.to_string()));
         }
 
-        if let Some(cached) = self.mem_cache.read().await.get(normalized).cloned() {
+        if let Some((inserted_at, cached)) = self.mem_cache.read().await.get(normalized).cloned()
+            && inserted_at.elapsed() < MEM_CACHE_TTL
+        {
             return Ok(cached);
         }
 
@@ -117,19 +121,19 @@ impl KnowledgeStore {
                         path: local_path.display().to_string(),
                         source,
                     })?;
-                self.mem_cache
-                    .write()
-                    .await
-                    .insert(normalized.to_string(), text.clone());
+                self.mem_cache.write().await.insert(
+                    normalized.to_string(),
+                    (std::time::Instant::now(), text.clone()),
+                );
                 return Ok(text);
             }
         }
 
         let text = self.fetch_or_load_cached(normalized).await?;
-        self.mem_cache
-            .write()
-            .await
-            .insert(normalized.to_string(), text.clone());
+        self.mem_cache.write().await.insert(
+            normalized.to_string(),
+            (std::time::Instant::now(), text.clone()),
+        );
         Ok(text)
     }
 
