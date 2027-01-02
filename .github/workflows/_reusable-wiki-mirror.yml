@@ -1,0 +1,122 @@
+name: Reusable One-Way Wiki Mirror
+
+on:
+  workflow_call:
+    inputs:
+      source_dir:
+        description: "Repository directory to mirror one-way to GitHub Wiki"
+        type: string
+        default: "wiki"
+      flattener_script:
+        description: "Optional repo-local flattener script accepting --source <dir> --dest <dir>"
+        type: string
+        default: ""
+      environment:
+        description: "Optional GitHub deployment environment name"
+        type: string
+        default: ""
+    secrets:
+      wiki_token:
+        description: "Optional token with write access to the repository wiki"
+        required: false
+
+concurrency:
+  group: "wiki-mirror-${{ github.repository }}"
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  mirror-wiki:
+    name: Mirror ${{ inputs.source_dir }}/ to GitHub Wiki (One-Way)
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Mirror source directory one-way to .wiki.git
+        env:
+          SOURCE_DIR: ${{ inputs.source_dir }}
+          FLATTENER_SCRIPT: ${{ inputs.flattener_script }}
+          WIKI_TOKEN: ${{ secrets.wiki_token || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          if [ ! -d "$SOURCE_DIR" ]; then
+            echo "::notice::Source directory '$SOURCE_DIR' not found; skipping wiki mirror."
+            exit 0
+          fi
+
+          WIKI_DIR="wiki_temp"
+          rm -rf "$WIKI_DIR"
+          git clone "https://x-access-token:${WIKI_TOKEN}@github.com/${REPO}.wiki.git" "$WIKI_DIR"
+          find "$WIKI_DIR" -mindepth 1 -maxdepth 1 -not -name ".git" -exec rm -rf {} +
+
+          if [ -n "$FLATTENER_SCRIPT" ] && [ -f "$FLATTENER_SCRIPT" ]; then
+            python3 "$FLATTENER_SCRIPT" --source "$SOURCE_DIR" --dest "$WIKI_DIR"
+          else
+            python3 - <<'PY'
+          import os, pathlib, re, sys
+
+          source = pathlib.Path(os.environ["SOURCE_DIR"]).resolve()
+          dest = pathlib.Path("wiki_temp").resolve()
+          link_re = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+)\)")
+
+          slug_map = {}
+          used = {}
+          for md in sorted(source.rglob("*.md")):
+              rel = md.relative_to(source)
+              if len(rel.parts) == 1:
+                  slug = rel.stem
+              else:
+                  slug = "_".join((*rel.parts[:-1], rel.stem))
+              if slug in used:
+                  raise SystemExit(f"Slug collision: '{slug}' for '{rel}' and '{used[slug]}'")
+              used[slug] = rel
+              slug_map[rel.as_posix()] = slug
+
+          for rel_posix, slug in slug_map.items():
+              src_file = source / rel_posix
+              rel_dir = pathlib.PurePosixPath(rel_posix).parent
+              text = src_file.read_text(encoding="utf-8", errors="replace")
+
+              def rewrite(m):
+                  label, raw = m.group(1), m.group(2).strip()
+                  if raw.startswith(("http://", "https://", "mailto:", "#")):
+                      return m.group(0)
+                  parts = raw.split(None, 1)
+                  target = parts[0]
+                  title = f" {parts[1]}" if len(parts) > 1 else ""
+                  if "#" in target:
+                      path_part, anchor = target.split("#", 1)
+                      anchor = f"#{anchor}"
+                  else:
+                      path_part, anchor = target, ""
+                  norm = os.path.normpath(str(rel_dir / path_part)).replace(os.sep, "/")
+                  if norm in slug_map:
+                      return f"[{label}]({slug_map[norm]}{anchor}{title})"
+                  return m.group(0)
+
+              out_text = link_re.sub(rewrite, text)
+              (dest / f"{slug}.md").write_text(out_text, encoding="utf-8")
+          print(f"Flattened {len(slug_map)} markdown files from {source} -> {dest}")
+          PY
+          fi
+
+          cd "$WIKI_DIR"
+          git config user.name "dark-gravity-bot"
+          git config user.email "action@github.com"
+          git add -A
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "chore(wiki): mirror ${SOURCE_DIR}/ to GitHub Wiki [skip ci]" -m "Agent: dark-gravity"
+            git push origin HEAD:master || git push origin HEAD:main
+          else
+            echo "No wiki changes to mirror."
+          fi

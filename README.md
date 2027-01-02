@@ -12,7 +12,7 @@ Across **63 public repositories** (`61` active + `2` archived [`kes`, `devops_jo
 
 ## 🧭 1. Actual Operational Status of the Dark Gravity Autonomous Factory
 
-To maintain strict engineering transparency, every subsystem in the **Dark Gravity Autonomous Factory (`V7.2 / V7.3`)** is tracked across a **4-Tier Operational Lifecycle Status Model** rather than broad marketing claims:
+To maintain strict engineering transparency, every subsystem in the **Dark Gravity Autonomous Factory** is tracked across a **4-Tier Operational Lifecycle Status Model** rather than broad marketing claims:
 
 | Status Tier | Engineering Definition | Current Factory Subsystems & Verification State |
 | :--- | :--- | :--- |
