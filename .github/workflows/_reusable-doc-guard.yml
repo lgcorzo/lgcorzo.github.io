@@ -1,0 +1,54 @@
+name: Reusable Documentation Guard
+
+on:
+  workflow_call:
+    inputs:
+      check_manifest:
+        description: "Verify DARK_GRAVITY_MANIFEST.md counts and Kafka topic"
+        type: boolean
+        default: true
+      check_readme:
+        description: "Verify README.md has no duplicated catalog or obsolete V7.x branding"
+        type: boolean
+        default: true
+
+concurrency:
+  group: "doc-guard-${{ github.repository }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  doc-guard:
+    name: SSOT Documentation & DOC-011 Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout caller repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Checkout canonical SSOT hub (sparse)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: lgcorzo/lgcorzo.github.io
+          ref: main
+          path: .dg-ssot-hub
+          sparse-checkout: |
+            data/canonical-claims.json
+            data/ecosystem-registry.json
+            data/schemas/ecosystem-registry.schema.json
+            scripts/verify_ecosystem_knowledge.py
+            tools/fleet_doc_sync.py
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal validator dependency
+        run: python3 -m pip install --quiet jsonschema
+
+      - name: Run fleet_doc_sync drift & DOC-011 check
+        env:
+          CALLER_REPO: ${{ github.event.repository.name }}
+        run: python3 .dg-ssot-hub/tools/fleet_doc_sync.py --check --repo-path .
