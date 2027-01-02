@@ -2,7 +2,7 @@
 
 > Independent personal research and engineering lab by `@lgcorzo`, operating a Kubernetes-native autonomous software engineering factory in Rust (`rust_CACD_autonomous_factory`) across a heterogeneous 63-repository public portfolio. **AI agents operate. Sandboxes contain. Evidence proves. Humans govern.**
 
-## Canonical Facts (checked 2026-12-30)
+## Canonical Facts (checked 2027-01-02)
 - **Core Repository**: https://github.com/lgcorzo/rust_CACD_autonomous_factory (Apache-2.0, Rust Edition 2024, 5 crates, release `v0.3.7`)
 - **Pipeline**: 5 durable Hatchet steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) after Kafka `mission-input` ingestion (6 stages end to end).
 - **Portfolio Execution Waves (Spec 004)**: Sequential ("one by one") rollout across **Wave 0 (Canary)**, **Wave 1 (Owned Apps)**, **Wave 2 (Strategic Forks)**, **Wave 3 (Infrastructure)**, and **Wave 4 (Public Portal)** — plus explicit "When NOT to Act" guardrails (`lgcorzo/kes` `FROZEN_READONLY`, self-referential safety guard, and non-intrusive `MAINTAINED_FORK_PROFILE`).

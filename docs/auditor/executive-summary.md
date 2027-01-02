@@ -2,7 +2,7 @@
 title: "Dark Gravity AI Auditor Pack — Executive Summary"
 doc_role: "executive-summary"
 schema_version: "1.0"
-as_of_date: "2026-12-30"
+as_of_date: "2027-01-02"
 verification_status: "mixed"
 verified: "false"
 visibility: "public"

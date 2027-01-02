@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "as_of_date": "2026-12-30",
+  "as_of_date": "2027-01-02",
   "source_repository": {
     "repository": "lgcorzo/rust_CACD_autonomous_factory",
     "branch": "main",
     "release_tag": "v0.3.7",
     "release_commit_sha": "af839a1274a2d00beca852320b7cd2a04adeb08d",
-    "commit_sha": "ac8c7aca2942",
+    "commit_sha": "480de62af412",
     "audit_directory": "docs/audit"
   },
   "sandbox_profiles": {
@@ -38,10 +38,10 @@
     "total_public_forks": 41,
     "fork_category_counts": {
       "agent_and_spec_tooling": 4,
-      "memory_documentation_and_gateway": 5,
-      "storage_platform": 9,
+      "memory_documentation_and_gateway": 6,
+      "storage_platform": 10,
       "go_libraries": 17,
-      "experiments_and_learning": 6
+      "experiments_and_learning": 4
     },
     "historical_portfolio_total_with_private_and_archived": 69,
     "definition": "63 total public GitHub repositories (22 non-fork [original + derived mirrors] + 41 forks) = 61 active public (21 active non-fork + 40 active maintained forks) + 2 archived public (lgcorzo/kes [fork, FROZEN_READONLY] and lgcorzo/devops_job_shop_scheduling [original]), verified via live GitHub API on 2026-12-29.",

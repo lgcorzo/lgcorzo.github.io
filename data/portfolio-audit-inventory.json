@@ -2,7 +2,7 @@
   "timestamp_utc": "2026-12-18T16:31:31.141249+00:00",
   "owner": "lgcorzo",
   "github_reported_total": 66,
-  "collected_count": 66,
+  "collected_count": 64,
   "classification_counts": {
     "A_ORIGINAL": 22,
     "B_MAINTAINED_FORK": 42,
@@ -31,34 +31,6 @@
         "tagName": "v1.24.4",
         "publishedAt": "2026-10-11T20:18:26Z"
       },
-      "classification": "A_ORIGINAL"
-    },
-    {
-      "name": "cod_fish_classification_keras_model",
-      "full_name": "lgcorzo/cod_fish_classification_keras_model",
-      "url": "https://github.com/lgcorzo/cod_fish_classification_keras_model",
-      "description": "Industrial computer vision pipeline for conveyor-belt fish species classification and length measurement using Faster R-CNN (VGG-16 / Keras).",
-      "primary_language": "Jupyter Notebook",
-      "default_branch": "master",
-      "last_commit_oid": "c8305a628ef17e4d8facb3ac233c5aabd1c0d8a5",
-      "last_commit_date": "2026-11-22T17:03:02Z",
-      "updated_at": "2026-11-15T19:57:34Z",
-      "pushed_at": "2026-11-22T17:03:03Z",
-      "archived": false,
-      "fork": false,
-      "upstream": null,
-      "license": "MIT",
-      "topics": [
-        "computer-vision",
-        "deep-learning",
-        "faster-rcnn",
-        "fish-classification",
-        "industrial-automation",
-        "keras",
-        "object-detection",
-        "vgg16"
-      ],
-      "latest_release": null,
       "classification": "A_ORIGINAL"
     },
     {
@@ -977,25 +949,6 @@
         "tagName": "v1.0.3",
         "publishedAt": "2026-10-11T20:18:36Z"
       },
-      "classification": "B_MAINTAINED_FORK"
-    },
-    {
-      "name": "gpu-unlock",
-      "full_name": "lgcorzo/gpu-unlock",
-      "url": "https://github.com/lgcorzo/gpu-unlock",
-      "description": "Fork of Zagitta/gpu-unlock with security patches. Part of Dark Gravity.",
-      "primary_language": "C",
-      "default_branch": "main",
-      "last_commit_oid": "a816732161909eaaec8176c7bb2f63081571c71f",
-      "last_commit_date": "2026-12-14T19:37:37Z",
-      "updated_at": "2026-11-15T10:13:54Z",
-      "pushed_at": "2026-12-14T19:37:55Z",
-      "archived": false,
-      "fork": true,
-      "upstream": "Zagitta/gpu-unlock",
-      "license": null,
-      "topics": [],
-      "latest_release": null,
       "classification": "B_MAINTAINED_FORK"
     },
     {

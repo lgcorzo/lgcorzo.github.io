@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-30T10:16:00Z",
+  "generated_at": "2027-01-02T11:39:56Z",
   "assurance_levels": [
     "designed",
     "implemented",
@@ -23,7 +23,7 @@
       "reproduce_command": "kubectl get runtimeclass gvisor -o jsonpath='{.handler}' && runsc --version",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/actions",
       "verification_scope": "Owner + CI",
-      "last_checked": "2026-12-30T10:16:00Z",
+      "last_checked": "2027-01-02T11:39:56Z",
       "limitations": "FR-008/CTRL-02 remains strictly TESTED (ci_tested) while AUD-010 is open; host-level containerd-shim-runsc-v1 (runsc release-20261109.0) and kernel 4.19.0-gvisor were observed on the owner's single-node lab cluster, and independent third-party audit has not been performed."
     },
     {
@@ -40,7 +40,7 @@
       "reproduce_command": "cargo test -p factory-application --test adversarial_suite -- --nocapture && cargo test -p factory-mcp-server",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/879",
       "verification_scope": "CI",
-      "last_checked": "2026-12-30T10:16:00Z",
+      "last_checked": "2027-01-02T11:39:56Z",
       "limitations": "13/40 held-out evasions remain missed; static regex+AST diff inspection is a heuristic tripwire, not a substitute for gVisor isolation or human review."
     },
     {
@@ -53,11 +53,11 @@
       "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/docs/audit/PROVENANCE_DG_RVP_016.md",
       "local_artifact": "data/canonical-claims.json",
       "sha256": "08d33884139f91420d0fd658f00b1ee1c55906ed0be3a6f43ecf4e458e183737",
-      "local_sha256": "8d190230fb7beb7c501041ba0870c4f5a5f217d3f0ca821ffe621845ea653af9",
+      "local_sha256": "90a308b3a8e7f692dbe3a679fe723d096a9ba3b66de6539f7275737b3a54f5ac",
       "reproduce_command": "kubectl -n agents logs deploy/factory-worker -c worker --tail=50",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/releases/tag/v0.3.4",
       "verification_scope": "Owner",
-      "last_checked": "2026-12-30T10:16:00Z",
+      "last_checked": "2027-01-02T11:39:56Z",
       "limitations": "Observed on a single-node 31 GiB lab cluster; multi-node chaos drills and multi-day soak tests remain Designed."
     },
     {
@@ -74,7 +74,7 @@
       "reproduce_command": "cargo test -p factory-cli --test operator_integration_test",
       "ci_run": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/pull/877",
       "verification_scope": "Owner + CI",
-      "last_checked": "2026-12-30T10:16:00Z",
+      "last_checked": "2027-01-02T11:39:56Z",
       "limitations": "CRD installation, CLI controller wiring, and cluster pod stability are verified separately; large-scale multi-workspace reconciliation stress testing has not been run."
     },
     {
@@ -91,7 +91,7 @@
       "reproduce_command": "cargo test --manifest-path dark-gravity-mcp/Cargo.toml && pytest -q",
       "ci_run": "https://github.com/lgcorzo/lgcorzo.github.io/pull/71",
       "verification_scope": "CI",
-      "last_checked": "2026-12-30T10:16:00Z",
+      "last_checked": "2027-01-02T11:39:56Z",
       "limitations": "Strictly read-only public documentation server; unmeasured fleet-wide operational KPIs remain labeled UNMEASURED (baseline_pending)."
     },
     {
@@ -104,11 +104,11 @@
       "evidence_artifact": "https://github.com/lgcorzo/rust_CACD_autonomous_factory/blob/f62fa9221f5dd84add5836ec899f6aeb168f29b3/wiki/security/hitl_governance.md",
       "local_artifact": "data/canonical-claims.json",
       "sha256": "704ff44283d83f0c12fef56d1b5befaf4b6a594c97878d728f626fe58f2a0030",
-      "local_sha256": "8d190230fb7beb7c501041ba0870c4f5a5f217d3f0ca821ffe621845ea653af9",
+      "local_sha256": "90a308b3a8e7f692dbe3a679fe723d096a9ba3b66de6539f7275737b3a54f5ac",
       "reproduce_command": "python3 scripts/check_public_claims.py",
       "ci_run": "https://github.com/lgcorzo/lgcorzo.github.io/actions/workflows/site-consistency.yml",
       "verification_scope": "CI",
-      "last_checked": "2026-12-30T10:16:00Z",
+      "last_checked": "2027-01-02T11:39:56Z",
       "limitations": "HITL Vertices 1-3 remain Designed; only Vertex 4 (manual PR review and merge) is enforced across repository branch protection and agent rules."
     }
   ]
