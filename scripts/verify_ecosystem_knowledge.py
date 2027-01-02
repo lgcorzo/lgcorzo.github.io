@@ -17,15 +17,18 @@ REGISTRY_PATH = REPO_ROOT / "data" / "ecosystem-registry.json"
 REGISTRY_SCHEMA_PATH = REPO_ROOT / "data" / "schemas" / "ecosystem-registry.schema.json"
 CANONICAL_CLAIMS_PATH = REPO_ROOT / "data" / "canonical-claims.json"
 
-# Lowercase SHA-256 digests of the 6 DOC-011 private repository names so this public script
+# Lowercase SHA-256 digests of DOC-011 private/local repository names so this public script
 # detects any accidental leak without embedding literal private repo names in public code.
 DOC011_FORBIDDEN_REPO_SHA256 = {
-    "25e807c8ddcd4cb4d30a92c45e13f34b1e2f62cd2e8a98289c76dc32ecc46a63",
-    "dec27274da7cfd135996435c4e254ba774bc1ac0921154bcef1e935bddd4b577",
-    "c7e8cce9a717c4da3336d2ddb18fc7c14e51483a894a6eeaf5acd2e9386c826c",
     "246f350826d3a74ef5aa9e14289c0dca876c4309f80f2a1022bba2029caf8021",
+    "25e807c8ddcd4cb4d30a92c45e13f34b1e2f62cd2e8a98289c76dc32ecc46a63",
     "2cfb65c96183ce9cb88e7d0044e8d8d0d3df3ad5c7a6af9bb8f0d275a2b67d8c",
+    "3aeaa484816e0ccebaacd85d961446740640fc9155952242950e3bf51a4261a9",
+    "78ae7acbb28f825927f028a9ede6aaaf2a366f9b4f52fb05e030192f36ac55ba",
     "c6c53405795ae74bc3844b7f8e3bb53cbf41c84b950d24018f39ca39051ff6c6",
+    "c7e8cce9a717c4da3336d2ddb18fc7c14e51483a894a6eeaf5acd2e9386c826c",
+    "dec27274da7cfd135996435c4e254ba774bc1ac0921154bcef1e935bddd4b577",
+    "f99a989e127d3bd942125db50722e55cac91c832eb54dc735090fafe683d14a3",
 }
 
 # Lowercase SHA-256 digests of the 2 local internal ops directories scanned under --root.
@@ -179,6 +182,7 @@ def scan_portal_doc011(portal_root: pathlib.Path) -> list[str]:
                 for name in ("README.md", "EXPERIMENTS.md", "RESEARCH.md", "FACT_LIST.md", "llms.txt", "llms-full.txt")
                 if (portal_root / name).is_file()
             ]
+            + list((portal_root / "docs" / "archive").glob("*.md"))
             + list((portal_root / "data").glob("*.json"))
         )
     )

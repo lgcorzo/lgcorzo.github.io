@@ -124,7 +124,7 @@ def render_llms_full_txt(canonical: dict) -> str:
         f"2. `Implemented` — {levels['implemented']}\n"
         f"3. `CI tested` — {levels['ci_tested']}\n"
         f"4. `Live observed` — {levels['live_observed']}\n"
-        f"5. `Independently verified (none claimed)` — {levels['independently_verified']}\n"
+        f"5. `Independently verified` — {levels['independently_verified']}\n"
         "\n"
         "## Flagship Repositories\n"
         "1. `lgcorzo/rust_CACD_autonomous_factory` (ORIGINAL, Apache-2.0) — Core 5-crate Rust CA/CD orchestrator.\n"

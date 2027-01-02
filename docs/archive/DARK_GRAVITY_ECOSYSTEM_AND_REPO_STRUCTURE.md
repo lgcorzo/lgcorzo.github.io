@@ -235,7 +235,7 @@ These first-party repositories are both production services and continuous targe
 20. **[`lgcorzo/mlops-python-package`](https://github.com/lgcorzo/mlops-python-package)**: Industrial MLOps reference standard (`bikes`) featuring DVC data/model versioning, MLflow tracking, Hydra configuration, SHAP explainability, CycloneDX SBOM generation, and SHA-256 hash-pinned security lockfiles.
 21. **[`lgcorzo/llmops-python-package`](https://github.com/lgcorzo/llmops-python-package)**: Domain-Driven LLMOps platform (`autogen_team`) adhering to ISO/IEC/IEEE 42010:2022 and 15289:2019 standards, providing Hatchet workflow DSLs, MCP prompt registries, and automated evaluation pipelines.
 22. **[`lgcorzo/devops_job_shop_scheduling`](https://github.com/lgcorzo/devops_job_shop_scheduling)**: Industrial operations research and metaheuristic/genetic algorithm optimization for the Job Shop Scheduling Problem (JSP), bridging manufacturing optimization with CI/CD automation.
-23. **[`lgcorzo/cod_fish_classification_keras_model`](https://github.com/lgcorzo/cod_fish_classification_keras_model)**: Industrial computer vision pipeline for conveyor-belt fish species classification (`HYSE`, `SEI`, `TORSK`, `LASK`) and length estimation at 2 units/sec using Faster R-CNN (VGG-16 / Keras).
+23. **Industrial Computer Vision Pipeline *(Redacted private project — DOC-011)***: Computer vision pipeline for conveyor-belt species classification and length estimation.
 24. **[`lgcorzo/MLOPS_Repo_structure_template`](https://github.com/lgcorzo/MLOPS_Repo_structure_template)**: Standardized Cookiecutter/template blueprint for bootstrapping new MLOps and LLMOps repositories in the factory.
 25. **[`lgcorzo/lgcorzo.github.io`](https://github.com/lgcorzo/lgcorzo.github.io)** & **[`lgcorzo/lgcorzo`](https://github.com/lgcorzo/lgcorzo)**: Public engineering lab portal (`https://lgcorzo.github.io/`) and GitHub profile overview presenting the live 4-Tier Operational Status Matrix, interactive architecture, mission lifecycle, and fork governance policy.
 
@@ -272,7 +272,7 @@ To eliminate external cloud storage dependencies and insulate the cluster from u
 ---
 
 ### Domain 6: Hardware Acceleration, Quantitative AI & Educational Research Repositories (7 repos)
-30. **[`lgcorzo/gpu-unlock`](https://github.com/lgcorzo/gpu-unlock)** *(Hardened Fork of `Zagitta/gpu-unlock`)*: Early-boot Linux kernel module (`dkms` + `initramfs-tools`) unlocking full FP16/BF16/TF32 tensor instruction issue rates on consumer NVIDIA RTX 30-series GPUs (GA102–GA106) used by the local Ollama/LiteLLM inference node.
+30. **GPU Tensor-Rate Kernel Module *(Redacted private project — DOC-011)***: Local Linux kernel module configuration supporting the inference node.
 31. **[`lgcorzo/FinRobot`](https://github.com/lgcorzo/FinRobot)** & **[`lgcorzo/TradingAgents`](https://github.com/lgcorzo/TradingAgents)**: Multi-agent financial analysis and quantitative market simulation frameworks maintained under strict Python security audit gates.
 32. **[`lgcorzo/dark-rea`](https://github.com/lgcorzo/dark-rea)**: Real-estate and domain-specific analytical automation fork maintained with deterministic CI/CD checks.
 33. **[`lgcorzo/GEN_AI_Course`](https://github.com/lgcorzo/GEN_AI_Course)**, **[`lgcorzo/ai-agents-for-beginners`](https://github.com/lgcorzo/ai-agents-for-beginners)**, and **[`lgcorzo/mocogpt`](https://github.com/lgcorzo/mocogpt)**: Educational notebooks, Generative AI labs, and lightweight GPT architectures.
