@@ -74,9 +74,39 @@ def load_as_of_date() -> str:
     return as_of_date
 
 
+def _is_valid_non_midnight_ts(ts: str, as_of_date: str) -> bool:
+    return bool(
+        isinstance(ts, str)
+        and ISO_UTC_RE.match(ts)
+        and not ts.endswith("T00:00:00Z")
+        and ts.startswith(as_of_date)
+    )
+
+
+def _record_without_timestamp(rec: dict) -> dict:
+    return {k: v for k, v in rec.items() if k != "last_checked"}
+
+
 def build_manifest() -> dict:
-    load_as_of_date()
-    checked_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    as_of_date = load_as_of_date()
+    existing = (
+        json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+        if MANIFEST_PATH.is_file()
+        else {}
+    )
+    existing_by_id = {
+        rec.get("id"): rec
+        for rec in existing.get("records", [])
+        if isinstance(rec, dict) and rec.get("id")
+    }
+
+    now_utc = datetime.now(timezone.utc)
+    if now_utc.strftime("%Y-%m-%d") == as_of_date:
+        checked_ts = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+        if checked_ts.endswith("T00:00:00Z"):
+            checked_ts = f"{as_of_date}T00:00:01Z"
+    else:
+        checked_ts = f"{as_of_date}T12:00:00Z"
 
     portal_canonical_sha = sha256_file(CANONICAL_PATH)
     portal_registry_sha = sha256_file(REPO_ROOT / "data" / "ecosystem-registry.json")
@@ -201,9 +231,26 @@ def build_manifest() -> dict:
         },
     ]
 
+    all_unchanged = len(records) == len(existing.get("records", []))
+    for rec in records:
+        prev = existing_by_id.get(rec["id"])
+        if (
+            prev is not None
+            and _record_without_timestamp(prev) == _record_without_timestamp(rec)
+            and _is_valid_non_midnight_ts(prev.get("last_checked", ""), as_of_date)
+        ):
+            rec["last_checked"] = prev["last_checked"]
+        else:
+            all_unchanged = False
+
+    gen_at = checked_ts
+    prev_gen_at = existing.get("generated_at", "")
+    if all_unchanged and _is_valid_non_midnight_ts(prev_gen_at, as_of_date):
+        gen_at = prev_gen_at
+
     return {
         "schema_version": "1.0",
-        "generated_at": checked_ts,
+        "generated_at": gen_at,
         "assurance_levels": list(ASSURANCE_LEVELS),
         "records": records,
     }

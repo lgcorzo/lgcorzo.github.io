@@ -1,21 +1,27 @@
-# Dark Gravity Lab — Full Agent Context (`llms-full.txt`, checked 2026-12-05)
+# Dark Gravity Lab — Full Agent Context (`llms-full.txt`, checked 2026-12-30)
 
 ## Overview
 Dark Gravity Lab is an independent personal research and engineering project by `@lgcorzo`.
-Its core system (`lgcorzo/rust_CACD_autonomous_factory`) is a 5-crate Rust workspace (`factory-core`, `factory-application`, `factory-mcp-server`, `factory-infrastructure`, `factory-cli`) running on Kubernetes with `gVisor` (`runsc`) sandboxing, Kafka event ingestion, and 5 durable Hatchet workflow steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) — 6 stages end to end.
+Its core system (`lgcorzo/rust_CACD_autonomous_factory`, release `v0.3.7`) is a 5-crate Rust workspace (`factory-core`, `factory-application`, `factory-mcp-server`, `factory-infrastructure`, `factory-cli`) running on Kubernetes with `gVisor` (`runsc`) sandboxing, Kafka `mission-input` event ingestion, and 5 durable Hatchet workflow steps (`rustant-plan`, `zeroclaw-execute`, `zeroclaw-validate`, `rustant-review`, `factory-deliver`) — 6 stages end to end.
+The public portfolio comprises 63 public repositories (61 active: 21 non-fork + 40 maintained forks; 2 archived: `lgcorzo/kes` [1 archived fork, `FROZEN_READONLY`] and `lgcorzo/devops_job_shop_scheduling`).
 
 ## Assurance Levels
 Only five assurance levels are used across this site:
 1. `Designed` — Specified in architecture or ADRs; not yet implemented in code.
 2. `Implemented` — Source code exists in the repository and compiles cleanly.
 3. `CI tested` — Automated unit, integration, or security tests pass in CI.
-4. `Live observed` — Observed in real execution on the owner's lab cluster.
-5. `Independently verified (none claimed)` — Reproduced and signed off by an independent third party.
+4. `Live observed` — Observed in real execution on the owner's lab cluster (owner-published evidence).
+5. `Independently verified (none claimed)` — Reproduced and signed off by an independent third party (none currently claimed).
 
 ## Flagship Repositories
 1. `lgcorzo/rust_CACD_autonomous_factory` (ORIGINAL, Apache-2.0) — Core 5-crate Rust CA/CD orchestrator.
 2. `lgcorzo/mlops-python-package` (DERIVED from `fmind/mlops-python-package`, MIT) — Deterministic MLOps reference package.
-3. `lgcorzo/llmops-python-package` (ORIGINAL, MIT) — LLMOps evaluation, prompt linting, and Hatchet DSLs.
+3. `lgcorzo/llmops-python-package` (DERIVED from `fmind/mlops-python-package`, MIT) — LLMOps evaluation, prompt linting, and Hatchet DSLs, structured per ISO/IEC/IEEE 42010 (no formal certification claimed).
 4. `lgcorzo/fastapi-autogen-team` (ORIGINAL, MIT) — Native Rust (`Axum` + `Rig`) streaming SSE multi-agent service.
 5. `lgcorzo/speckit-superpowers-bridge` (FORK of `lihan3238/speckit-superpowers-bridge`, MIT) — Spec-Kit to Superpowers workflow bridge.
 6. `lgcorzo/lgcorzo.github.io` (ORIGINAL, MIT) — Public engineering portal, evidence manifest, and auditor hub.
+
+## Portfolio Reconciliation (`data/canonical-claims.json`, 2026-12-30)
+- Total public repositories: `63` (`22` non-fork + `41` forks)
+- Active public repositories: `61` (`21` non-fork + `40` active maintained forks)
+- Archived public repositories: `2` (`lgcorzo/kes`, `lgcorzo/devops_job_shop_scheduling`)
