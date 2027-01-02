@@ -37,6 +37,12 @@ def test_doc011_detector_flags_private_leaks_and_paths() -> None:
     assert clean == []
 
 
+def test_doc011_detector_flags_all_rfc1918_ranges() -> None:
+    for ip in ("10.1.2.3", "172.16.5.9", "192.168.1.10"):
+        leaks = vk.detect_doc011_leaks(f"endpoint={ip}", "net.md")
+        assert len(leaks) == 1, f"Expected DOC-011 leak for {ip}, got {leaks}"
+
+
 def test_check_repo_directory_rejects_uppercase_agents_and_oversize_manifest(tmp_path: pathlib.Path) -> None:
     repo = tmp_path / "sample-repo"
     repo.mkdir()

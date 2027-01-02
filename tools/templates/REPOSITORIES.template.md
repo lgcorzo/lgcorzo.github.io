@@ -36,4 +36,4 @@ Dark Gravity Autonomous Software Factory
 - **Public Baseline**: `64` public GitHub repositories = `22` original + `42` maintained forks (`5` categories: `4` agent/spec tooling, `5` memory/docs/gateway, `10` storage platform, `17` Go libraries, `6` experiments/learning).
 - **Historical Baseline**: `69` repositories including `5` historical private/archived repos.
 - **Spec 004 Ecosystem Audit**: `72` total repositories (`66` public + `6` private).
-- **Fork Governance (`MAINTAINED_FORK_PROFILE`)**: Preserves upstream directory layouts, omits `upstream` remotes, retains original `LICENSE`, routes vulnerabilities to GitHub Private Security Advisories, prefixes agent commits `[agent]`, and keeps `lgcorzo/kes` permanently `FROZEN_READONLY`.
+- **Fork Governance (`MAINTAINED_FORK_PROFILE`)**: Preserves upstream directory layouts, omits `upstream` remotes, retains original `LICENSE`, routes vulnerabilities to GitHub Private Security Advisories, uses Conventional Commits with `Agent: dark-gravity` and `Mission-Id:` trailers, and keeps `lgcorzo/kes` permanently `FROZEN_READONLY`.

@@ -35,7 +35,7 @@ PRIVATE_OPS_DIR_SHA256 = {
 }
 
 PRIVATE_PATH_OR_IP_RE = re.compile(
-    r"(/mnt/(?!c(?:/|$|\.\.\.|\b))[A-Za-z0-9._-]{2,}|/home/[a-z0-9._-]+|\b192\.168\.\d{1,3}\.\d{1,3}\b)"
+    r"(/mnt/(?!c(?:/|$|\.\.\.|\b))[A-Za-z0-9._-]{2,}|/home/[a-z0-9._-]+|\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})\b)"
 )
 
 REQUIRED_ARCH_HEADINGS = [
@@ -163,6 +163,32 @@ def check_repo_directory(repo_dir: pathlib.Path, *, public_scope: bool, registry
     return errors
 
 
+def scan_portal_doc011(portal_root: pathlib.Path) -> list[str]:
+    errors: list[str] = []
+    skip_dirs = {".git", ".venv", "node_modules", "dark-gravity-mcp", "graphify-out", ".code-review-graph"}
+    candidates = sorted(
+        set(
+            list(portal_root.glob("*.html"))
+            + [
+                p
+                for p in portal_root.glob("**/index.html")
+                if not any(part in skip_dirs or part.startswith(".") for part in p.relative_to(portal_root).parts)
+            ]
+            + [
+                portal_root / name
+                for name in ("README.md", "EXPERIMENTS.md", "RESEARCH.md", "FACT_LIST.md", "llms.txt", "llms-full.txt")
+                if (portal_root / name).is_file()
+            ]
+            + list((portal_root / "data").glob("*.json"))
+        )
+    )
+    for path in candidates:
+        rel = str(path.relative_to(portal_root))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        errors.extend(detect_doc011_leaks(text, rel))
+    return errors
+
+
 def verify_workspace(workspace_root: pathlib.Path | None, *, public_only: bool = False) -> tuple[int, list[str]]:
     registry, errors = validate_registry()
     checked = 0
@@ -171,10 +197,12 @@ def verify_workspace(workspace_root: pathlib.Path | None, *, public_only: bool =
         self_entry = next(r for r in registry["repositories"] if r["name"] == "lgcorzo.github.io")
         checked += 1
         errors.extend(check_repo_directory(REPO_ROOT, public_scope=True, registry_entry=self_entry))
+        errors.extend(scan_portal_doc011(REPO_ROOT))
         return checked, errors
 
     assert workspace_root is not None
     entries_by_id = {r["id"]: r for r in registry["repositories"]}
+    errors.extend(scan_portal_doc011(REPO_ROOT))
 
     # 1. Check all 10 active public direct_injection_target repos
     for entry in registry["repositories"]:

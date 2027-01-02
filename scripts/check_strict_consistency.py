@@ -43,27 +43,42 @@ def run_checks(portal: Path, skip_remote: bool = False) -> tuple[list[str], list
 
     # R1: Repository count claims across public files
     scan_files = sorted(
-        list(portal.glob("*.html"))
-        + [p for name in ("EXPERIMENTS.md", "DARK_GRAVITY_MANIFEST.md", "llms.txt", "llms-full.txt") if (p := portal / name).is_file()]
+        set(
+            list(portal.glob("*.html"))
+            + [
+                p
+                for p in portal.glob("**/index.html")
+                if not any(
+                    part.startswith(".") or part in ("node_modules", "dark-gravity-mcp", "graphify-out")
+                    for part in p.parts
+                )
+            ]
+            + [
+                p
+                for name in ("README.md", "REPOSITORIES.md", "EXPERIMENTS.md", "DARK_GRAVITY_MANIFEST.md", "llms.txt", "llms-full.txt")
+                if (p := portal / name).is_file()
+            ]
+        )
     )
     for f in scan_files:
+        rel_str = str(f.relative_to(portal))
         raw = f.read_text(encoding="utf-8", errors="replace")
         cleaned = strip_pre_code(raw)
         for m in re.finditer(r"\b(\d+)\s+original(?:\s+source)?\s+repos", cleaned, re.I):
             val = int(m.group(1))
             if expected_orig is not None and val != expected_orig:
                 line = raw[: raw.find(m.group(0))].count("\n") + 1
-                errors.append(f"[R1] {f.name}:{line}: found '{m.group(0)}' (canonical active_original={expected_orig})")
+                errors.append(f"[R1] {rel_str}:{line}: found '{m.group(0)}' (canonical active_original={expected_orig})")
         for m in re.finditer(r"\b(\d+)\s+maintained\s+forks\b", cleaned, re.I):
             val = int(m.group(1))
             if expected_forks is not None and val != expected_forks:
                 line = raw[: raw.find(m.group(0))].count("\n") + 1
-                errors.append(f"[R1] {f.name}:{line}: found '{m.group(0)}' (canonical maintained_forks={expected_forks})")
+                errors.append(f"[R1] {rel_str}:{line}: found '{m.group(0)}' (canonical maintained_forks={expected_forks})")
         for m in re.finditer(r"\b(\d+)\s+(?:total\s+)?public\s+repositor(?:y|ies)\b", cleaned, re.I):
             val = int(m.group(1))
             if expected_pub is not None and val != expected_pub:
                 line = raw[: raw.find(m.group(0))].count("\n") + 1
-                warnings.append(f"[R1] {f.name}:{line}: found '{m.group(0)}' (canonical public_total={expected_pub})")
+                warnings.append(f"[R1] {rel_str}:{line}: found '{m.group(0)}' (canonical public_total={expected_pub})")
 
     # R2: Remote main SHA drift check
     src_repo = constants.get("source_repository", "lgcorzo/rust_CACD_autonomous_factory")
@@ -107,16 +122,17 @@ def run_checks(portal: Path, skip_remote: bool = False) -> tuple[list[str], list
     if not (portal / "docs" / "auditor" / "index.html").is_file():
         errors.append("[R6] Missing docs/auditor/index.html (https://lgcorzo.github.io/docs/auditor/ returns HTTP 404)")
     for f in scan_files:
+        rel_str = str(f.relative_to(portal))
         raw = f.read_text(encoding="utf-8", errors="replace")
         if PRIVATE_IP_RE.search(raw):
-            errors.append(f"[R6] {f.name}: potential RFC1918 private IP detected (DOC-011)")
+            errors.append(f"[R6] {rel_str}: potential RFC1918 private IP detected (DOC-011)")
         if "/mnt/" in raw:
-            errors.append(f"[R6] {f.name}: local workstation path '/mnt/' detected (DOC-011)")
+            errors.append(f"[R6] {rel_str}: local workstation path '/mnt/' detected (DOC-011)")
         if f.suffix == ".html":
             for m in CODE_TAG_RE.finditer(raw):
                 if "&#124;" in m.group(1):
                     line = raw[: m.start()].count("\n") + 1
-                    errors.append(f"[R6] {f.name}:{line}: HTML-escaped pipe '&#124;' inside <code>...</code>")
+                    errors.append(f"[R6] {rel_str}:{line}: HTML-escaped pipe '&#124;' inside <code>...</code>")
 
     return errors, warnings
 
@@ -132,8 +148,9 @@ def main(argv: list[str] | None = None) -> int:
 
     errors, warnings = run_checks(args.portal.resolve(), skip_remote=args.offline)
 
+    heading = "# Site Consistency Report (Dry-Run Baseline)" if args.dry_run else "# Site Consistency Report"
     lines = [
-        "# Site Consistency Report (Dry-Run Baseline)",
+        heading,
         "",
         f"- **Errors**: {len(errors)}",
         f"- **Warnings**: {len(warnings)}",
