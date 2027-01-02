@@ -19,7 +19,7 @@ Dark Gravity Autonomous Software Factory
 │
 ├── Owned Applications & Domain Standards
 │   ├── mlops-python-package           # Enterprise MLOps standard (DVC, MLflow, Hydra, SHAP, CycloneDX, OpenWiki)
-│   ├── llmops-python-package          # ISO 42010/15289 LLMOps platform (Hatchet DSL, MCP registry, OpenWiki)
+│   ├── llmops-python-package          # ISO 42010/15289-aligned LLMOps platform (Hatchet DSL, MCP registry, OpenWiki)
 │   └── fastapi-autogen-team           # High-throughput Rust (Axum + Rig) streaming SSE multi-agent squad service
 │
 └── Maintained Sovereign Infrastructure Forks (41 active forks under MAINTAINED_FORK_PROFILE; kes archived/FROZEN_READONLY)
